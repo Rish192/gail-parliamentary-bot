@@ -29,7 +29,7 @@ const drawerWidth = 240
 
 const menuItems = [
     { text: 'Home', icon: <Home />, type: MenuType.NONE },
-    { text: 'Data Ingestion', icon: <DataUsage />, type: MenuType.DOCUMENT_INGESTION },
+    { text: 'Formulate', icon: <DataUsage />, type: MenuType.DOCUMENT_INGESTION },
     { text: 'AI Configuration', icon: <Settings />, type: MenuType.AI_CONFIGURATION },
     { text: 'FAQs', icon: <QuestionAnswer />, type: MenuType.FAQS },
     { text: 'Saved Queries', icon: <GetApp />, type: MenuType.SAVED_QUERIES },

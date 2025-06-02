@@ -60,7 +60,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
             }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
                     <Typography variant="h6" sx={{ fontWeight: 600, color: 'text.primary' }}>
-                        Document Ingestion
+                        Formulate
                     </Typography>
                     {open && (
                         <IconButton
