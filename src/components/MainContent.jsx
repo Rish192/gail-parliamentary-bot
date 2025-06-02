@@ -421,8 +421,8 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
                                             ? '#FFD95C1A'
                                             : msg.isError
                                                 ? 'rgba(252, 72, 72, 0.30)'
-                                                : 'rgba(255, 255, 255, 0.03)',
-                                        color: msg.type === 'user' || msg.isError ? '#303308' : 'text.primary',
+                                                : '#0088d7',
+                                        color: msg.type === 'user' || msg.isError ? '#303308' : '#ffffff',
                                         borderRadius: '12px',
                                         borderTopLeftRadius: '2px',
                                         width: 'fit-content',
