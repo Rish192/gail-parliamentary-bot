@@ -85,10 +85,11 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
             ...prev,
             {
             type: 'ai',
-            content: { error: true, 
-                message: message || 'No results found.',},
+            content: { error: false, 
+                text: message || 'No similar query was found in the historical parliamentary records. Would you like me to draft a response?',},
+            needsDraft: true,               // show “Yes” button
+            originalQuery: query,           // store for /draft-response
             timestamp: new Date().toISOString(),
-            isError: true,
             }
         ])
         } else {
@@ -139,9 +140,17 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
     const formatResponse = (response) => {
         if (!response) return ''
 
+        if (response.text !== undefined) {
+            return response.text
+        }
+
         // Handle error responses
         if (response.error) {
             return `**ERROR:** ${response.message}`
+        }
+
+        if (response.answers !== undefined) {
+            return response.answers;
         }
 
         // Known fields 
@@ -214,19 +223,58 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
         )
     }
 
-      // ────────────────────────────────────────────────────────────────────────────
-    // + simulate a backend AI reply with a clickable link on mount
-    //useEffect(() => {
-      //  setMessages(prev => [
-        //...prev,
-        //{
-          //  type: 'user',
-            //content: `Hey, check out our demo branch: https://tinyurl.com/49w8xbj6`,
-            //timestamp: new Date().toISOString(),
-        //}
-        //]);
-    //}, []);
-    // ────────────────────────────────────────────────────────────────────────────
+        // ─── Handle “Yes” click to fetch /draft-response ───────────────────────────
+    const handleDraftClick = async (msgIndex) => {
+        const aiMsg = messages[msgIndex];
+        const originalQuery = aiMsg.originalQuery;
+        if (!originalQuery) return;
+
+        // 1) Push the “user: Yes” bubble right after the AI message
+        const userYesMessage = {
+        type: 'user',
+        content: 'Yes',
+        timestamp: new Date().toISOString(),
+        };
+        setMessages(prev => {
+        const copy = [...prev];
+        copy.splice(msgIndex + 1, 0, userYesMessage);
+        return copy;
+        });
+
+        // 2) Call /draft-response endpoint
+        setLoading(true);
+        try {
+        const resp = await axios.post(`${BASE_URL}/draft-response`, {
+            query: originalQuery,
+            draft_response_bool: true,
+        });
+        const draftedText = resp.data?.results || "Couldn't generate a draft.";
+
+        // 3) Push the AI-drafted message
+        const aiDraftedMessage = {
+            type: 'ai',
+            content: { error: false, answers: draftedText },
+            timestamp: new Date().toISOString(),
+        };
+        setMessages(prev => [...prev, aiDraftedMessage]);
+        } catch (error) {
+        console.error('Error fetching draft response:', error);
+        const errMsg = {
+            type: 'ai',
+            content: {
+            error: true,
+            message: "Sorry, I couldn't get a draft response right now."
+            },
+            timestamp: new Date().toISOString(),
+            isError: true,
+        };
+        setMessages(prev => [...prev, errMsg]);
+        } finally {
+        setLoading(false);
+        }
+    };
+  // ────────────────────────────────────────────────────────────────────────────
+
 
     return (
         <Box
@@ -434,6 +482,7 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
                                     }}
                                 >
                                     {msg.type === 'ai' ? (
+                                        <>
                                         <ReactMarkdown
                                             remarkPlugins={[remarkGfm]}
                                             components={{
@@ -603,8 +652,31 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
                                         >
                                             {formatResponse(content)}
                                         </ReactMarkdown>
+                                        {msg.needsDraft && (
+                                            <Box sx={{ mt: 1, display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
+                                                <Button
+                                                    size="small"
+                                                    variant="contained"
+                                                    onClick={() => handleDraftClick(index)}
+                                                >
+                                                Yes
+                                                </Button>
+                                                <Button
+                                                    size="small"
+                                                    variant="contained"
+                                                    sx={{
+                                                        pointerEvents: 'none', // visually active, but no interaction
+                                                        '&:hover': {
+                                                            backgroundColor: 'grey.500',
+                                                        }
+                                                        }}
+                                                >
+                                                No
+                                                </Button>
+                                            </Box>
+                                        )}
+                                        </>
                                     ) : (
-                                        
                                         <Linkify
                                             componentDecorator={(decoratedHref, decoratedText, key) => (
                                                 <a
@@ -910,14 +982,16 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
                         </Box>
 
                         {/* Bottom Row: 2 Left buttons + 1 Right button */}
+                        {/* */}
                         <Box
                             sx={{
-                                display: 'flex',
+                                display: 'none',// switch to flex
                                 justifyContent: 'space-between',
                                 alignItems: 'center',
                             }}
                         >
                             <Box sx={{ display: 'flex', gap: 1 }}>
+                                
                             <IconButton
                                 sx={{
                                 bgcolor: '#FFD95C',
