@@ -765,21 +765,23 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
                                         }}
                                     >
                                         <Button
-                                            size="small"
+                                            size="large"
                                             disabled={msg.currentPage === 0}
                                             onClick={() => goToPage(index, -1)}
                                             startIcon={<NavigateBefore />}
+                                            color='#0088d7'
                                         >
                                             Prev
                                         </Button>
-                                        <Typography variant="caption">
+                                        <Typography size="large" variant="caption" color='#0088d7'>
                                             Response {msg.currentPage + 1}/{msg.pages.length}
                                         </Typography>
                                         <Button
-                                            size="small"
+                                            size="large"
                                             disabled={msg.currentPage === msg.pages.length - 1}
                                             onClick={() => goToPage(index, 1)}
                                             endIcon={<NavigateNext />}
+                                            color='#0088d7'
                                         >
                                             Next
                                         </Button>
@@ -951,10 +953,32 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
                                 }}
                             />
 
-                                <Box sx={{ width: 180, ml: 1, mr: 1, display: "flex" }}>
-                                    <Typography variant="caption" gutterBottom  sx={{width: 180, mr: 2.5, mt:1}}>
-                                        Similarity: {cutoff.toFixed(2)}
-                                    </Typography>
+                                <Box sx={{ width: 280, ml: 1, mr: 1, display: "flex", gap: 1 }}>
+                                    <TextField
+                                    type="number"
+                                    value={cutoff.toFixed(2)}
+                                    onChange={(e) => {
+                                        let value = parseFloat(e.target.value)
+                                        if (!isNaN(value)) {
+                                        value = Math.min(Math.max(value, 0), 1)
+                                        setCutoff(value)
+                                        }
+                                    }}
+                                    inputProps={{
+                                        step: 0.01,
+                                        min: 0,
+                                        max: 1,
+                                    }}
+                                    size="small"
+                                    sx={{ width: 350 }}
+                                    InputProps={{
+                                        startAdornment: (
+                                        <InputAdornment position="start">
+                                            <Typography variant="body2" color='text.primary'>Similarity:</Typography>
+                                        </InputAdornment>
+                                        ),
+                                    }}
+                                    />
                                     <Slider
                                         value={cutoff}
                                         min={0}
@@ -962,6 +986,7 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
                                         step={0.01}
                                         valueLabelDisplay="auto"
                                         onChange={(_, v) => setCutoff(v)}
+                                        sx={{mt:0.5}}
                                     />
                                 </Box>
 
