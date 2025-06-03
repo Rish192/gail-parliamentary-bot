@@ -188,7 +188,7 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
             .join('')
 
         if (additionalFields) {
-            markdown += '\n**Additional Information:**\n\n' + additionalFields
+            markdown += '' + additionalFields
         }
 
         return markdown
