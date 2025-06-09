@@ -8,6 +8,7 @@ import {
     InputAdornment,
     List,
     ListItem,
+    ListItemButton,  
     ListItemText,
     Chip,
     Stack,
@@ -28,14 +29,7 @@ import {
     History,
 } from '@mui/icons-material'
 
-const SessionList = ({ open, onToggle }) => {
-    const sessions = [
-        { id: '1', name: 'Session 1' },
-        { id: '2', name: 'Session 2' },
-        { id: '3', name: 'Session 3' },
-        { id: '4', name: 'Session 4' },
-    ]
-
+const SessionList = ({ open, onToggle, sessions, activeSessionID, onSessionSelect  }) => {
     const [anchorEl, setAnchorEl] = useState(null);
     const handleMenuClick = (event) => {
         setAnchorEl(event.currentTarget);
@@ -94,50 +88,68 @@ const SessionList = ({ open, onToggle }) => {
             </Box>
             <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
             <List sx={{ flexGrow: 1, overflow: 'auto', px: 2, py: 1 }}>
-                {sessions.map((session) => (
+                {sessions.map(session => {
+                    const isActive = session.id === activeSessionID;
+                    return (
                     <ListItem
                         key={session.id}
+                        onClick={() => onSessionSelect(session.id)}
                         sx={{
-                            color: '#fff',
-                            borderRadius: 1,
-                            mb: 1,
-                            px: 2,
-                            py: 1,
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            backgroundColor: '#c0e1f4', 
-                            '&:hover': {
-                            backgroundColor: '#79bbe5', 
-                            },
-                            '&:active': {
-                            backgroundColor: '#0087d6', 
-                            },
+                        cursor: 'pointer',
+                        color: '#fff',
+                        borderRadius: 1,
+                        mb: 1,
+                        px: 2,
+                        py: 1,
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        bgcolor: isActive ? '#0088d7' : '#c0e1f4',
+                        '&:hover': {
+                            bgcolor: isActive ? '#0088d7' : '#79bbe5', 
+                        },
+                        '&:active': {
+                            bgcolor: '#0087d6',
+                        },
                         }}
                     >
-                        <ListItemText primary={session.name}/>
-                        <IconButton size="small" onClick={handleMenuClick} sx={{ color: '#fff' }}>
-                            <MoreVert />
+                        <ListItemText
+                        primary={session.name}
+                        primaryTypographyProps={{
+                            fontWeight: isActive ? 600 : 400,
+                        }}
+                        />
+
+                        <IconButton
+                        size="small"
+                        onClick={e => {
+                            e.stopPropagation();      // don’t trigger the parent onClick
+                            handleMenuClick(e);
+                        }}
+                        sx={{ color: '#fff' }}
+                        >
+                        <MoreVert />
                         </IconButton>
                         <Menu
-                            anchorEl={anchorEl}
-                            open={Boolean(anchorEl)}
-                            onClose={handleMenuClose}
-                            sx={{
-                                '& .MuiPaper-root': {
-                                    bgcolor: 'rgba(164, 191, 255, 0.08)',
-                                    borderRadius: 1,
-                                    boxShadow: '0px 4px 8px rgba(18, 18, 18, 0.25)',
-                                },
-                            }}
+                        anchorEl={anchorEl}
+                        open={Boolean(anchorEl)}
+                        onClose={handleMenuClose}
+                        sx={{
+                            '& .MuiPaper-root': {
+                            bgcolor: 'rgba(164, 191, 255, 0.08)',
+                            borderRadius: 1,
+                            boxShadow: '0px 4px 8px rgba(18, 18, 18, 0.25)',
+                            },
+                        }}
                         >
-                            <MenuItem onClick={handleMenuClose} >Rename</MenuItem>
-                            <MenuItem onClick={handleMenuClose}>Export</MenuItem>
-                            <MenuItem onClick={handleMenuClose}>Delete</MenuItem>
+                        <MenuItem onClick={handleMenuClose}>Rename</MenuItem>
+                        <MenuItem onClick={handleMenuClose}>Export</MenuItem>
+                        <MenuItem onClick={handleMenuClose}>Delete</MenuItem>
                         </Menu>
                     </ListItem>
-                ))}
-            </List>
+                    )
+                })}
+                </List>
         </Paper >
     )
 }

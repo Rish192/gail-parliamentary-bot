@@ -73,7 +73,13 @@ const darkTheme = createTheme({
 })
 
 function App() {
-  const [sessionKey, setSessionKey] = useState(0)
+  const [sessions, setSessions] = useState(
+    Array.from({ length: 4 }, (_, i) => ({
+      id: `${i + 1}`,
+      name: `Session ${i + 1}`,
+    }))
+  );
+  const [activeSessionID, setActiveSessionID] = useState('1')
   const [leftSidebarOpen, setLeftSidebarOpen] = useState(true)
   const [rightSidebarOpen, setRightSidebarOpen] = useState(false)
   const [activeRightMenu, setActiveRightMenu] = useState(MenuType.NONE)
@@ -92,8 +98,11 @@ function App() {
 
   const handleMenuClick = (menuType) => {
       if (menuType === 'NEW_SESSION') {
-        setSessionKey(k => k + 1)
-        setDraftContent('') 
+        const nextNum = sessions.length + 1
+        const newSess = { id: String(nextNum), name: `Session ${nextNum}` }
+        setSessions(prev => [...prev, newSess])
+        setActiveSessionID(newSess.id)
+        setDraftContent('')
         setRightSidebarOpen(false)
         setActiveRightMenu(MenuType.NONE)
         return
@@ -122,7 +131,13 @@ function App() {
       case MenuType.SAVED_NOTES:
         return <SavedNotes open={rightSidebarOpen} onToggle={handleRightDrawerToggle} />
       case MenuType.RECENT_SESSIONS:
-        return <RecentSessions open={rightSidebarOpen} onToggle={handleRightDrawerToggle} />
+        return <RecentSessions
+          open={rightSidebarOpen}
+          onToggle={handleRightDrawerToggle}
+          sessions={sessions}
+          activeSessionID={activeSessionID}
+          onSessionSelect={setActiveSessionID}
+        />
       case MenuType.SESSION_LOG:
         return <SessionLog open={rightSidebarOpen} onToggle={handleRightDrawerToggle} />
       case MenuType.FORMULATE:
@@ -211,10 +226,12 @@ function App() {
           )}
 
           <MainContent
-            key={sessionKey}
+            sessions={sessions}
+            key={activeSessionID}
             rightSidebarOpen={rightSidebarOpen}
             leftSidebarOpen={leftSidebarOpen}
             activeRightMenu={activeRightMenu} 
+            activeSessionID={activeSessionID}
             onDraftGenerated={handleDraftGenerated}
             onMenuClick={handleMenuClick}
           />

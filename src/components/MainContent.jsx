@@ -49,7 +49,7 @@ import jsPDF from 'jspdf'
 import html2canvas from 'html2canvas'
 import { MenuType } from '../constants/menuTypes'
 
-const MainContent = ({ rightSidebarOpen, leftSidebarOpen, activeRightMenu, onDraftGenerated, onMenuClick  }) => {
+const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightMenu, activeSessionID, onDraftGenerated, onMenuClick  }) => {
     const messageRefs = useRef({})
     const [message, setMessage] = useState('')
     const [messages, setMessages] = useState([])
@@ -435,7 +435,7 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen, activeRightMenu, onDra
             >
                 {/* Left: Title */}
                 <Typography variant="subtitle1" sx={{ fontWeight: 600, color: '#3C3C3C' }}>
-                Session 1
+                    {sessions && `Session ${activeSessionID}`}
                 </Typography>
 
                 <Typography

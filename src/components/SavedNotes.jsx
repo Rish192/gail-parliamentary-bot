@@ -169,7 +169,7 @@ const SavedNotes = ({ open, onToggle }) => {
                         key={index}
                         sx={{
                             bgcolor: '#f8eecf',
-                            borderRadius: 1,
+                            borderRadius: 3,
                             mb: 1,
                             p: 2,
                             display: 'flex',

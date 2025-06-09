@@ -21,6 +21,7 @@ import {
     Edit,
     Delete,
     Add as AddIcon,
+    ContentCopy,
 } from '@mui/icons-material'
 
 import FilterListIcon from '@mui/icons-material/FilterList';
@@ -29,19 +30,19 @@ const SavedQueries = ({ open, onToggle }) => {
     const categories = ['All', 'HR', 'Finance', 'Procurement']
     const notes = [
         {
-            title: 'Note 1',
+            title: 'Oil and Gas Budget',
             content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed porta arcu quam, at lobortis leo ultricies sit amet. Donec porttitor dui nulla, sed dictum tortor viverra id.',
         },
         {
-            title: 'Note 2',
+            title: 'Oil and Gas Budget',
             content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed porta arcu quam, at lobortis leo ultricies sit amet. Donec porttitor dui nulla, sed dictum tortor viverra id.',
         },
         {
-            title: 'Note 3',
+            title: 'Oil and Gas Budget',
             content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed porta arcu quam, at lobortis leo ultricies sit amet. Donec porttitor dui nulla, sed dictum tortor viverra id.',
         },
         {
-            title: 'Note 4',
+            title: 'Oil and Gas Budget',
             content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed porta arcu quam, at lobortis leo ultricies sit amet. Donec porttitor dui nulla, sed dictum tortor viverra id.',
         },
     ]
@@ -148,8 +149,8 @@ const SavedQueries = ({ open, onToggle }) => {
                     <ListItem
                         key={index}
                         sx={{
-                            bgcolor: 'background.paper',
-                            borderRadius: 1,
+                            bgcolor: '#f8eecf',
+                            borderRadius: 3,
                             mb: 1,
                             p: 2,
                             display: 'flex',
@@ -158,22 +159,19 @@ const SavedQueries = ({ open, onToggle }) => {
                         }}
                     >
                         <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-                            <Typography variant="subtitle2" sx={{ flexGrow: 1 }}>
+                            <Typography variant="subtitle2" sx={{ flexGrow: 1, fontWeight: '600', fontSize: 'large'}}>
                                 {note.title}
                             </Typography>
                             <Stack direction="row" spacing={1}>
-                                <IconButton size="small">
-                                    <Download sx={{ fontSize: '1.2rem' , color: 'text.secondary'}} />
+                                <IconButton size="smaller" sx={{height: 24, width: 24, bgcolor: '#0087d6',  borderRadius: 1,}}>
+                                    <ContentCopy sx={{ fontSize: '0.8rem' ,color: '#fff', }} />
                                 </IconButton>
-                                <IconButton size="small">
-                                    <Edit sx={{ fontSize: '1.2rem' , color: 'text.secondary'}} />
-                                </IconButton>
-                                <IconButton size="small">
-                                    <Delete sx={{ fontSize: '1.2rem' , color: 'text.secondary'}} />
+                                <IconButton size="smaller" sx={{height: 24, width: 24, bgcolor: '#0087d6',  borderRadius: 1,}}>
+                                    <Download sx={{ fontSize: '0.8rem' ,color: '#fff', }} />
                                 </IconButton>
                             </Stack>
                         </Box>
-                        <Typography variant="body2" color="text.secondary" noWrap>
+                        <Typography variant="body2">
                             {note.content}
                         </Typography>
                     </ListItem>
