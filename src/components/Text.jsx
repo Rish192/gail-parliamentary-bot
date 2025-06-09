@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import { Box, Typography, Button, IconButton, TextField } from '@mui/material'
 import FormatBoldIcon from '@mui/icons-material/FormatBold'
 import FormatItalicIcon from '@mui/icons-material/FormatItalic'
@@ -17,6 +17,21 @@ const Text = () => {
   const nodeRef = useRef(null)
   const editorRef = useRef(null)
 
+  // When entering edit mode, focus and move caret to end
+  useEffect(() => {
+    if (isEditing && editorRef.current) {
+      const el = editorRef.current
+      el.focus()
+      // place caret at end
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      range.collapse(false)
+      const sel = window.getSelection()
+      sel.removeAllRanges()
+      sel.addRange(range)
+    }
+  }, [isEditing])
+
   const handleBold = () => {
     document.execCommand('bold', false, null)
   }
@@ -26,20 +41,10 @@ const Text = () => {
   }
 
   const handleFontSizeChange = (px) => {
-    const sizeMap = {
-      10: 1,
-      13: 2,
-      16: 3,
-      18: 4,
-      24: 5,
-      32: 6,
-      48: 7,
-    }
-
+    const sizeMap = { 10: 1, 13: 2, 16: 3, 18: 4, 24: 5, 32: 6, 48: 7 }
     const closest = Object.keys(sizeMap).reduce((a, b) =>
       Math.abs(b - px) < Math.abs(a - px) ? b : a
     )
-
     document.execCommand('fontSize', false, sizeMap[closest])
     setFontSize(px)
   }
@@ -56,9 +61,11 @@ const Text = () => {
       <Box
         ref={nodeRef}
         sx={{
-          width: isMaximized ? '80vw' : '90%',
+          display: 'flex',
+          flexDirection: 'column',
+          width: isMaximized ? '70vw' : '90%',
           maxWidth: isMaximized ? 'none' : 700,
-          height: isMaximized ? '60vh' : 'auto',
+          height: isMaximized ? '80vh' : '50vh',
           position: 'fixed',
           left: isMaximized ? '10vw' : '100px',
           top: isMaximized ? '20vh' : '100px',
@@ -69,10 +76,12 @@ const Text = () => {
           fontFamily: 'Segoe UI, sans-serif',
           zIndex: 2000,
           cursor: 'default',
+          overflow: 'hidden',
         }}
       >
         {!isEditing ? (
-          <Box>
+          // View Mode
+          <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
             <Box
               className="drag-handle"
               sx={{
@@ -100,7 +109,8 @@ const Text = () => {
                 mt: 2,
                 p: 2,
                 border: '1px solid #ccc',
-                minHeight: 120,
+                flex: 1,
+                overflowY: 'auto',
                 whiteSpace: 'pre-wrap',
               }}
               dangerouslySetInnerHTML={{ __html: text }}
@@ -110,24 +120,21 @@ const Text = () => {
               onClick={() => setIsEditing(true)}
               sx={{
                 mt: 2,
-                display: 'block',
-                mx: 'auto',
                 backgroundColor: '#006eff',
                 color: 'white',
                 borderRadius: 1,
                 px: 3,
                 py: 1,
                 textTransform: 'none',
-                '&:hover': {
-                  backgroundColor: '#0051c4',
-                },
+                '&:hover': { backgroundColor: '#0051c4' },
               }}
             >
               Edit
             </Button>
           </Box>
         ) : (
-          <Box>
+          // Edit Mode
+          <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
             <Box
               className="drag-handle"
               sx={{
@@ -146,12 +153,10 @@ const Text = () => {
               <IconButton sx={{ ml: 'auto', mr: 1 }} disabled>
                 <EditIcon sx={{ color: 'gray' }} />
               </IconButton>
-              <IconButton onClick={() => setIsMaximized(prev => !prev)}>
-                {isMaximized ? (
-                  <CloseFullscreenIcon sx={{ color: 'black' }} />
-                ) : (
-                  <AspectRatioIcon sx={{ color: 'black' }} />
-                )}
+              <IconButton onClick={() => setIsMaximized(m => !m)}>
+                {isMaximized
+                  ? <CloseFullscreenIcon sx={{ color: 'black' }} />
+                  : <AspectRatioIcon sx={{ color: 'black' }} />}
               </IconButton>
             </Box>
 
@@ -161,9 +166,11 @@ const Text = () => {
                 borderRadius: 2,
                 mt: 2,
                 p: 2,
+                flex: 1,
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 2,
+                overflow: 'hidden',
               }}
             >
               {/* Controls */}
@@ -171,19 +178,17 @@ const Text = () => {
                 sx={{
                   display: 'flex',
                   alignItems: 'center',
-                  borderTop: '1px solid rgba(0, 0, 0, 0.23)',
-                  borderBottom: '1px solid rgba(0, 0, 0, 0.23)',
+                  borderTop: '1px solid rgba(0,0,0,0.23)',
+                  borderBottom: '1px solid rgba(0,0,0,0.23)',
                   py: 1,
                 }}
               >
-                <IconButton onClick={handleBold} sx={{ borderRight: '1px solid rgba(0, 0, 0, 0.23)' }}>
+                <IconButton onClick={handleBold} sx={{ borderRight: '1px solid rgba(0,0,0,0.23)' }}>
                   <FormatBoldIcon sx={{ color: 'black' }} />
                 </IconButton>
-
-                <IconButton onClick={handleItalic} sx={{ borderRight: '1px solid rgba(0, 0, 0, 0.23)' }}>
+                <IconButton onClick={handleItalic} sx={{ borderRight: '1px solid rgba(0,0,0,0.23)' }}>
                   <FormatItalicIcon sx={{ color: 'black' }} />
                 </IconButton>
-
                 <TextField
                   type="number"
                   value={fontSize}
@@ -192,30 +197,31 @@ const Text = () => {
                   size="small"
                   sx={{ width: 60, fontSize: '0.8rem', mx: 1 }}
                 />
-
-                <IconButton onClick={() => setIsEditing(false)} sx={{ marginLeft: 'auto' }}>
+                <IconButton onClick={() => setIsEditing(false)} sx={{ ml: 'auto' }}>
                   <CancelIcon sx={{ color: 'black' }} />
                 </IconButton>
               </Box>
 
-              {/* Editable Box */}
+              {/* Editable Region */}
               <Box
                 contentEditable
                 suppressContentEditableWarning
                 ref={editorRef}
                 sx={{
+                  flex: 1,
                   width: '100%',
-                  minHeight: '200px',
                   fontSize: `${fontSize}px`,
                   boxSizing: 'border-box',
-                  border: '1px solid rgba(0, 0, 0, 0.23)',
+                  border: '1px solid rgba(0,0,0,0.23)',
                   borderRadius: '4px',
-                  padding: '10px',
+                  p: 1,
                   fontFamily: 'Segoe UI, sans-serif',
                   outline: 'none',
                   whiteSpace: 'pre-wrap',
+                  overflowY: 'auto',
                   overflowWrap: 'break-word',
-                  backgroundColor: 'white',
+                  bgcolor: 'white',
+                  cursor: 'text',                    // ← I-beam here
                 }}
                 dangerouslySetInnerHTML={{ __html: text }}
               />
@@ -223,19 +229,15 @@ const Text = () => {
               <Button
                 onClick={handleSave}
                 sx={{
-                  backgroundColor: 'rgba(10, 95, 207, 0.77)',
+                  backgroundColor: 'rgba(10,95,207,0.77)',
                   color: 'white',
-                  border: 'none',
                   borderRadius: 2,
-                  cursor: 'pointer',
                   width: '6rem',
                   fontSize: '14px',
                   mx: 'auto',
                   mt: 1,
                   py: 1,
-                  '&:hover': {
-                    backgroundColor: 'rgba(10, 95, 207, 1)',
-                  },
+                  '&:hover': { backgroundColor: 'rgba(10,95,207,1)' },
                 }}
               >
                 Save
