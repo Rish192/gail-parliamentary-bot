@@ -24,6 +24,7 @@ import RecentSessions from './components/RecentSessions'
 import SessionLog from './components/SessionLog'
 import Formulate from './components/Formulate'
 import { MenuType } from './constants/menuTypes'
+import Text from './components/Text'
 
 const darkTheme = createTheme({
   palette: {
@@ -165,6 +166,10 @@ function App() {
   return (
     <ThemeProvider theme={darkTheme}>
       <CssBaseline />
+
+      {/*Notepad* */}
+      <Text />
+
       <Box sx={{ display: 'flex', minHeight: '100vh' }}>
         <Sidebar
           open={leftSidebarOpen}
