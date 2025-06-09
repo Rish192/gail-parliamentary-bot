@@ -73,6 +73,7 @@ const darkTheme = createTheme({
 })
 
 function App() {
+  const [sessionKey, setSessionKey] = useState(0)
   const [leftSidebarOpen, setLeftSidebarOpen] = useState(true)
   const [rightSidebarOpen, setRightSidebarOpen] = useState(false)
   const [activeRightMenu, setActiveRightMenu] = useState(MenuType.NONE)
@@ -90,6 +91,13 @@ function App() {
   }
 
   const handleMenuClick = (menuType) => {
+      if (menuType === 'NEW_SESSION') {
+        setSessionKey(k => k + 1)
+        setDraftContent('') 
+        setRightSidebarOpen(false)
+        setActiveRightMenu(MenuType.NONE)
+        return
+      }
     if (activeRightMenu === menuType && rightSidebarOpen) {
       // If clicking the same menu that's already open, close it
       setRightSidebarOpen(false)
@@ -203,6 +211,7 @@ function App() {
           )}
 
           <MainContent
+            key={sessionKey}
             rightSidebarOpen={rightSidebarOpen}
             leftSidebarOpen={leftSidebarOpen}
             activeRightMenu={activeRightMenu} 

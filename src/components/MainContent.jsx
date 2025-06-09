@@ -409,8 +409,8 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen, activeRightMenu, onDra
                     sm: '94.5%',
                     md: rightSidebarOpen
                         ? (activeRightMenu === MenuType.FORMULATE 
-                             ? 'calc(100% - 750px)'      // Formulate should push out 500px
-                             : 'calc(100% - 400px)')    // All other side‐panels occupy 350px
+                                ? 'calc(100% - 750px)'      
+                                : 'calc(100% - 500px)')    
                         : '97%',
                 },
                 transition: 'max-width 0.3s ease',
@@ -427,7 +427,7 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen, activeRightMenu, onDra
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 width: '100%',
-                maxWidth: '1200px',
+                maxWidth: '1400px',
                 mx: 'auto',
                 px: { xs: 2, sm: 2, md: 2, lg: 2 },
                 py: 1,
@@ -503,10 +503,8 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen, activeRightMenu, onDra
                 sx={{
                     flexGrow: 1,
                     overflow: 'auto',
-                    px: { xs: 2, sm: 2, md: 2, lg: 2 },
+                    px: { xs: 1, sm: 1, md: 1, lg: 1 },
                     py: 1,
-                    maxWidth: '1400px',
-                    mx: 'auto',
                     width: '100%',
                     '&::-webkit-scrollbar': {
                         width: '4px',

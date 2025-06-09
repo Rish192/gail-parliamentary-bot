@@ -9,16 +9,20 @@ import {
     ListItem,
     ListItemText,
     Chip,
+    Divider,
     Stack,
 } from '@mui/material'
 import {
+    QuestionAnswer,
     ChevronRight,
     Search as SearchIcon,
     KeyboardArrowRight,
 } from '@mui/icons-material'
 
+import FilterListIcon from '@mui/icons-material/FilterList';
+
 const FAQs = ({ open, onToggle }) => {
-    const categories = ['ALL', 'Live', 'Popular', 'Favorites']
+    const categories = ['All', 'HR', 'Finance', 'Procurement']
     const faqs = [
         {
             question: "What is GAIL's role in India's energy sector?",
@@ -37,7 +41,7 @@ const FAQs = ({ open, onToggle }) => {
     return (
         <Paper
             sx={{
-                width: open ? 350 : 0,
+                width: open ? 450 : 0,
                 marginTop: '2.5vh',
                 height: '95vh',
                 position: 'fixed',
@@ -61,10 +65,13 @@ const FAQs = ({ open, onToggle }) => {
                 borderBottom: '1px solid',
                 borderColor: 'divider',
             }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 3 }}>
-                    <Typography variant="h6" sx={{ fontWeight: 600 }}>
-                        FAQs
-                    </Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <QuestionAnswer /> 
+                        <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                            FAQs
+                        </Typography>
+                    </Box>
                     {open && (
                         <IconButton
                             onClick={onToggle}
@@ -79,7 +86,7 @@ const FAQs = ({ open, onToggle }) => {
                         </IconButton>
                     )}
                 </Box>
-
+                <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
                 <TextField
                     fullWidth
                     variant="outlined"
@@ -88,33 +95,35 @@ const FAQs = ({ open, onToggle }) => {
                     sx={{
                         mb: 2,
                         '& .MuiOutlinedInput-root': {
-                            bgcolor: 'background.paper',
-                            borderRadius: 2,
+                            bgcolor: '#c0e1f4',
+                            borderRadius: 10,
                         }
                     }}
                     InputProps={{
                         startAdornment: (
                             <InputAdornment position="start">
-                                <SearchIcon sx={{ color: 'text.secondary' }} />
+                                <SearchIcon sx={{ color: '#b1b8bb' }} />
+                            </InputAdornment>
+                        ),
+                        endAdornment: (
+                            <InputAdornment position="end">
+                                <FilterListIcon sx={{ color: '#b1b8bb' }} />
                             </InputAdornment>
                         ),
                     }}
                 />
 
-                <Stack direction="row" spacing={1} sx={{ mb: 2 }}>
+                <Stack direction="row" spacing={0.5} sx={{ mb: -2 }}>
                     {categories.map((category) => (
                         <Chip
                             key={category}
                             label={category}
                             variant={category === 'ALL' ? 'filled' : 'outlined'}
-                            size="small"
                             sx={{
-                                borderRadius: 1,
-                                bgcolor: category === 'ALL' ? 'primary.dark' : 'transparent',
-                                borderColor: 'divider',
-                                '& .MuiChip-label': {
-                                    color: category === 'ALL' ? 'primary.contrastText' : 'text.primary',
-                                }
+                                px: 0.5,
+                                fontSize: '10px',
+                                bgcolor: '#0087d6',
+                                color: '#fff',
                             }}
                         />
                     ))}
@@ -126,13 +135,13 @@ const FAQs = ({ open, onToggle }) => {
                     <ListItem
                         key={index}
                         sx={{
-                            bgcolor: 'background.paper',
-                            borderRadius: 1,
+                            bgcolor: '#f8eecf',
+                            borderRadius: 3,
                             mb: 1,
                             p: 2,
                             cursor: 'pointer',
                             '&:hover': {
-                                bgcolor: 'action.hover',
+                                bgcolor: '#ffd350',
                             },
                         }}
                     >
@@ -140,10 +149,10 @@ const FAQs = ({ open, onToggle }) => {
                             primary={faq.question}
                             primaryTypographyProps={{
                                 variant: 'body2',
-                                sx: { color: 'text.primary' }
+                                sx: { color: 'text.primary', fontWeight: '600' }
                             }}
                         />
-                        <KeyboardArrowRight sx={{ color: 'text.secondary' }} />
+                        <KeyboardArrowRight sx={{ color: '#000' }} />
                     </ListItem>
                 ))}
             </List>

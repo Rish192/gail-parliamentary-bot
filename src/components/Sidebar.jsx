@@ -10,6 +10,7 @@ import {
     IconButton,
     useTheme,
     useMediaQuery,
+    Divider,
 } from '@mui/material'
 import {
     Home,
@@ -34,7 +35,7 @@ const menuItems = [
     //{ text: 'Formulate', icon: <DataUsage />, type: MenuType.FORMULATE },
     //{ text: 'Document Ingestion', icon: <DataUsage />, type: MenuType.DOCUMENT_INGESTION },
     //{ text: 'AI Configuration', icon: <Settings />, type: MenuType.AI_CONFIGURATION },
-    { text: 'New Session', icon: <DifferenceIcon/>, type: '' },
+    { text: 'New Session', icon: <DifferenceIcon/>, type: 'NEW_SESSION' },
     { text: 'Saved Notes', icon: <Note />, type: MenuType.SAVED_NOTES },
     { text: 'FAQs', icon: <QuestionAnswer />, type: MenuType.FAQS },
     { text: 'Saved Queries', icon: <GetApp />, type: MenuType.SAVED_QUERIES },
@@ -52,10 +53,26 @@ const Sidebar = ({ open, handleDrawerToggle, onMenuClick, activeMenu }) => {
     const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
     const handleMenuItemClick = (menuType) => {
+        if (menuType === 'NEW_SESSION') {
+            if (typeof onMenuClick === 'function') {
+            onMenuClick('NEW_SESSION')
+        }
+            return
+        }
         if (menuType !== MenuType.NONE) {
             onMenuClick(menuType)
         }
     }
+
+    const handleMenuClick = (menuType) => {
+        if (menuType === 'NEW_SESSION') {
+            setMessages([]);          
+            setMessage('');           
+            setActiveRightMenu(null); 
+            return;
+        }
+        setActiveRightMenu(menuType);
+    };
 
     const renderMenuItem = (item) => (
         <ListItemButton
@@ -129,7 +146,8 @@ const Sidebar = ({ open, handleDrawerToggle, onMenuClick, activeMenu }) => {
                 {/* Section 1: Home */}
                 <ListItem disablePadding>{renderMenuItem(menuItems[0])}</ListItem>
 
-                <Box sx={{ height: 32 }} />
+                <Divider sx={{ mx: 2, my: 1, borderColor: '#e0e0e0' }} />
+
 
                 {/* Section 2: Data Ingestion, AI Configuration, FAQs */}
                 {menuItems.slice(1, 4).map((item) => (
@@ -138,7 +156,8 @@ const Sidebar = ({ open, handleDrawerToggle, onMenuClick, activeMenu }) => {
                     </ListItem>
                 ))}
 
-                <Box sx={{ height: 32 }} />
+                <Divider sx={{ mx: 2, my: 1, borderColor: '#e0e0e0' }} />
+
 
                 {/* Section 3: Saved Queries to Session Log */}
                 {menuItems.slice(4).map((item) => (
@@ -146,6 +165,7 @@ const Sidebar = ({ open, handleDrawerToggle, onMenuClick, activeMenu }) => {
                         {renderMenuItem(item)}
                     </ListItem>
                 ))}
+                <Divider sx={{ mx: 2, my: 1, borderColor: '#e0e0e0' }} />
             </List>
 
             <Box sx={{ mt: 'auto' }}>

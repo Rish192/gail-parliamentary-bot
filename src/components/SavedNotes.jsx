@@ -11,6 +11,8 @@ import {
     Chip,
     Stack,
     Button,
+    Tooltip,
+    Divider
 } from '@mui/material'
 import {
     ChevronRight,
@@ -19,6 +21,7 @@ import {
     Download,
     Edit,
     Delete,
+    Note,
     Add as AddIcon,
 } from '@mui/icons-material'
 
@@ -46,7 +49,7 @@ const SavedNotes = ({ open, onToggle }) => {
     return (
         <Paper
             sx={{
-                width: open ? 350 : 0,
+                width: open ? 450 : 0,
                 height: '95vh',
                 position: 'fixed',
                 right: '1.5vh',
@@ -69,10 +72,13 @@ const SavedNotes = ({ open, onToggle }) => {
                 borderBottom: '1px solid',
                 borderColor: 'divider',
             }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 3 }}>
-                    <Typography variant="h6" sx={{ fontWeight: 600 }}>
-                        Saved Notes
-                    </Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <Note /> 
+                        <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                            Saved Notes
+                        </Typography>
+                    </Box>
                     {open && (
                         <IconButton
                             onClick={onToggle}
@@ -87,7 +93,7 @@ const SavedNotes = ({ open, onToggle }) => {
                         </IconButton>
                     )}
                 </Box>
-
+                <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
                 <TextField
                     fullWidth
                     variant="outlined"
@@ -96,53 +102,65 @@ const SavedNotes = ({ open, onToggle }) => {
                     sx={{
                         mb: 2,
                         '& .MuiOutlinedInput-root': {
-                            bgcolor: 'background.paper',
-                            borderRadius: 2,
+                            bgcolor: '#c0e1f4',
+                            borderRadius: 10,
                         }
                     }}
                     InputProps={{
                         startAdornment: (
                             <InputAdornment position="start">
-                                <SearchIcon sx={{ color: 'text.secondary' }} />
+                                <SearchIcon sx={{ color: '#b1b8bb' }} />
                             </InputAdornment>
                         ),
                         endAdornment: (
                             <InputAdornment position="end">
                                 <IconButton size="small">
-                                    <FilterIcon sx={{ color: 'text.secondary' }}/>
+                                    <FilterIcon sx={{ color: '#b1b8bb' }}/>
                                 </IconButton>
                             </InputAdornment>
                         )
                     }}
                 />
 
-                <Stack direction="row" spacing={1} sx={{ mb: 2, flexWrap: 'wrap', gap: 1 }}>
+                <Stack direction="row" spacing={1} sx={{ mb: -1, flexWrap: 'wrap', gap: 1 }}>
                     {categories.map((category) => (
                         <Chip
-                            key={category}
-                            label={category}
-                            variant={category === 'All' ? 'filled' : 'outlined'}
-                            size="small"
-                            sx={{
-                                borderRadius: 1,
-                                bgcolor: category === 'All' ? 'primary.dark' : 'transparent',
-                                borderColor: 'divider',
-                                '& .MuiChip-label': {
-                                    color: category === 'All' ? 'primary.contrastText' : 'text.primary',
-                                }
-                            }}
+                        key={category}
+                        label={category}
+                        variant="filled"
+                        size="small"
+                        sx={{
+                            px: 1,
+                            fontWeight: 500,
+                            color: '#fff',
+                            borderRadius: '16px',
+                            bgcolor: '#0087d6',
+                            '&:hover': {
+                            backgroundColor: '#007ac2',
+                            },
+                        }}
                         />
                     ))}
-                    <Chip
-                        icon={<AddIcon />}
+                    <Tooltip title="Add Category" arrow>
+                        <IconButton
                         size="small"
-                        variant="outlined"
                         sx={{
-                            borderRadius: 1,
-                            borderStyle: 'dashed',
+                            backgroundColor: '#0087d6',
+                            color: '#fff',
+                            width: 24,
+                            height: 24,
+                            borderRadius: '50%',
+                            boxShadow: 1,
+                            '&:hover': {
+                            backgroundColor: '#007ac2',
+                            },
                         }}
-                    />
+                        >
+                        <AddIcon sx={{ fontSize: 16 }} />
+                        </IconButton>
+                    </Tooltip>
                 </Stack>
+
             </Box>
 
             <List sx={{ flexGrow: 1, overflow: 'auto', px: 2, py: 1 }}>
@@ -150,7 +168,7 @@ const SavedNotes = ({ open, onToggle }) => {
                     <ListItem
                         key={index}
                         sx={{
-                            bgcolor: 'background.paper',
+                            bgcolor: '#f8eecf',
                             borderRadius: 1,
                             mb: 1,
                             p: 2,
@@ -160,22 +178,22 @@ const SavedNotes = ({ open, onToggle }) => {
                         }}
                     >
                         <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-                            <Typography variant="subtitle2" sx={{ flexGrow: 1 }}>
+                            <Typography variant="subtitle2" sx={{ flexGrow: 1, fontWeight: '600', fontSize: 'large' }}>
                                 {note.title}
                             </Typography>
                             <Stack direction="row" spacing={1}>
-                                <IconButton size="small">
-                                    <Download sx={{ fontSize: '1.2rem' ,color: 'text.secondary'}} />
+                                <IconButton size="smaller" sx={{height: 24, width: 24, bgcolor: '#0087d6',  borderRadius: 1,}}>
+                                    <Download sx={{ fontSize: '0.8rem' ,color: '#fff', }} />
                                 </IconButton>
-                                <IconButton size="small">
-                                    <Edit sx={{ fontSize: '1.2rem' ,color: 'text.secondary'}} />
+                                <IconButton size="small" sx={{height: 24, width: 24, bgcolor: '#0087d6',  borderRadius: 1,}}>
+                                    <Edit sx={{ fontSize: '0.8rem' ,color: '#fff'}} />
                                 </IconButton>
-                                <IconButton size="small">
-                                    <Delete sx={{ fontSize: '1.2rem' ,color: 'text.secondary'}} />
+                                <IconButton size="small" sx={{height: 24, width: 24, bgcolor: '#0087d6',  borderRadius: 1,}}>
+                                    <Delete sx={{ fontSize: '0.8rem' ,color: '#fff'}} />
                                 </IconButton>
                             </Stack>
                         </Box>
-                        <Typography variant="body2" color="text.secondary" noWrap>
+                        <Typography variant="body2">
                             {note.content}
                         </Typography>
                     </ListItem>
@@ -185,10 +203,13 @@ const SavedNotes = ({ open, onToggle }) => {
             <Box sx={{ p: 2, borderTop: '1px solid', borderColor: 'divider' }}>
                 <Button
                     variant="contained"
-                    fullWidth
                     sx={{
                         borderRadius: 2,
                         textTransform: 'none',
+                        mx: 'auto',
+                        display: 'block',
+                        color: '#fff',
+                        bgcolor: '#0087d6'
                     }}
                 >
                     Save and update

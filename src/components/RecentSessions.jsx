@@ -14,6 +14,7 @@ import {
     Button,
     Menu,
     MenuItem,
+    Divider,
 } from '@mui/material'
 import {
     ChevronRight,
@@ -24,6 +25,7 @@ import {
     Delete,
     Add as AddIcon,
     MoreVert,
+    History,
 } from '@mui/icons-material'
 
 const SessionList = ({ open, onToggle }) => {
@@ -45,7 +47,7 @@ const SessionList = ({ open, onToggle }) => {
     return (
         <Paper
             sx={{
-                width: open ? 350 : 0,
+                width: open ? 450 : 0,
                 height: '95vh',
                 position: 'fixed',
                 right: '1.5vh',
@@ -68,10 +70,13 @@ const SessionList = ({ open, onToggle }) => {
                 borderBottom: '1px solid',
                 borderColor: 'divider',
             }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 3 }}>
-                    <Typography variant="h6" sx={{ fontWeight: 600 }}>
-                        Recent Sessions
-                    </Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: -3 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <History /> 
+                        <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                            Recent Sessions
+                        </Typography>
+                    </Box>
                     {open && (
                         <IconButton
                             onClick={onToggle}
@@ -87,7 +92,7 @@ const SessionList = ({ open, onToggle }) => {
                     )}
                 </Box>
             </Box>
-
+            <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
             <List sx={{ flexGrow: 1, overflow: 'auto', px: 2, py: 1 }}>
                 {sessions.map((session) => (
                     <ListItem

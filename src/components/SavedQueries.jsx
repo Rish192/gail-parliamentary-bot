@@ -11,6 +11,7 @@ import {
     Chip,
     Stack,
     Button,
+    Divider,
 } from '@mui/material'
 import {
     ChevronRight,
@@ -21,6 +22,8 @@ import {
     Delete,
     Add as AddIcon,
 } from '@mui/icons-material'
+
+import FilterListIcon from '@mui/icons-material/FilterList';
 
 const SavedQueries = ({ open, onToggle }) => {
     const categories = ['All', 'HR', 'Finance', 'Procurement']
@@ -46,7 +49,7 @@ const SavedQueries = ({ open, onToggle }) => {
     return (
         <Paper
             sx={{
-                width: open ? 350 : 0,
+                width: open ? 450 : 0,
                 height: '95vh',
                 position: 'fixed',
                 right: '1.5vh',
@@ -69,10 +72,13 @@ const SavedQueries = ({ open, onToggle }) => {
                 borderBottom: '1px solid',
                 borderColor: 'divider',
             }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 3 }}>
-                    <Typography variant="h6" sx={{ fontWeight: 600 }}>
-                        Saved Notes
-                    </Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <Download/> 
+                        <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                            Saved Queries
+                        </Typography>
+                    </Box>
                     {open && (
                         <IconButton
                             onClick={onToggle}
@@ -88,6 +94,7 @@ const SavedQueries = ({ open, onToggle }) => {
                     )}
                 </Box>
 
+                <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
                 <TextField
                     fullWidth
                     variant="outlined"
@@ -96,52 +103,43 @@ const SavedQueries = ({ open, onToggle }) => {
                     sx={{
                         mb: 2,
                         '& .MuiOutlinedInput-root': {
-                            bgcolor: 'background.paper',
-                            borderRadius: 2,
+                            bgcolor: '#c0e1f4',
+                            borderRadius: 10,
                         }
                     }}
                     InputProps={{
                         startAdornment: (
                             <InputAdornment position="start">
-                                <SearchIcon sx={{ color: 'text.secondary' }} />
+                                <SearchIcon sx={{ color: '#b1b8bb' }} />
                             </InputAdornment>
                         ),
                         endAdornment: (
                             <InputAdornment position="end">
-                                <IconButton size="small">
-                                    <FilterIcon sx={{ color: 'text.secondary' }}/>
-                                </IconButton>
+                                <FilterListIcon sx={{ color: '#b1b8bb' }} />
                             </InputAdornment>
-                        )
+                        ),
                     }}
                 />
 
-                <Stack direction="row" spacing={1} sx={{ mb: 2, flexWrap: 'wrap', gap: 1 }}>
+                <Stack direction="row" spacing={1} sx={{ mb: -1, flexWrap: 'wrap', gap: 1 }}>
                     {categories.map((category) => (
                         <Chip
                             key={category}
                             label={category}
-                            variant={category === 'All' ? 'filled' : 'outlined'}
+                            variant="filled"
                             size="small"
                             sx={{
-                                borderRadius: 1,
-                                bgcolor: category === 'All' ? 'primary.dark' : 'transparent',
-                                borderColor: 'divider',
-                                '& .MuiChip-label': {
-                                    color: category === 'All' ? 'primary.contrastText' : 'text.primary',
+                                px: 1,
+                                fontWeight: 500,
+                                color: '#fff',
+                                borderRadius: '16px',
+                                bgcolor: '#0087d6',
+                                '&:hover': {
+                                backgroundColor: '#007ac2',
                                 }
                             }}
                         />
                     ))}
-                    <Chip
-                        icon={<AddIcon />}
-                        size="small"
-                        variant="outlined"
-                        sx={{
-                            borderRadius: 1,
-                            borderStyle: 'dashed',
-                        }}
-                    />
                 </Stack>
             </Box>
 
@@ -182,18 +180,6 @@ const SavedQueries = ({ open, onToggle }) => {
                 ))}
             </List>
 
-            <Box sx={{ p: 2, borderTop: '1px solid', borderColor: 'divider' }}>
-                <Button
-                    variant="contained"
-                    fullWidth
-                    sx={{
-                        borderRadius: 2,
-                        textTransform: 'none',
-                    }}
-                >
-                    Save and update
-                </Button>
-            </Box>
         </Paper>
     )
 }
