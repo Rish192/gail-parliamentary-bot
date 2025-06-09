@@ -22,6 +22,7 @@ import SavedNotes from './components/SavedNotes'
 import SavedQueries from './components/SavedQueries'
 import RecentSessions from './components/RecentSessions'
 import SessionLog from './components/SessionLog'
+import Formulate from './components/Formulate'
 import { MenuType } from './constants/menuTypes'
 
 const darkTheme = createTheme({
@@ -75,6 +76,9 @@ function App() {
   const [leftSidebarOpen, setLeftSidebarOpen] = useState(true)
   const [rightSidebarOpen, setRightSidebarOpen] = useState(false)
   const [activeRightMenu, setActiveRightMenu] = useState(MenuType.NONE)
+
+  const [draftContent, setDraftContent] = useState('')
+
   const isMobile = useMediaQuery(darkTheme.breakpoints.down('sm'))
 
   const handleLeftDrawerToggle = () => {
@@ -113,10 +117,27 @@ function App() {
         return <RecentSessions open={rightSidebarOpen} onToggle={handleRightDrawerToggle} />
       case MenuType.SESSION_LOG:
         return <SessionLog open={rightSidebarOpen} onToggle={handleRightDrawerToggle} />
+      case MenuType.FORMULATE:
+        return (
+          <Formulate
+            open={rightSidebarOpen}
+            onToggle={handleRightDrawerToggle}
+            content={draftContent}
+          />
+        )
       default:
         return null
     }
   }
+
+  const handleDraftGenerated = (draftText) => {
+    // 1. Save it in state
+    setDraftContent(draftText || '')
+    // 2. Force‐open the Formulate panel
+    setActiveRightMenu(MenuType.FORMULATE)
+    setRightSidebarOpen(true)
+  }  
+
 
   return (
     <ThemeProvider theme={darkTheme}>
@@ -184,6 +205,9 @@ function App() {
           <MainContent
             rightSidebarOpen={rightSidebarOpen}
             leftSidebarOpen={leftSidebarOpen}
+            activeRightMenu={activeRightMenu} 
+            onDraftGenerated={handleDraftGenerated}
+            onMenuClick={handleMenuClick}
           />
           {renderRightMenu()}
         </Box>

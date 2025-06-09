@@ -32,23 +32,31 @@ import {
     Person,
     PersonAdd,
     AttachFile,
+    Download,
 } from '@mui/icons-material'
 
 import NavigateBefore from '@mui/icons-material/NavigateBefore'
 import NavigateNext from '@mui/icons-material/NavigateNext'
+import FilterAltIcon from '@mui/icons-material/FilterAlt';
+
 
 import Linkify from 'react-linkify'
 
 import axios from 'axios'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import jsPDF from 'jspdf'
+import html2canvas from 'html2canvas'
+import { MenuType } from '../constants/menuTypes'
 
-const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
+const MainContent = ({ rightSidebarOpen, leftSidebarOpen, activeRightMenu, onDraftGenerated, onMenuClick  }) => {
+    const messageRefs = useRef({})
     const [message, setMessage] = useState('')
     const [messages, setMessages] = useState([])
     const [cutoff,  setCutoff]  = useState(0.80)
     const [loading, setLoading] = useState(false)
     const messagesEndRef = useRef(null)
+    const [maxWidthPx, setMaxWidthPx] = useState(0)
 
     const BASE_URL = import.meta.env.VITE_CHAT_API_URL;
 
@@ -196,8 +204,8 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
 
     const actionButtons = [
         { icon: <Summarize />, label: 'Summarize' },
-        // { icon: <FormatColorText />, label: 'Highlight' },
-        { icon: <AutoFixHigh />, label: 'Simplify' },
+        { icon: <FormatColorText />, label: 'Highlight' },
+        //{ icon: <AutoFixHigh />, label: 'Simplify' },
         // { icon: <AutoGraph />, label: 'Graph' },
     ]
 
@@ -257,6 +265,9 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
             timestamp: new Date().toISOString(),
         };
         setMessages(prev => [...prev, aiDraftedMessage]);
+        if (typeof onDraftGenerated === 'function') {
+                onDraftGenerated(draftedText);
+        }
         } catch (error) {
         console.error('Error fetching draft response:', error);
         const errMsg = {
@@ -275,6 +286,109 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
     };
   // ────────────────────────────────────────────────────────────────────────────
 
+    const handleDownload = async (msgIndex) => {
+        const element = messageRefs.current[msgIndex]
+        if (!element) return
+
+    // 1) Convert the DOM node to canvas (white background)
+    const clone = element.cloneNode(true)
+    const wrapper = document.createElement('div')
+    wrapper.style.padding = '20px'
+    wrapper.style.backgroundColor = '#ffffff'
+    wrapper.appendChild(clone)
+
+    document.body.appendChild(wrapper)
+    const canvas = await html2canvas(wrapper, {
+        backgroundColor: '#ffffff',
+        scale: 2,
+        useCORS: true,
+    })
+    document.body.removeChild(wrapper)
+
+    // 2) Generate a PDF blob
+    const imgData = canvas.toDataURL('image/png')
+    const pdf = new jsPDF()
+    const imgProps = pdf.getImageProperties(imgData)
+    const pdfWidth = pdf.internal.pageSize.getWidth()
+    const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width
+    pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight)
+    const pdfBlob = pdf.output('blob')
+
+    // 3) If File System Access API is available, show a native “Save As…” dialog
+    if (window.showSaveFilePicker) {
+        try {
+        // Let user pick a location + filename (MIME is application/pdf)
+        const handle = await window.showSaveFilePicker({
+            suggestedName: 'response.pdf',
+            types: [
+                {
+                description: 'PDF Document',
+                accept: { 'application/pdf': ['.pdf'] },
+                },
+            ],
+        })
+
+        // Create a writable stream, write the blob, and close
+        const writable = await handle.createWritable()
+        await writable.write(pdfBlob)
+        await writable.close()
+      } catch (fsError) {
+        // If user cancels or an error occurs, silently fall back to the <a> fallback
+        console.warn('File System Access API save canceled or failed:', fsError)
+        const blobUrl = URL.createObjectURL(pdfBlob)
+        const a = document.createElement('a')
+        a.href = blobUrl
+        a.download = 'response.pdf'
+        document.body.appendChild(a)
+        a.click()
+        document.body.removeChild(a)
+        URL.revokeObjectURL(blobUrl)
+    }
+    } else {
+      // 4) Fallback for browsers that do not support showSaveFilePicker:
+        const blobUrl = URL.createObjectURL(pdfBlob)
+        const a = document.createElement('a')
+        a.href = blobUrl
+        a.download = 'response.pdf'
+        document.body.appendChild(a)
+        a.click()
+        document.body.removeChild(a)
+        URL.revokeObjectURL(blobUrl)
+    }
+    }
+
+    const handleCopy = (answerText, referencePage) => {
+    // Build the text we want to copy. 
+    let textToCopy = `ANSWER: ${answerText}`;
+
+    if (referencePage) {
+    // formatResponse(referencePage) already returns a Markdown‐style snippet
+    // for that page (e.g. "**PAGE:** X  \n\n**DOCUMENT:** ...").
+    const sourceMarkdown = formatResponse(referencePage);
+    textToCopy += `\n\nSOURCE:\n${sourceMarkdown.replace(/\*\*/g, '')}`;
+    // (Optionally strip the "**" if you only want plain text.)
+    }
+
+    navigator.clipboard
+    .writeText(textToCopy)
+    .then(() => {
+        // you can toast or console.log if desired
+        // console.log('Copied to clipboard');
+    })
+    .catch((err) => {
+        console.error('Failed to copy: ', err);
+    });
+    };
+
+    useEffect(() => {
+        let widest = 0
+        Object.values(messageRefs.current).forEach(el => {
+            if (!el || !el.offsetWidth) return
+            widest = Math.max(widest, el.offsetWidth)
+        })
+        if (widest > maxWidthPx) setMaxWidthPx(widest)
+    }, [messages])
+
 
     return (
         <Box
@@ -291,9 +405,13 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
                 gap: 2,
                 ml: 3,
                 maxWidth: {
-                    xs: '90%',  
-                    sm: '94.5%',  
-                    md: rightSidebarOpen ? 'calc(100% - 400px)' : '97%', // Desktop
+                    xs: '90%',
+                    sm: '94.5%',
+                    md: rightSidebarOpen
+                        ? (activeRightMenu === MenuType.FORMULATE 
+                             ? 'calc(100% - 750px)'      // Formulate should push out 500px
+                             : 'calc(100% - 400px)')    // All other side‐panels occupy 350px
+                        : '97%',
                 },
                 transition: 'max-width 0.3s ease',
                 bgcolor:'#F6F6F6',
@@ -337,13 +455,30 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
 
                 {/* Right: Icons */}
                 <Box sx={{ display: 'flex', gap: 1 }}>
+                    <Button
+                    variant="outlined"
+                    startIcon={<AutoFixHigh sx={{ width: 18, height: 'auto' }} />} // replace with any icon you want
+                    sx={{
+                        background: 'linear-gradient(to bottom right, #FFD95C, #FFCB42)',
+                        border: '1px solid #081A33',
+                        borderRadius: '8px',
+                        color: '#081A33',
+                        textTransform: 'none',
+                        px: 2,
+                        py: 1,
+                        fontSize: '0.875rem',
+                    }}
+                    onClick={() => {onMenuClick(MenuType.FORMULATE)}}
+                    >
+                        Formulate Response
+                    </Button>
                 <IconButton
                     sx={{
-                    border: '1px solid #081A33',
-                    borderRadius: '8px',
-                    py: 0.5,
-                    px: 1,
-                    color: '#081A33',
+                        border: '1px solid #081A33',
+                        borderRadius: '8px',
+                        py: 0.5,
+                        px: 1.5,
+                        color: '#081A33',
                     }}
                 >
                     <PersonAdd sx={{width: '18px', height: 'auto'}}/>
@@ -386,15 +521,27 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
                 }}
             >
                 {messages.map((msg, index) => {
-                    const isPagedAI = msg.type === 'ai' && Array.isArray(msg.pages)
+                    const isPagedAI = msg.type === 'ai' && Array.isArray(msg.pages) && msg.pages.length > 1 
                     const content = isPagedAI
                         ? msg.pages[msg.currentPage]       // only show the current page
                         : msg.content
+                    const referencePage = isPagedAI ? msg.pages[msg.currentPage] : null;
+                    const answerText =
+                        msg.type === 'ai' && msg.content && msg.content.answers
+                        ? msg.content.answers
+                        : msg.content;
                     const isLast = index === messages.length - 1
                     return (
                         <Box
                             key={index}
-                            ref={isLast ? messagesEndRef : null}
+                            ref={el => {
+                                if (isLast) {
+                                    messagesEndRef.current = el
+                                }
+                                if (msg.type === 'ai') {
+                                    messageRefs.current[index] = el
+                                }
+                            }}
                             sx={{
                                 display: 'flex',
                                 gap: 2,
@@ -474,8 +621,10 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
                                         color: msg.type === 'user' || msg.isError ? '#303308' : '#ffffff',
                                         borderRadius: '12px',
                                         borderTopLeftRadius: '2px',
-                                        width: 'fit-content',
-                                        maxWidth: '100%',
+                                        ...(isPagedAI
+                                            ? { width: maxWidthPx ? `${maxWidthPx}px` : 'fit-content', maxWidth: '100%' }
+                                            : { width: 'fit-content', maxWidth: '100%' }
+                                        ),
                                         boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
                                         '&:hover': {
                                             boxShadow: '0 4px 8px rgba(0, 0, 0, 0.15)',
@@ -676,6 +825,116 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
                                                 </Button>
                                             </Box>
                                         )}
+                                            {msg.type === 'ai' && (
+                                                <Box
+                                                    sx={{
+                                                    display: 'flex',
+                                                    justifyContent: 'flex-end',
+                                                    gap: 1,
+                                                    mt: 1,
+                                                    }}
+                                                >
+                                                    <IconButton size="small" sx={{ color: 'black', padding: '2px' }}>
+                                                    <Source sx={{ fontSize: 16 }} />
+                                                    </IconButton>
+                                                    <IconButton
+                                                    size="small"
+                                                    onClick={() => handleCopy(answerText, referencePage)}
+                                                    sx={{ color: 'black', padding: '2px' }}
+                                                    >
+                                                    <ContentCopy sx={{ fontSize: 16 }} />
+                                                    </IconButton>
+                                                    <IconButton size="small" sx={{ color: 'black', padding: '2px' }}>
+                                                    <IosShare sx={{ fontSize: 16 }} />
+                                                    </IconButton>
+                                                    <IconButton
+                                                    size="small"
+                                                    onClick={() => handleDownload(index)}
+                                                    sx={{ color: 'black', padding: '2px' }}
+                                                    >
+                                                    <Download sx={{ fontSize: 16 }} />
+                                                    </IconButton>
+                                                </Box>
+                                            )}
+
+                                            {/* ← pagination controls moved inside the Paper */}
+                                            {isPagedAI && (
+                                                <Box
+                                                sx={{
+                                                display: 'flex',
+                                                justifyContent: 'space-between',
+                                                alignItems: 'center',
+                                                mt: 1,
+                                                px: 1,
+                                                position: 'relative',
+                                                minHeight: 40,
+                                                }}
+                                                >
+                                                {/* Previous Button or Invisible Placeholder */}
+                                                {msg.currentPage > 0 ? (
+                                                <Button
+                                                size="large"
+                                                onClick={() => goToPage(index, -1)}
+                                                startIcon={<NavigateBefore />}
+                                                sx={{
+                                                color: '#000',
+                                                backgroundColor: '#FFD95C',
+                                                fontSize: '0.8rem',
+                                                textTransform: 'none',
+                                                px: 2,
+                                                py: 1,
+                                                '&:hover': {
+                                                backgroundColor: '#FFCB42',
+                                                },
+                                                }}
+                                                >
+                                                Previous Response
+                                                </Button>
+                                                ) : (
+                                                <Box sx={{ width: '160px', visibility: 'hidden' }} />
+                                                )}
+
+                                                {/* Response Counter - Always centered */}
+                                                <Typography
+                                                variant="caption"
+                                                sx={{
+                                                position: 'absolute',
+                                                left: '50%',
+                                                transform: 'translateX(-50%)',
+                                                color: '#fff',
+                                                fontWeight: 500,
+                                                }}
+                                                >
+                                                    {msg.currentPage + 1}/{msg.pages.length}
+                                                </Typography>
+
+                                                {/* Next Button or Invisible Placeholder */}
+                                                {msg.currentPage < msg.pages.length - 1 ? (
+                                                <Button
+                                                size="large"
+                                                onClick={() => goToPage(index, 1)}
+                                                endIcon={<NavigateNext />}
+                                                sx={{
+                                                color: '#000',
+                                                backgroundColor: '#FFD95C',
+                                                fontSize: '0.8rem',
+                                                textTransform: 'none',
+                                                px: 2,
+                                                py: 1,
+                                                '&:hover': {
+                                                backgroundColor: '#FFCB42',
+                                                },
+                                                }}
+                                                >
+                                                Next Response
+                                                </Button>
+                                                ) : (
+                                                <Box sx={{ width: '130px', visibility: 'hidden' }} />
+                                                )}
+                                                </Box>
+
+
+                                            )}
                                         </>
                                     ) : (
                                         <Linkify
@@ -705,88 +964,6 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
                                         </Linkify>
                                     )}
                                 </Paper>
-                                {msg.type === 'ai' && (
-                                    <Box
-                                        sx={{
-                                            display: 'flex',
-                                            justifyContent: 'flex-end',
-                                            gap: 1,
-                                            mt: 1,
-                                        }}
-                                    >
-                                        <IconButton
-                                            size="small"
-                                            sx={{
-                                                color: 'black',
-                                                padding: '2px',
-                                                '&:hover': {
-                                                    color: 'black',
-                                                },
-                                            }}
-                                        >
-                                            <Source sx={{ fontSize: 16 }} />
-                                        </IconButton>
-                                        <IconButton
-                                            size="small"
-                                            sx={{
-                                                color: 'black',
-                                                padding: '2px',
-                                                '&:hover': {
-                                                    color: 'black',
-                                                },
-                                            }}
-                                        >
-                                            <ContentCopy sx={{ fontSize: 16 }} />
-                                        </IconButton>
-                                        <IconButton
-                                            size="small"
-                                            sx={{
-                                                color: 'black',
-                                                padding: '2px',
-                                                '&:hover': {
-                                                    color: 'black',
-                                                },
-                                            }}
-                                        >
-                                            <IosShare sx={{ fontSize: 16 }} />
-                                        </IconButton>
-                                    </Box>
-                                )}
-
-                                {/* ← pagination controls for multi-page AI replies */}
-                                {isPagedAI && (
-                                    <Box
-                                        sx={{
-                                            display: 'flex',
-                                            justifyContent: 'space-between',
-                                            alignItems: 'center',
-                                            mt: 1,
-                                            px: 1,
-                                        }}
-                                    >
-                                        <Button
-                                            size="large"
-                                            disabled={msg.currentPage === 0}
-                                            onClick={() => goToPage(index, -1)}
-                                            startIcon={<NavigateBefore />}
-                                            color='#0088d7'
-                                        >
-                                            Prev
-                                        </Button>
-                                        <Typography size="large" variant="caption" color='#0088d7'>
-                                            Response {msg.currentPage + 1}/{msg.pages.length}
-                                        </Typography>
-                                        <Button
-                                            size="large"
-                                            disabled={msg.currentPage === msg.pages.length - 1}
-                                            onClick={() => goToPage(index, 1)}
-                                            endIcon={<NavigateNext />}
-                                            color='#0088d7'
-                                        >
-                                            Next
-                                        </Button>
-                                    </Box>
-                                )}
                             </Box>
                         </Box>
                     )
@@ -989,7 +1166,20 @@ const MainContent = ({ rightSidebarOpen, leftSidebarOpen }) => {
                                         sx={{mt:0.5}}
                                     />
                                 </Box>
-
+                            <IconButton
+                                sx={{
+                                    width: '36px',
+                                    height: '36px',
+                                    borderRadius: '8px',
+                                    color: '#FFD95C',
+                                    bgcolor: '#fff',
+                                    '&:hover': {
+                                        bgcolor: '#ddd',
+                                    },
+                                }}
+                            >
+                                <FilterAltIcon sx={{ fontSize: 18 }} />
+                            </IconButton>
                             <IconButton
                                 sx={{
                                     bgcolor: '#FFD95C',

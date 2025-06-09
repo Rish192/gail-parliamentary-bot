@@ -70,7 +70,7 @@ const SessionList = ({ open, onToggle }) => {
             }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 3 }}>
                     <Typography variant="h6" sx={{ fontWeight: 600 }}>
-                        Session List
+                        Recent Sessions
                     </Typography>
                     {open && (
                         <IconButton
@@ -86,34 +86,6 @@ const SessionList = ({ open, onToggle }) => {
                         </IconButton>
                     )}
                 </Box>
-
-                <TextField
-                    fullWidth
-                    variant="outlined"
-                    placeholder="Search here..."
-                    size="small"
-                    sx={{
-                        mb: 2,
-                        '& .MuiOutlinedInput-root': {
-                            bgcolor: 'background.paper',
-                            borderRadius: 2,
-                        }
-                    }}
-                    InputProps={{
-                        startAdornment: (
-                            <InputAdornment position="start">
-                                <SearchIcon sx={{ color: 'text.secondary' }} />
-                            </InputAdornment>
-                        ),
-                        endAdornment: (
-                            <InputAdornment position="end">
-                                <IconButton size="small">
-                                    <FilterIcon sx={{ color: 'text.secondary' }}/>
-                                </IconButton>
-                            </InputAdornment>
-                        )
-                    }}
-                />
             </Box>
 
             <List sx={{ flexGrow: 1, overflow: 'auto', px: 2, py: 1 }}>
@@ -121,17 +93,25 @@ const SessionList = ({ open, onToggle }) => {
                     <ListItem
                         key={session.id}
                         sx={{
-                            bgcolor: 'background.paper',
+                            color: '#fff',
                             borderRadius: 1,
                             mb: 1,
-                            p: 2,
+                            px: 2,
+                            py: 1,
                             display: 'flex',
                             justifyContent: 'space-between',
                             alignItems: 'center',
+                            backgroundColor: '#c0e1f4', 
+                            '&:hover': {
+                            backgroundColor: '#79bbe5', 
+                            },
+                            '&:active': {
+                            backgroundColor: '#0087d6', 
+                            },
                         }}
                     >
-                        <ListItemText primary={session.name} secondary={`ID: ${session.id}`} />
-                        <IconButton size="small" onClick={handleMenuClick} sx={{ color: 'text.secondary' }}>
+                        <ListItemText primary={session.name}/>
+                        <IconButton size="small" onClick={handleMenuClick} sx={{ color: '#fff' }}>
                             <MoreVert />
                         </IconButton>
                         <Menu
