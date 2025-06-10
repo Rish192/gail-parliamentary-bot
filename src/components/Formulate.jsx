@@ -150,7 +150,7 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
         width:
             !open || layoutMode === 'fullscreen' ? 0 :
             layoutMode === 'collapse' ? 900 :
-            layoutMode === 'expand' ? 600 :
+            layoutMode === 'expand' ? 500 :
             700,
         height: '95vh',
         position: 'fixed',
