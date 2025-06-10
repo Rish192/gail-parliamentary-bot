@@ -131,7 +131,7 @@ const Text = () => {
             </Button>
           </Box>
         ) : (
-          <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+          <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0  }}>
             <Box
               className="drag-handle"
               sx={{
@@ -168,6 +168,7 @@ const Text = () => {
                 flexDirection: 'column',
                 gap: 2,
                 overflow: 'hidden',
+                minHeight: 0,
               }}
             >
               
@@ -204,7 +205,6 @@ const Text = () => {
                 suppressContentEditableWarning
                 ref={editorRef}
                 sx={{
-                  flex: 1,
                   width: '100%',
                   fontSize: `${fontSize}px`,
                   boxSizing: 'border-box',
@@ -214,7 +214,23 @@ const Text = () => {
                   fontFamily: 'Segoe UI, sans-serif',
                   outline: 'none',
                   whiteSpace: 'pre-wrap',
-                  overflowY: 'auto',
+                  flex: 1,
+                  minHeight: 0,
+                  overflowY: 'auto !important',
+               // custom scrollbar
+                  '&::-webkit-scrollbar': {
+                    width: '4px',
+                  },
+                  '&::-webkit-scrollbar-track': {
+                    background: 'transparent',
+                  },
+                  '&::-webkit-scrollbar-thumb': {
+                    backgroundColor: '#0088d7',
+                    borderRadius: '3px',
+                  },
+                  /* Firefox */
+                  scrollbarWidth: 'thin',
+                  scrollbarColor: '#0088d7 transparent',
                   overflowWrap: 'break-word',
                   bgcolor: 'white',
                   cursor: 'text',                    
