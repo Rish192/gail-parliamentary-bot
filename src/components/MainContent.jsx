@@ -1224,13 +1224,14 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                         sx={{mt:0.5}}
                                     />
                                 </Box>
+                            
                             <IconButton
+                                onClick={() => setShowIcons(!showIcons)}
                                 sx={{
                                     width: '36px',
                                     height: '36px',
                                     borderRadius: '8px',
-                                    color: '#FFD95C',
-                                    bgcolor: '#fff',
+                                    color: '#FFD95C',                                    bgcolor: '#fff',
                                     '&:hover': {
                                         bgcolor: '#ddd',
                                     },
