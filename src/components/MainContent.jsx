@@ -440,7 +440,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                     md: layoutMode === 'fullscreen'
                         ? '97%'
                         : layoutMode === 'expand'
-                        ? 'calc(100% - 31.5vw)'
+                        ? 'calc(100% - 538px)'
                         : layoutMode === 'collapse'
                             ? 'calc(100% - 938px)'
                             : rightSidebarOpen
