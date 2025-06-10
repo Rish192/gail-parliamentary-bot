@@ -71,8 +71,8 @@ const Sidebar = ({ open, handleDrawerToggle, onMenuClick, onNotepadToggle, activ
 
         if (menuType === 'NEW_SESSION') {
             if (typeof onMenuClick === 'function') {
-            onMenuClick('NEW_SESSION')
-        }
+                onMenuClick('NEW_SESSION')
+            }
             return
         }
         if (menuType !== MenuType.NONE) {

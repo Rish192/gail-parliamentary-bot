@@ -14,6 +14,7 @@ import {
   Menu as MenuIcon,
 } from '@mui/icons-material'
 import Sidebar from './components/Sidebar'
+import { getNextSessionName } from './components/utils';
 import MainContent from './components/MainContent'
 import DocumentIngestion from './components/DocumentIngestion'
 import AIConfiguration from './components/AIConfiguration'
@@ -115,13 +116,13 @@ function App() {
 
   const handleMenuClick = (menuType) => {
       if (menuType === 'NEW_SESSION') {
-        const nextNum = sessions.length + 1
-        const newSess = { id: String(nextNum), name: `Session ${nextNum}` }
-        setSessions(prev => [...prev, newSess])
-        setActiveSessionID(newSess.id)
-        setDraftContent('')
-        setRightSidebarOpen(false)
-        setActiveRightMenu(MenuType.NONE)
+        const name = getNextSessionName(sessions);
+        const newSession = {
+           id: Date.now().toString(),   
+            name,
+          };
+        setSessions(s => [...s, newSession]);
+        setActiveSessionID(newSession.id);
         return
       }
     if (activeRightMenu === menuType && rightSidebarOpen) {
