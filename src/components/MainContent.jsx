@@ -5,7 +5,9 @@ import {
     IconButton,
     Slider,
     Typography,
+    Popper,
     Paper,
+    ClickAwayListener,
     ButtonGroup,
     Button,
     Avatar,
@@ -13,6 +15,8 @@ import {
     Toolbar,
     InputAdornment,
     SvgIcon,
+    Select,
+    MenuItem,
 } from '@mui/material'
 import {
     Send,
@@ -38,6 +42,8 @@ import {
 import NavigateBefore from '@mui/icons-material/NavigateBefore'
 import NavigateNext from '@mui/icons-material/NavigateNext'
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
+import SpeedIcon from '@mui/icons-material/Speed';
 
 
 import Linkify from 'react-linkify'
@@ -57,6 +63,15 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
     const [loading, setLoading] = useState(false)
     const messagesEndRef = useRef(null)
     const [maxWidthPx, setMaxWidthPx] = useState(0)
+    const [showFilterOptions, setShowFilterOptions] = useState(false)
+    const filterButtonRef = useRef(null)
+
+    const [fromDay, setFromDay] = useState(1);
+    const [fromMonth, setFromMonth] = useState(6);
+    const [fromYear, setFromYear] = useState(2024);
+    const [toDay, setToDay] = useState(2);
+    const [toMonth, setToMonth] = useState(6);
+    const [toYear, setToYear] = useState(2025);
 
     const BASE_URL = import.meta.env.VITE_CHAT_API_URL;
 
@@ -1132,6 +1147,136 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                             padding: '1px',
                         }}
                     >
+
+                    {/* Filter Button PopUp */}
+                    <Popper
+                    open={showFilterOptions}
+                    anchorEl={filterButtonRef.current}
+                    placement='top'
+                    modifiers={[
+                        {
+                            name: 'offset',
+                            options: {
+                                offset: [-190, 20],
+                            },
+                        },
+                    ]}
+                    sx={{zIndex: 1300}}
+                    >
+                            <Paper sx={{ p: 2, display: 'flex', gap: 1, borderRadius: 2, width: '320px', backgroundColor: 'transparent', boxShadow: 'none', border: 'none'}}>
+                                
+                                {/* Left Side */}
+
+                                <Box sx={{display: 'flex', flexDirection: 'column', gap: 1.2}}>
+                                    <Box sx={{ display: 'flex', gap: 1, height: '45px'}}>
+                                        <Box sx={{display: 'flex', flexDirection: 'column', gap: 0.2}}>
+                                            <Typography variant="caption" sx={{fontSize: '8px', ml: 0.5}} color="text.primary">From</Typography>
+                                            <Box sx={{display: 'flex', justifyContent: 'space-evenly', gap: 0.5, backgroundColor: '#fff', borderRadius: '8px', px: 0.5, alignItems: 'center', height: '28px'}}>
+                                                <Select value={fromDay} onChange={(e) => setFromDay(e.target.value)} size="small" IconComponent={() => null}
+                                                MenuProps={{anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
+                                                PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px', '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
+                                                sx={{fontSize: '10px', width: 30, height: '24px', backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
+                                                    {[...Array(31)].map((_, i) => (
+                                                        <MenuItem key={i+1} value={i+1}>{String(i+1).padStart(2, '0')}</MenuItem>
+                                                    ))}
+                                                </Select>
+                                                <Select value={fromMonth} onChange={(e) => setFromMonth(e.target.value)} size="small" IconComponent={() => null}
+                                                MenuProps={{anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
+                                                PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px', '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
+                                                sx={{fontSize: '10px', width: 30, height: '24px', backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
+                                                    {[...Array(12)].map((_, i) => (
+                                                        <MenuItem key={i+1} value={i+1}>{String(i+1).padStart(2, '0')}</MenuItem>
+                                                    ))}
+                                                </Select>
+                                                <Select value={fromYear} onChange={(e) => setFromYear(e.target.value)} size="small" IconComponent={() => null}
+                                                MenuProps={{anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
+                                                PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px', '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
+                                                sx={{fontSize: '10px', width: 70, height: '24px', backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
+                                                    {Array.from({ length: 26 }, (_, i) => 2000 + i).map((year) => (
+                                                        <MenuItem key={year} value={year}>{year}</MenuItem>
+                                                    ))}
+                                                </Select>
+                                            </Box>
+                                        </Box>
+                                        <Typography sx={{marginTop: '15px'}}>:</Typography>
+                                        <Box sx={{display: 'flex', flexDirection: 'column', gap: 0.3}}>
+                                            <Typography variant="caption" sx={{fontSize: '8px', ml: 0.5}} color="text.primary">To</Typography>
+                                            <Box sx={{display: 'flex', justifyContent: 'space-evenly', gap: 1, backgroundColor: '#fff', borderRadius: '8px', px: 0.5, alignItems: 'center', height: '28px'}}>
+                                                <Select value={toDay} onChange={(e) => setToDay(e.target.value)} size="small" IconComponent={() => null}
+                                                MenuProps={{anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
+                                                PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px', '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
+                                                sx={{fontSize: '10px', width: 30, height: '24px', backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
+                                                    {[...Array(31)].map((_, i) => (
+                                                        <MenuItem key={i+1} value={i+1}>{String(i+1).padStart(2, '0')}</MenuItem>
+                                                    ))}
+                                                </Select>
+                                                <Select value={toMonth} onChange={(e) => setToMonth(e.target.value)} size="small" IconComponent={() => null}
+                                                MenuProps={{anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
+                                                PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px', '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
+                                                sx={{fontSize: '10px', width: 30, height: '24px', backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
+                                                    {[...Array(12)].map((_, i) => (
+                                                        <MenuItem key={i+1} value={i+1}>{String(i+1).padStart(2, '0')}</MenuItem>
+                                                    ))}
+                                                </Select>
+                                                <Select value={toYear} onChange={(e) => setToYear(e.target.value)} size="small" IconComponent={() => null}
+                                                MenuProps={{anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
+                                                PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px', '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
+                                                sx={{fontSize: '10px', width: 70, height: '24px', backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
+                                                    {Array.from({ length: 26 }, (_, i) => 2000 + i).map((year) => (
+                                                        <MenuItem key={year} value={year}>{year}</MenuItem>
+                                                    ))}
+                                                </Select>
+                                            </Box>
+                                        </Box>
+                                    </Box>
+                                    <Box sx={{p: 0.5, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.5, backgroundColor: "#fff", borderRadius: '8px', height: '45px', width: '150px', marginLeft: 'auto'}}>
+                                        <Box sx={{display: 'flex', justifyContent: 'space-between', width: '100%', px: 0.5}}>
+                                            <Typography sx={{fontSize: '10px'}} variant="caption" color="text.primary">
+                                                Similarity Score 
+                                            </Typography>
+                                            <Typography sx={{fontSize: '10px'}} variant="caption" color="text.primary">
+                                                {cutoff.toFixed(2)} 
+                                            </Typography>
+                                        </Box>
+                                        <Slider
+                                        value={cutoff}
+                                        min={0}
+                                        max={1}
+                                        step={0.01}
+                                        valueLabelDisplay="auto"
+                                        onChange={(_, v) => setCutoff(v)}
+                                        sx={{
+                                            height: 4,
+                                            width: '92%',
+                                            px: 0.5,
+                                            '& .MuiSlider-thumb': {
+                                                width: 10,
+                                                height: 10,
+                                            },
+                                            '& .MuiSlider-track': {
+                                                height: 4,
+                                            },
+                                            '& .MuiSlider-rail': {
+                                                height: 4,
+                                            },
+                                        }}
+                                        />
+                                    </Box>
+                                </Box>
+
+                                {/* Right Side */}
+
+                                <Box sx={{display: 'flex', flexDirection: 'column', gap: 1.5}}>
+                                    <IconButton sx={{color: '#FFD95C', backgroundColor: '#fff', width: '45px', height: '45px', borderRadius: '8px'}}>
+                                        <CalendarMonthIcon />
+                                    </IconButton>
+                                    <IconButton sx={{color: '#FFD95C', backgroundColor: '#fff', width: '45px', height: '45px', borderRadius: '8px'}}>
+                                        <SpeedIcon />
+                                    </IconButton>
+                                </Box>
+                            </Paper>
+                    </Popper>
+                    
                     {/* Wrapper for Input + Below Buttons */}
                     <Box
                         sx={{
@@ -1188,7 +1333,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                 }}
                             />
 
-                                <Box sx={{ width: 280, ml: 1, mr: 1, display: "flex", gap: 1 }}>
+                                 {/* <Box sx={{ width: 280, ml: 1, mr: 1, display: "flex", gap: 1 }}>
                                     <TextField
                                     type="number"
                                     value={cutoff.toFixed(2)}
@@ -1223,10 +1368,11 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                         onChange={(_, v) => setCutoff(v)}
                                         sx={{mt:0.5}}
                                     />
-                                </Box>
+                                </Box>  */}
                             
                             <IconButton
-                                onClick={() => setShowIcons(!showIcons)}
+                                ref={filterButtonRef}
+                                onClick={() => setShowFilterOptions((prev) => !prev)}
                                 sx={{
                                     width: '36px',
                                     height: '36px',
@@ -1236,7 +1382,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                         bgcolor: '#ddd',
                                     },
                                 }}
-                            >
+                                >
                                 <FilterAltIcon sx={{ fontSize: 18 }} />
                             </IconButton>
                             <IconButton
@@ -1251,9 +1397,10 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                     },
                                 }}
                                 onClick={handleSend}
-                            >
+                                >
                                 <Send sx={{ fontSize: 18 }} />
                             </IconButton>
+                        </Box>
                         </Box>
 
                         {/* Bottom Row: 2 Left buttons + 1 Right button */}
@@ -1316,7 +1463,6 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                 Enhance
                             </Button>
                         </Box>
-                    </Box>
                     </Box>
                 </Box>
             </Paper>
