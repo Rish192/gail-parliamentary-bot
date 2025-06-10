@@ -20,7 +20,6 @@ import AIConfiguration from './components/AIConfiguration'
 import FAQs from './components/FAQs'
 import SavedNotes from './components/SavedNotes'
 import SavedQueries from './components/SavedQueries'
-import RecentSessions from './components/RecentSessions'
 import SessionLog from './components/SessionLog'
 import Formulate from './components/Formulate'
 import { MenuType } from './constants/menuTypes'
@@ -148,17 +147,6 @@ function App() {
         return <SavedQueries open={rightSidebarOpen} onToggle={handleRightDrawerToggle} />
       case MenuType.SAVED_NOTES:
         return <SavedNotes open={rightSidebarOpen} onToggle={handleRightDrawerToggle} />
-      case MenuType.RECENT_SESSIONS:
-        return <RecentSessions
-          open={rightSidebarOpen}
-          onToggle={handleRightDrawerToggle}
-          sessions={sessions}
-          activeSessionID={activeSessionID}
-          onSessionSelect={setActiveSessionID}
-          onRename={handleRenameSession}
-          onDelete={handleDeleteSession}
-          onReset={handleResetSession}
-        />
       case MenuType.SESSION_LOG:
         return <SessionLog open={rightSidebarOpen} onToggle={handleRightDrawerToggle} />
       case MenuType.FORMULATE:
@@ -198,6 +186,12 @@ function App() {
           onNotepadToggle={() => setShowNotepad(v => !v)}
           activeMenu={activeRightMenu}
           showNotepad={showNotepad}
+          sessions={sessions}
+          activeSessionID={activeSessionID}
+          onSessionSelect={setActiveSessionID}
+          onRename={handleRenameSession}
+          onDelete={handleDeleteSession}
+          onReset={handleResetSession}
         />
         <Box
           component="main"

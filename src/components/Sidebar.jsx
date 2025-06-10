@@ -28,6 +28,7 @@ import {
 import DifferenceIcon from '@mui/icons-material/Difference';
 import EditNoteIcon from '@mui/icons-material/EditNote';
 import { MenuType } from '../constants/menuTypes'
+import RecentSessions from './RecentSessions'
 
 const drawerWidth = 240
 
@@ -41,7 +42,7 @@ const menuItems = [
     { text: 'Saved Notes', icon: <Note />, type: MenuType.SAVED_NOTES },
     { text: 'FAQs', icon: <QuestionAnswer />, type: MenuType.FAQS },
     { text: 'Saved Queries', icon: <GetApp />, type: MenuType.SAVED_QUERIES },
-    { text: 'Recent Sessions', icon: <History />, type: MenuType.RECENT_SESSIONS },
+    //{ text: 'Recent Sessions', icon: <History />, type: MenuType.RECENT_SESSIONS },
     //{ text: 'Session Log', icon: <History />, type: MenuType.SESSION_LOG },
 ]
 
@@ -50,7 +51,13 @@ const bottomMenuItems = [
     { text: 'Support', icon: <Help />, type: MenuType.NONE },
 ]
 
-const Sidebar = ({ open, handleDrawerToggle, onMenuClick, onNotepadToggle, activeMenu , showNotepad }) => {
+const Sidebar = ({ open, handleDrawerToggle, onMenuClick, onNotepadToggle, activeMenu , showNotepad,
+    sessions,
+    activeSessionID,
+    onSessionSelect,
+    onRename,
+    onDelete,
+    onReset, }) => {
     const theme = useTheme()
     const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
@@ -152,7 +159,22 @@ const Sidebar = ({ open, handleDrawerToggle, onMenuClick, onNotepadToggle, activ
                 </>
                 )}
             </Box>
+        
+            <Box sx={{ px: 2, pb: 2 }}>
+                <RecentSessions
+                    embedded
+                    open={open}                          
+                    onToggle={handleDrawerToggle}       
+                    sessions={sessions}
+                    activeSessionID={activeSessionID}
+                    onSessionSelect={onSessionSelect}
+                    onRename={onRename}
+                    onDelete={onDelete}
+                    onReset={onReset}
+                    />
+            </Box>
 
+            <Divider sx={{ mx: 2, my: 1, borderColor: '#e0e0e0' }} />
             <List>
                 {/* Section 1: Home */}
                 <ListItem disablePadding>{renderMenuItem(menuItems[0])}</ListItem>
