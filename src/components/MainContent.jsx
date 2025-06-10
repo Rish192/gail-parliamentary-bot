@@ -846,25 +846,25 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                                     mt: 1,
                                                     }}
                                                 >
-                                                    <IconButton size="small" sx={{ color: 'black', padding: '2px' }}>
-                                                    <Source sx={{ fontSize: 16 }} />
+                                                    <IconButton size="small" sx={{ color: '#fff', padding: '2px' }}>
+                                                        <Source sx={{ fontSize: 16 }} />
                                                     </IconButton>
                                                     <IconButton
                                                     size="small"
                                                     onClick={() => handleCopy(answerText, referencePage)}
-                                                    sx={{ color: 'black', padding: '2px' }}
+                                                    sx={{ color: '#fff', padding: '2px' }}
                                                     >
-                                                    <ContentCopy sx={{ fontSize: 16 }} />
+                                                        <ContentCopy sx={{ fontSize: 16 }} />
                                                     </IconButton>
-                                                    <IconButton size="small" sx={{ color: 'black', padding: '2px' }}>
-                                                    <IosShare sx={{ fontSize: 16 }} />
+                                                    <IconButton size="small" sx={{ color: '#fff', padding: '2px' }}>
+                                                        <IosShare sx={{ fontSize: 16 }} />
                                                     </IconButton>
                                                     <IconButton
                                                     size="small"
                                                     onClick={() => handleDownload(index)}
-                                                    sx={{ color: 'black', padding: '2px' }}
+                                                    sx={{ color: '#fff', padding: '2px' }}
                                                     >
-                                                    <Download sx={{ fontSize: 16 }} />
+                                                        <Download sx={{ fontSize: 16 }} />
                                                     </IconButton>
                                                 </Box>
                                             )}

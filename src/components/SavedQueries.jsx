@@ -25,6 +25,8 @@ import {
 } from '@mui/icons-material'
 
 import FilterListIcon from '@mui/icons-material/FilterList';
+import PushPinIcon from '@mui/icons-material/PushPin';
+
 
 const SavedQueries = ({ open, onToggle }) => {
     const categories = ['All', 'HR', 'Finance', 'Procurement']
@@ -148,17 +150,25 @@ const SavedQueries = ({ open, onToggle }) => {
                 {notes.map((note, index) => (
                     <ListItem
                         key={index}
-                        sx={{
-                            bgcolor: '#f8eecf',
+                            sx={{
+                            bgcolor: '#fef2cb',
                             borderRadius: 3,
                             mb: 1,
-                            p: 2,
+                            px: 2,
+                            pt: 1,
+                            pb: 0.5,
                             display: 'flex',
                             flexDirection: 'column',
                             alignItems: 'stretch',
+                            position: 'relative',
                         }}
                     >
-                        <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
+                    `   <Box sx={{ position: 'absolute', top: 8, left: 8 }}>
+                            <IconButton size="small" >
+                                <PushPinIcon sx={{ fontSize: '1rem', color: '#444' }} />
+                            </IconButton>
+                        </Box>  
+                        <Box sx={{ display: 'flex', alignItems: 'center', mb: 0.5, mt: 0.5 }}>
                             <Typography variant="subtitle2" sx={{ flexGrow: 1, fontWeight: '600', fontSize: 'large'}}>
                                 {note.title}
                             </Typography>
@@ -174,6 +184,21 @@ const SavedQueries = ({ open, onToggle }) => {
                         <Typography variant="body2">
                             {note.content}
                         </Typography>
+                        {/* Bottom Bar: Date + Delete */}
+                        <Box sx={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            mt: 0.5,
+                        }}>
+                            <Typography variant="caption" sx={{ color: '#aaa' }}>
+                                05-06-2025
+                            </Typography>
+                            <IconButton size="small" sx={{ p: 0.5 }}>
+                                <Delete sx={{ fontSize: '1rem', color: '#f08a8a' }} />
+                            </IconButton>
+                        </Box>
+
                     </ListItem>
                 ))}
             </List>

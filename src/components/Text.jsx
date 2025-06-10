@@ -10,7 +10,7 @@ import Draggable from 'react-draggable'
 
 const Text = () => {
   const [isEditing, setIsEditing] = useState(false)
-  const [text, setText] = useState('Lorem ipsum dolor sit amet')
+  const [text, setText] = useState('Editable Notepad for GAIL')
   const [fontSize, setFontSize] = useState(16)
   const [isMaximized, setIsMaximized] = useState(false)
 
@@ -21,7 +21,6 @@ const Text = () => {
     if (isEditing && editorRef.current) {
       const el = editorRef.current
       el.focus()
-      // place caret at end
       const range = document.createRange()
       range.selectNodeContents(el)
       range.collapse(false)
@@ -94,7 +93,7 @@ const Text = () => {
               }}
             >
               <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
-                Parliamentary Query
+                GAIL Notepad
               </Typography>
               <IconButton onClick={() => setIsEditing(true)} sx={{ ml: 'auto' }}>
                 <EditIcon sx={{ color: 'black' }} />
@@ -146,7 +145,7 @@ const Text = () => {
               }}
             >
               <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
-                Parliamentary Query
+                GAIL Notepad
               </Typography>
               <IconButton sx={{ ml: 'auto', mr: 1 }} disabled>
                 <EditIcon sx={{ color: 'gray' }} />
@@ -178,22 +177,22 @@ const Text = () => {
                   alignItems: 'center',
                   borderTop: '1px solid rgba(0,0,0,0.23)',
                   borderBottom: '1px solid rgba(0,0,0,0.23)',
-                  py: 1,
+                  py: 0.5,
                 }}
               >
-                <IconButton onClick={handleBold} sx={{ borderRight: '1px solid rgba(0,0,0,0.23)' }}>
+                <IconButton size="small" onClick={handleBold} sx={{ borderRight: '0.5px solid rgba(0,0,0,0.23)', borderRadius: 0 }}>
                   <FormatBoldIcon sx={{ color: 'black' }} />
                 </IconButton>
-                <IconButton onClick={handleItalic} sx={{ borderRight: '1px solid rgba(0,0,0,0.23)' }}>
+                <IconButton size="small" onClick={handleItalic} sx={{ borderRight: '0.5px solid rgba(0,0,0,0.23)', borderRadius: 0  }}>
                   <FormatItalicIcon sx={{ color: 'black' }} />
                 </IconButton>
                 <TextField
                   type="number"
                   value={fontSize}
                   onChange={e => handleFontSizeChange(Number(e.target.value))}
-                  inputProps={{ min: 10, max: 48 }}
+                  inputProps={{ min: 8, max: 48 }}
                   size="small"
-                  sx={{ width: 60, fontSize: '0.8rem', mx: 1 }}
+                  sx={{ width: 70, fontSize: '0.8rem', mx: 0.5 }}
                 />
                 <IconButton onClick={() => setIsEditing(false)} sx={{ ml: 'auto' }}>
                   <CancelIcon sx={{ color: 'black' }} />
