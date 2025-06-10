@@ -101,6 +101,12 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
             }
         ])
         } else {
+            //count of messages
+            const countMessage = {
+                type: 'ai',
+                content: `${results.length} responses found.`,
+                timestamp: new Date().toISOString(),
+            }
         // Grouped AI message with pagination
         const pagedMessage = {
             type: 'ai',
@@ -108,7 +114,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
             currentPage: 0,               // start at page 0
             timestamp: new Date().toISOString(),
         }
-        setMessages(prev => [...prev, pagedMessage])
+        setMessages(prev => [...prev, , countMessage, pagedMessage])
         }
 
     } catch (error) {
@@ -144,8 +150,11 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
     }
     }
 
-
     const formatResponse = (response) => {
+        if (typeof response === 'string') {
+            return response
+        }
+
         if (!response) return ''
 
         if (response.text !== undefined) {
@@ -434,7 +443,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                 }}
             >
                 {/* Left: Title */}
-                 {(() => {
+                {(() => {
                     const current = sessions.find(s => s.id === activeSessionID);
                     return (
                     <Typography variant="subtitle1" sx={{ fontWeight: 600, color: '#3C3C3C' }}>
