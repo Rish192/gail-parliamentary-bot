@@ -127,7 +127,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
             currentPage: 0,               // start at page 0
             timestamp: new Date().toISOString(),
         }
-        setMessages(prev => [...prev, , countMessage, pagedMessage])
+        setMessages(prev => [...prev, countMessage, pagedMessage])
         }
 
     } catch (error) {
