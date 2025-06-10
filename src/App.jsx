@@ -74,13 +74,9 @@ const darkTheme = createTheme({
 })
 
 function App() {
-  const [sessions, setSessions] = useState(
-    Array.from({ length: 4 }, (_, i) => ({
-      id: `${i + 1}`,
-      name: `Session ${i + 1}`,
-    }))
-  );
-  const [activeSessionID, setActiveSessionID] = useState('1')
+  const initial = { id: '1', name: 'Session 1' }
+  const [sessions, setSessions]       = useState([ initial ])
+  const [activeSessionID, setActiveSessionID] = useState(initial.id)
   const [leftSidebarOpen, setLeftSidebarOpen] = useState(true)
   const [rightSidebarOpen, setRightSidebarOpen] = useState(false)
   const [activeRightMenu, setActiveRightMenu] = useState(MenuType.NONE)
@@ -88,6 +84,26 @@ function App() {
   const [draftContent, setDraftContent] = useState('')
 
   const isMobile = useMediaQuery(darkTheme.breakpoints.down('sm'))
+
+    // Sessions functionalities
+  const handleRenameSession = (id, newName) => {
+    setSessions(prev =>
+      prev.map(s => s.id === id ? { ...s, name: newName } : s)
+    )
+  }
+
+  const handleDeleteSession = (id) => {
+    setSessions(prev => prev.filter(s => s.id !== id))
+    if (activeSessionID === id && sessions.length > 1) {
+      setActiveSessionID(sessions.find(s => s.id !== id).id)
+    }
+  }
+
+  const handleResetSession = (id) => {
+    if (activeSessionID === id) {
+      setDraftContent('')
+    }
+  }
 
   const handleLeftDrawerToggle = () => {
     setLeftSidebarOpen(!leftSidebarOpen)
@@ -138,6 +154,9 @@ function App() {
           sessions={sessions}
           activeSessionID={activeSessionID}
           onSessionSelect={setActiveSessionID}
+          onRename={handleRenameSession}
+          onDelete={handleDeleteSession}
+          onReset={handleResetSession}
         />
       case MenuType.SESSION_LOG:
         return <SessionLog open={rightSidebarOpen} onToggle={handleRightDrawerToggle} />

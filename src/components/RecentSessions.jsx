@@ -29,7 +29,7 @@ import {
     History,
 } from '@mui/icons-material'
 
-const SessionList = ({ open, onToggle, sessions, activeSessionID, onSessionSelect  }) => {
+const SessionList = ({ open, onToggle, sessions, activeSessionID, onSessionSelect, onRename, onDelete, onReset  }) => {
     const [anchorEl, setAnchorEl] = useState(null);
     const handleMenuClick = (event) => {
         setAnchorEl(event.currentTarget);
@@ -142,9 +142,37 @@ const SessionList = ({ open, onToggle, sessions, activeSessionID, onSessionSelec
                             },
                         }}
                         >
-                        <MenuItem onClick={handleMenuClose}>Rename</MenuItem>
-                        <MenuItem onClick={handleMenuClose}>Export</MenuItem>
-                        <MenuItem onClick={handleMenuClose}>Delete</MenuItem>
+                            <MenuItem
+                            onClick={() => {
+                            const newName = prompt('New name for this session', session.name)
+                            if (newName) onRename(session.id, newName)
+                            handleMenuClose()
+                            }}
+                            >
+                                Rename
+                            </MenuItem>
+
+                            <MenuItem
+                                onClick={() => {
+                                if (window.confirm('Are you sure you want to delete this session?'))
+                                    onDelete(session.id)
+                                handleMenuClose()
+                                }}
+                            >
+                                Delete
+                            </MenuItem>
+
+                            <MenuItem
+                                onClick={() => {
+                                if (window.confirm('Reset this session (clears its draft)?'))
+                                    onReset(session.id)
+                                handleMenuClose()
+                                }}
+                            >
+                                Reset
+                            </MenuItem>
+
+                            <MenuItem onClick={handleMenuClose}>Export</MenuItem>
                         </Menu>
                     </ListItem>
                     )
