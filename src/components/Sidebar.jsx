@@ -26,11 +26,13 @@ import {
 } from '@mui/icons-material'
 
 import DifferenceIcon from '@mui/icons-material/Difference';
+import EditNoteIcon from '@mui/icons-material/EditNote';
 import { MenuType } from '../constants/menuTypes'
 
 const drawerWidth = 240
 
 const menuItems = [
+    { text: 'Notepad',  icon: <EditNoteIcon />, type: 'TOGGLE_NOTEPAD' },
     { text: 'Home', icon: <Home />, type: MenuType.NONE },
     //{ text: 'Formulate', icon: <DataUsage />, type: MenuType.FORMULATE },
     //{ text: 'Document Ingestion', icon: <DataUsage />, type: MenuType.DOCUMENT_INGESTION },
@@ -48,11 +50,18 @@ const bottomMenuItems = [
     { text: 'Support', icon: <Help />, type: MenuType.NONE },
 ]
 
-const Sidebar = ({ open, handleDrawerToggle, onMenuClick, activeMenu }) => {
+const Sidebar = ({ open, handleDrawerToggle, onMenuClick, onNotepadToggle, activeMenu , showNotepad }) => {
     const theme = useTheme()
     const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
     const handleMenuItemClick = (menuType) => {
+        if (menuType === 'TOGGLE_NOTEPAD') {
+            if (typeof onNotepadToggle === 'function') {
+                onNotepadToggle()
+            }
+            return
+        }
+
         if (menuType === 'NEW_SESSION') {
             if (typeof onMenuClick === 'function') {
             onMenuClick('NEW_SESSION')
@@ -77,10 +86,12 @@ const Sidebar = ({ open, handleDrawerToggle, onMenuClick, activeMenu }) => {
     const renderMenuItem = (item) => (
         <ListItemButton
             onClick={() => handleMenuItemClick(item.type)}
-            selected={activeMenu === item.type}
+            selected={item.type === 'TOGGLE_NOTEPAD' ? showNotepad : activeMenu === item.type}
             sx={{
                 pl: 2,
-                borderLeft: activeMenu === item.type ? '6px solid #303030' : '4px solid transparent',
+                borderLeft: (item.type === 'TOGGLE_NOTEPAD' ? showNotepad : activeMenu === item.type)
+                    ? '6px solid #303030'
+                    : '4px solid transparent',
                 bgcolor: 'transparent',
                 '&:hover': {
                     bgcolor: 'transparent',
@@ -93,15 +104,15 @@ const Sidebar = ({ open, handleDrawerToggle, onMenuClick, activeMenu }) => {
                 },
             }}
         >
-            <ListItemIcon sx={{ color: activeMenu === item.type ? '#303030' : '#081A3366' }}>
+            <ListItemIcon sx={{ color: (item.type === 'TOGGLE_NOTEPAD' ? showNotepad : activeMenu === item.type) ? '#303030' : '#081A3366' }}>
                 {item.icon}
             </ListItemIcon>
             <ListItemText
                 primary={item.text}
                 sx={{
                     '& .MuiListItemText-primary': {
-                        color: activeMenu === item.type ? '#303030' : '#081A3366',
-                        fontWeight: activeMenu === item.type ? 600 : 300,
+                        color: (item.type === 'TOGGLE_NOTEPAD' ? showNotepad : activeMenu === item.type) ? '#303030' : '#081A3366',
+                        fontWeight: (item.type === 'TOGGLE_NOTEPAD' ? showNotepad : activeMenu === item.type) ? 600 : 300,
                     },
                 }}
             />

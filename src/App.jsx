@@ -80,6 +80,7 @@ function App() {
   const [leftSidebarOpen, setLeftSidebarOpen] = useState(true)
   const [rightSidebarOpen, setRightSidebarOpen] = useState(false)
   const [activeRightMenu, setActiveRightMenu] = useState(MenuType.NONE)
+  const [showNotepad, setShowNotepad] = useState(false)
 
   const [draftContent, setDraftContent] = useState('')
 
@@ -187,14 +188,16 @@ function App() {
       <CssBaseline />
 
       {/*Notepad* */}
-      <Text />
+      {showNotepad && <Text />}
 
       <Box sx={{ display: 'flex', minHeight: '100vh' }}>
         <Sidebar
           open={leftSidebarOpen}
           handleDrawerToggle={handleLeftDrawerToggle}
           onMenuClick={handleMenuClick}
+          onNotepadToggle={() => setShowNotepad(v => !v)}
           activeMenu={activeRightMenu}
+          showNotepad={showNotepad}
         />
         <Box
           component="main"
