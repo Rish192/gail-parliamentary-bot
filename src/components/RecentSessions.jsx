@@ -31,11 +31,17 @@ import {
 
 const SessionList = ({ open, onToggle, sessions, activeSessionID, onSessionSelect, onRename, onDelete, onReset  }) => {
     const [anchorEl, setAnchorEl] = useState(null);
-    const handleMenuClick = (event) => {
+    const [menuSessionId, setMenuSessionId] = useState(null);
+    
+
+    const handleMenuClick = (event, sessionId) => {
+        event.stopPropagation();
         setAnchorEl(event.currentTarget);
+        setMenuSessionId(sessionId);
     };
     const handleMenuClose = () => {
         setAnchorEl(null);
+        setMenuSessionId(null);
     };
 
     return (
@@ -122,17 +128,14 @@ const SessionList = ({ open, onToggle, sessions, activeSessionID, onSessionSelec
 
                         <IconButton
                         size="small"
-                        onClick={e => {
-                            e.stopPropagation();      // don’t trigger the parent onClick
-                            handleMenuClick(e);
-                        }}
+                        onClick={e => handleMenuClick(e, session.id)}
                         sx={{ color: '#fff' }}
                         >
                         <MoreVert />
                         </IconButton>
                         <Menu
                         anchorEl={anchorEl}
-                        open={Boolean(anchorEl)}
+                        open={Boolean(anchorEl) && menuSessionId === session.id}
                         onClose={handleMenuClose}
                         sx={{
                             '& .MuiPaper-root': {
@@ -145,7 +148,7 @@ const SessionList = ({ open, onToggle, sessions, activeSessionID, onSessionSelec
                             <MenuItem
                             onClick={() => {
                             const newName = prompt('New name for this session', session.name)
-                            if (newName) onRename(session.id, newName)
+                            if (newName) onRename(menuSessionId, newName)
                             handleMenuClose()
                             }}
                             >
@@ -155,7 +158,7 @@ const SessionList = ({ open, onToggle, sessions, activeSessionID, onSessionSelec
                             <MenuItem
                                 onClick={() => {
                                 if (window.confirm('Are you sure you want to delete this session?'))
-                                    onDelete(session.id)
+                                    onDelete(menuSessionId)
                                 handleMenuClose()
                                 }}
                             >
@@ -165,7 +168,7 @@ const SessionList = ({ open, onToggle, sessions, activeSessionID, onSessionSelec
                             <MenuItem
                                 onClick={() => {
                                 if (window.confirm('Reset this session (clears its draft)?'))
-                                    onReset(session.id)
+                                    onReset(menuSessionId)
                                 handleMenuClose()
                                 }}
                             >
