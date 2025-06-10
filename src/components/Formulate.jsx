@@ -196,6 +196,7 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
                 onClick={onToggle}
                 sx={{
                 color: 'text.primary',
+                display: 'none',
                 '&:hover': {
                     bgcolor: 'action.hover',
                 },

@@ -703,42 +703,6 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                 flex: 1,
                                 minWidth: 0,
                             }}>
-                                {msg.type === 'ai' && (
-                                    <Box
-                                        sx={{
-                                            display: 'flex',
-                                            justifyContent: 'flex-end',
-                                            mt: -2,
-                                            mb: 2,
-                                            gap: 1,
-                                        }}
-                                    >
-                                        <IconButton
-                                            size="small"
-                                            sx={{
-                                                color: 'black',
-                                                padding: '0px',
-                                                '&:hover': {
-                                                    color: 'black',
-                                                },
-                                            }}
-                                        >
-                                            <Flag sx={{ fontSize: 16 }} />
-                                        </IconButton>
-                                        <IconButton
-                                            size="small"
-                                            sx={{
-                                                color: 'black',
-                                                padding: '0px',
-                                                '&:hover': {
-                                                    color: 'black',
-                                                },
-                                            }}
-                                        >
-                                            <VolumeUp sx={{ fontSize: 16 }} />
-                                        </IconButton>
-                                    </Box>
-                                )}
                                 <Paper
                                     elevation={0}
                                     sx={{
@@ -955,38 +919,43 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                                 </Button>
                                             </Box>
                                         )}
-                                            {msg.type === 'ai' && (
-                                                <Box
-                                                    sx={{
-                                                    display: 'flex',
-                                                    justifyContent: 'flex-end',
-                                                    gap: 1,
-                                                    mt: 1,
-                                                    }}
-                                                >
-                                                    <IconButton size="small" sx={{ color: '#fff', padding: '2px' }}>
+                                            {msg.type === 'ai' && ( 
+                                                ((Array.isArray(msg.pages) && msg.pages.length > 0) || (msg.content && msg.content.answers)) && (
+                                                <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
+                                                {/* Left: Flag & Volume */}
+                                                <Box sx={{ display: 'flex', gap: 1 }}>
+                                                    <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
+                                                        <Flag sx={{ fontSize: 16 }} />
+                                                    </IconButton>
+                                                    <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
+                                                        <VolumeUp sx={{ fontSize: 16 }} />
+                                                    </IconButton>
+                                                </Box>
+                                                {/* Right: Source, Copy, Share, Download */}
+                                                <Box sx={{ display: 'flex', gap: 1 }}>
+                                                    <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
                                                         <Source sx={{ fontSize: 16 }} />
                                                     </IconButton>
                                                     <IconButton
-                                                    size="small"
-                                                    onClick={() => handleCopy(answerText, referencePage)}
-                                                    sx={{ color: '#fff', padding: '2px' }}
+                                                        size="small"
+                                                        onClick={() => handleCopy(answerText, referencePage)}
+                                                        sx={{ p: '2px', color: '#fff' }}
                                                     >
                                                         <ContentCopy sx={{ fontSize: 16 }} />
                                                     </IconButton>
-                                                    <IconButton size="small" sx={{ color: '#fff', padding: '2px' }}>
+                                                    <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
                                                         <IosShare sx={{ fontSize: 16 }} />
                                                     </IconButton>
                                                     <IconButton
-                                                    size="small"
-                                                    onClick={() => handleDownload(index)}
-                                                    sx={{ color: '#fff', padding: '2px' }}
+                                                        size="small"
+                                                        onClick={() => handleDownload(index)}
+                                                        sx={{ p: '2px', color: '#fff' }}
                                                     >
                                                         <Download sx={{ fontSize: 16 }} />
                                                     </IconButton>
                                                 </Box>
-                                            )}
-
+                                            </Box>
+                                            ))}
                                             {/* ← pagination controls moved inside the Paper */}
                                             {isPagedAI && (
                                                 <Box
