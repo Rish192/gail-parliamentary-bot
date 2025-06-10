@@ -341,7 +341,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
         const writable = await handle.createWritable()
         await writable.write(pdfBlob)
         await writable.close()
-      } catch (fsError) {
+        } catch (fsError) {
         // If user cancels or an error occurs, silently fall back to the <a> fallback
         console.warn('File System Access API save canceled or failed:', fsError)
         const blobUrl = URL.createObjectURL(pdfBlob)
@@ -452,19 +452,65 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                     )
                 })()}
 
+                {/* Center: Search Box */}
                 <Typography
-                variant="subtitle2"
-                sx={{
-                    fontWeight: 600,
-                    fontSize: '1rem',
-                    color: '#3C3C3C',
-                    mx: 3,
-                    textAlign: 'center',
-                    flex: 1
-                }}
-                >
-                Parliamentary Queries
+                    variant="subtitle2"
+                    sx={{
+                        fontWeight: 600,
+                        fontSize: '1rem',
+                        color: '#3C3C3C',
+                        mx: 3,
+                        textAlign: 'center',
+                        flex: 1,
+                        display:'none' //disable dispay none if banner is needed
+                    }}
+                    >
+                    Parliamentary Queries
                 </Typography>
+                <TextField
+                    placeholder="Search here..."
+                    variant="outlined"
+                    size="small"
+                    sx={{
+                        flex: 1,
+                        maxWidth: '400px',
+                        fontWeight: 600,
+                        fontSize: '1rem',
+                        color: '#3C3C3C',
+                        mx: 3,
+                        '& .MuiOutlinedInput-root': {
+                        bgcolor: '#E9EDF3',
+                        borderRadius: '12px',
+                        color: '#515151',
+                        height: '36px',
+                        paddingRight: 1,
+                        '& fieldset': {
+                            borderColor: 'transparent',
+                            color: '#515151',
+                        },
+                        '&.Mui-focused fieldset': {
+                            borderColor: '#515151', // When focused or selecred border change
+                        },
+                        },
+                        '& input::placeholder': {
+                        color: '#888',
+                        },
+                        textAlign: 'center',
+                        flex: 1
+                    }}
+                    InputProps={{
+                        startAdornment: (
+                        <InputAdornment position="start">
+                            <Search sx={{ fontSize: 18, color: '#888' }} />
+                        </InputAdornment>
+                        ),
+                        endAdornment: (
+                        <InputAdornment position="end">
+                            <Mic sx={{ fontSize: 18, color: '#888' }} />
+                        </InputAdornment>
+                        ),
+                    }}
+                />
 
 
                 {/* Right: Icons */}
