@@ -398,6 +398,14 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
         if (widest > maxWidthPx) setMaxWidthPx(widest)
     }, [messages])
 
+    const handleActionClick = (action) => {
+        const actionTexts = {
+            "Summarize": "Please summarize this text",
+            "Highlight": "Highlight the key points",
+            "Simplify": "Explain this in simple terms"
+        };
+        setMessage(actionTexts[action] || "");
+    };
 
     return (
         <Box
@@ -1090,6 +1098,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                         <Button
                             key={button.label}
                             startIcon={button.icon}
+                            onClick={() => handleActionClick(button.label)}
                             sx={{
                                 '&:hover': {
                                     bgcolor: 'rgba(255, 255, 255, 0.05)',
