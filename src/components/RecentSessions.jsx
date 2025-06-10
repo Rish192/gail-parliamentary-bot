@@ -122,7 +122,7 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                     }}>Rename</MenuItem>
                     <MenuItem onClick={() => { if (confirm('Delete?')) onDelete(menuSessionId); handleMenuClose() }}>Delete</MenuItem>
                     <MenuItem onClick={() => { if (confirm('Reset?')) onReset(menuSessionId); handleMenuClose() }}>Reset</MenuItem>
-                    <MenuItem onClick={handleMenuClose}>Export</MenuItem>
+                    {/* <MenuItem onClick={handleMenuClose}>Export</MenuItem> */}
                     </Menu>
                 </ListItem>
                 )

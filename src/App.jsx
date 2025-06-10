@@ -83,6 +83,19 @@ function App() {
   const [showNotepad, setShowNotepad] = useState(false)
 
   const [draftContent, setDraftContent] = useState('')
+  const [sessionMessages, setSessionMessages] = useState({
+    [initial.id]: []
+  })
+
+  const messages = sessionMessages[activeSessionID] || []
+  const setMessages = (newMessages) => {
+    setSessionMessages(prev => ({
+      ...prev,
+      [activeSessionID]: typeof newMessages === 'function'
+        ? newMessages(prev[activeSessionID] || [])
+        : newMessages
+    }))
+  }
 
   const isMobile = useMediaQuery(darkTheme.breakpoints.down('sm'))
 
@@ -101,10 +114,15 @@ function App() {
   }
 
   const handleResetSession = (id) => {
+    setSessionMessages(prev => ({
+      ...prev,
+      [id]: []
+    }))
     if (activeSessionID === id) {
       setDraftContent('')
     }
-  }
+  }    
+
 
   const handleLeftDrawerToggle = () => {
     setLeftSidebarOpen(!leftSidebarOpen)
@@ -118,7 +136,7 @@ function App() {
       if (menuType === 'NEW_SESSION') {
         const name = getNextSessionName(sessions);
         const newSession = {
-           id: Date.now().toString(),   
+          id: Date.now().toString(),   
             name,
           };
         setSessions(s => [...s, newSession]);
@@ -256,6 +274,8 @@ function App() {
             activeSessionID={activeSessionID}
             onDraftGenerated={handleDraftGenerated}
             onMenuClick={handleMenuClick}
+            messages={messages}
+            setMessages={setMessages}
           />
           {renderRightMenu()}
         </Box>

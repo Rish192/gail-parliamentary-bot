@@ -38,6 +38,10 @@ import {
 import NavigateBefore from '@mui/icons-material/NavigateBefore'
 import NavigateNext from '@mui/icons-material/NavigateNext'
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
+import FullscreenIcon from '@mui/icons-material/Fullscreen';
+import ViewSidebarIcon from '@mui/icons-material/ViewSidebar';
+import ViewModuleIcon from '@mui/icons-material/ViewModule';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 
 
 import Linkify from 'react-linkify'
@@ -49,16 +53,22 @@ import jsPDF from 'jspdf'
 import html2canvas from 'html2canvas'
 import { MenuType } from '../constants/menuTypes'
 
-const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightMenu, activeSessionID, onDraftGenerated, onMenuClick  }) => {
+const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightMenu, activeSessionID, onDraftGenerated, onMenuClick, messages, setMessages }) => {
     const messageRefs = useRef({})
     const [message, setMessage] = useState('')
-    const [messages, setMessages] = useState([])
     const [cutoff,  setCutoff]  = useState(0.80)
     const [loading, setLoading] = useState(false)
     const messagesEndRef = useRef(null)
     const [maxWidthPx, setMaxWidthPx] = useState(0)
 
     const BASE_URL = import.meta.env.VITE_CHAT_API_URL;
+
+    // ─── Layout adjustment handlers ────────────────────────────────────────────
+    //const handleFullScreen = () => onLayoutChange?.('full');
+    //const handleSplit30_70 = () => onLayoutChange?.('30_70');
+    //const handleSplit70_30 = () => onLayoutChange?.('70_30');
+    //const handlePlaceholder = () => { /* placeholder, no action */ };
+
 
 
     const handleSend = async () => {
@@ -560,6 +570,19 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                     }}
                 >
                     <img src="./incognito-1.svg" alt="Incognito" style={{ width: 24, height: 24 }} />
+                </IconButton>
+                {/* ─── Layout Controls ──────────────────────────────────────────── */}
+                <IconButton size="small"  sx={{ color: '#081A33' }}>
+                    <FullscreenIcon fontSize="small" />
+                </IconButton>
+                <IconButton size="small" sx={{ color: '#081A33' }}>
+                    <ViewSidebarIcon fontSize="small" />
+                </IconButton>
+                <IconButton size="small" sx={{ color: '#081A33' }}>
+                    <ViewModuleIcon fontSize="small" />
+                </IconButton>
+                <IconButton size="small"  sx={{ color: '#081A33' }}>
+                    <MoreHorizIcon fontSize="small" />
                 </IconButton>
                 </Box>
             </Box>
