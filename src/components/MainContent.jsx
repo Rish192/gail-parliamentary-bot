@@ -42,6 +42,7 @@ import FullscreenIcon from '@mui/icons-material/Fullscreen';
 import ViewSidebarIcon from '@mui/icons-material/ViewSidebar';
 import ViewModuleIcon from '@mui/icons-material/ViewModule';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import AspectRatioIcon from '@mui/icons-material/AspectRatio'
 
 
 import Linkify from 'react-linkify'
@@ -53,6 +54,10 @@ import jsPDF from 'jspdf'
 import html2canvas from 'html2canvas'
 import { MenuType } from '../constants/menuTypes'
 
+import fullscreenIcon from '../assets/full.png'
+import collapseIcon from '../assets/collapse.png'
+import expandIcon from '../assets/expand.png'
+
 const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightMenu, activeSessionID, onDraftGenerated, onMenuClick, messages, setMessages }) => {
     const messageRefs = useRef({})
     const [message, setMessage] = useState('')
@@ -63,13 +68,11 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
 
     const BASE_URL = import.meta.env.VITE_CHAT_API_URL;
 
-    // ─── Layout adjustment handlers ────────────────────────────────────────────
-    //const handleFullScreen = () => onLayoutChange?.('full');
-    //const handleSplit30_70 = () => onLayoutChange?.('30_70');
-    //const handleSplit70_30 = () => onLayoutChange?.('70_30');
-    //const handlePlaceholder = () => { /* placeholder, no action */ };
-
-
+    const [showLayoutIcons, setShowLayoutIcons] = useState(false)
+    
+    const toggleLayoutIcons = () => {
+        setShowLayoutIcons(prev => !prev)
+    }
 
     const handleSend = async () => {
     const query = message.trim()
@@ -436,7 +439,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                     sm: '94.5%',
                     md: rightSidebarOpen
                         ? (activeRightMenu === MenuType.FORMULATE 
-                                ? 'calc(100% - 750px)'      
+                                ? 'calc(100% - 738px)'      
                                 : 'calc(100% - 500px)')    
                         : '97%',
                 },
@@ -572,17 +575,32 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                     <img src="./incognito-1.svg" alt="Incognito" style={{ width: 24, height: 24 }} />
                 </IconButton>
                 {/* ─── Layout Controls ──────────────────────────────────────────── */}
-                <IconButton size="small"  sx={{ color: '#081A33' }}>
-                    <FullscreenIcon fontSize="small" />
-                </IconButton>
-                <IconButton size="small" sx={{ color: '#081A33' }}>
-                    <ViewSidebarIcon fontSize="small" />
-                </IconButton>
-                <IconButton size="small" sx={{ color: '#081A33' }}>
-                    <ViewModuleIcon fontSize="small" />
-                </IconButton>
-                <IconButton size="small"  sx={{ color: '#081A33' }}>
-                    <MoreHorizIcon fontSize="small" />
+                    {showLayoutIcons && (
+                        <>
+                        <IconButton size="small" sx={{ color: '#081A33' }}>
+                            <img src={collapseIcon} alt="Collapse" style={{ width: 20, height: 20 }} />
+                        </IconButton>
+                        <IconButton size="small" sx={{ color: '#081A33' }}>
+                            <img src={expandIcon} alt="Expand" style={{ width: 20, height: 20 }} />
+                        </IconButton>
+                        <IconButton size="small" sx={{ color: '#081A33' }}>
+                            <img src={fullscreenIcon} alt="Fullscreen" style={{ width: 20, height: 20 }} />
+                        </IconButton>
+                        </>
+                    )}
+                <IconButton
+                    size="small"
+                    onClick={toggleLayoutIcons}
+                    sx={{
+                    backgroundColor: '#ffd24e',
+                    color: '#081A33',
+                    borderRadius: 1,
+                    '&:hover': {
+                        backgroundColor: '#FFD700',
+                    },
+                    }}
+                >
+                    <AspectRatioIcon fontSize="small" style={{ width: 20, height: 20 }} />
                 </IconButton>
                 </Box>
             </Box>

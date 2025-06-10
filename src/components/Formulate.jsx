@@ -146,7 +146,6 @@ const Formulate = ({ open, onToggle, content }) => {
         pdf.save('response.pdf')
     }
 
-
     return (
     <Paper
         sx={{

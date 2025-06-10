@@ -67,7 +67,7 @@ const Text = () => {
           position: 'fixed',
           left: isMaximized ? '10vw' : '100px',
           top: isMaximized ? '20vh' : '100px',
-          bgcolor: 'rgb(227,233,240)',
+          bgcolor: 'rgba(200, 223, 250, 0.6)',
           borderRadius: 2,
           boxShadow: 6,
           p: 2,

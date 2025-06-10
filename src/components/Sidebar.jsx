@@ -31,6 +31,7 @@ import { MenuType } from '../constants/menuTypes'
 import RecentSessions from './RecentSessions'
 
 const drawerWidth = 240
+const collapsedWidth = 56
 
 const menuItems = [
     { text: 'Notepad',  icon: <EditNoteIcon />, type: 'TOGGLE_NOTEPAD' },
@@ -229,7 +230,7 @@ const Sidebar = ({ open, handleDrawerToggle, onMenuClick, onNotepadToggle, activ
         <Box
             component="nav"
             sx={{
-                width: { sm: open ? drawerWidth : 0 },
+                width: { sm: open ? drawerWidth : collapsedWidth},
                 flexShrink: { sm: 0 },
                 transition: theme.transitions.create('width', {
                     easing: theme.transitions.easing.sharp,
@@ -250,12 +251,12 @@ const Sidebar = ({ open, handleDrawerToggle, onMenuClick, onNotepadToggle, activ
                         height: '95vh',
                         marginLeft: '1.5vh',
                         boxSizing: 'border-box',
-                        width: open ? drawerWidth : 0,
+                        width: open ? drawerWidth : collapsedWidth,
                         bgcolor: '#FFFFFF',
                         borderRight: '0.5px solid rgba(255, 255, 255, 0.15)',
                         boxShadow: '0px 4px 8px rgba(18, 18, 18, 0.25)',
                         borderRadius: '15px',
-                        transform: !open ? `translateX(-${drawerWidth}px)` : 'none',
+                        transform: !open ? `translateX(-${drawerWidth - collapsedWidth}px)` : 'none',
                         transition: theme.transitions.create('transform', {
                             easing: theme.transitions.easing.sharp,
                             duration: theme.transitions.duration.enteringScreen,
