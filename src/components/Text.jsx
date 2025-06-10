@@ -17,7 +17,6 @@ const Text = () => {
   const nodeRef = useRef(null)
   const editorRef = useRef(null)
 
-  // When entering edit mode, focus and move caret to end
   useEffect(() => {
     if (isEditing && editorRef.current) {
       const el = editorRef.current
@@ -80,7 +79,7 @@ const Text = () => {
         }}
       >
         {!isEditing ? (
-          // View Mode
+          
           <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
             <Box
               className="drag-handle"
@@ -133,7 +132,6 @@ const Text = () => {
             </Button>
           </Box>
         ) : (
-          // Edit Mode
           <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
             <Box
               className="drag-handle"
@@ -173,7 +171,7 @@ const Text = () => {
                 overflow: 'hidden',
               }}
             >
-              {/* Controls */}
+              
               <Box
                 sx={{
                   display: 'flex',
@@ -201,8 +199,7 @@ const Text = () => {
                   <CancelIcon sx={{ color: 'black' }} />
                 </IconButton>
               </Box>
-
-              {/* Editable Region */}
+              
               <Box
                 contentEditable
                 suppressContentEditableWarning
@@ -221,7 +218,7 @@ const Text = () => {
                   overflowY: 'auto',
                   overflowWrap: 'break-word',
                   bgcolor: 'white',
-                  cursor: 'text',                    // ← I-beam here
+                  cursor: 'text',                    
                 }}
                 dangerouslySetInnerHTML={{ __html: text }}
               />

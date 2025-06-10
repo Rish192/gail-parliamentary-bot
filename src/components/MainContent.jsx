@@ -434,9 +434,14 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                 }}
             >
                 {/* Left: Title */}
-                <Typography variant="subtitle1" sx={{ fontWeight: 600, color: '#3C3C3C' }}>
-                    {sessions && `Session ${activeSessionID}`}
-                </Typography>
+                 {(() => {
+                    const current = sessions.find(s => s.id === activeSessionID);
+                    return (
+                    <Typography variant="subtitle1" sx={{ fontWeight: 600, color: '#3C3C3C' }}>
+                        {current ? current.name : ''}
+                    </Typography>
+                    )
+                })()}
 
                 <Typography
                 variant="subtitle2"
