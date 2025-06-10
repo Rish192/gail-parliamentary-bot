@@ -168,18 +168,20 @@ const SavedQueries = ({ open, onToggle }) => {
                                 <PushPinIcon sx={{ fontSize: '1rem', color: '#444' }} />
                             </IconButton>
                         </Box>  
+                        <Box sx={{ position: 'absolute', top: 8, right: 8 }}>
+                            <Stack direction="row" spacing={1}>
+                                <IconButton size="small" sx={{ height: 24, width: 24, bgcolor: '#0087d6', borderRadius: 1 }}>
+                                <ContentCopy sx={{ fontSize: '0.8rem', color: '#fff' }} />
+                                </IconButton>
+                                <IconButton size="small" sx={{ height: 24, width: 24, bgcolor: '#0087d6', borderRadius: 1 }}>
+                                <Download sx={{ fontSize: '0.8rem', color: '#fff' }} />
+                                </IconButton>
+                            </Stack>
+                        </Box>
                         <Box sx={{ display: 'flex', alignItems: 'center', mb: 0.5, mt: 0.5 }}>
                             <Typography variant="subtitle2" sx={{ flexGrow: 1, fontWeight: '600', fontSize: 'large'}}>
                                 {note.title}
                             </Typography>
-                            <Stack direction="row" spacing={1}>
-                                <IconButton size="smaller" sx={{height: 24, width: 24, bgcolor: '#0087d6',  borderRadius: 1,}}>
-                                    <ContentCopy sx={{ fontSize: '0.8rem' ,color: '#fff', }} />
-                                </IconButton>
-                                <IconButton size="smaller" sx={{height: 24, width: 24, bgcolor: '#0087d6',  borderRadius: 1,}}>
-                                    <Download sx={{ fontSize: '0.8rem' ,color: '#fff', }} />
-                                </IconButton>
-                            </Stack>
                         </Box>
                         <Typography variant="body2">
                             {note.content}
