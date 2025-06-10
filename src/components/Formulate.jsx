@@ -36,9 +36,7 @@ import jsPDF from 'jspdf'
 import html2canvas from 'html2canvas'
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
 
-
-
-const Formulate = ({ open, onToggle, content }) => {
+const Formulate = ({ open, onToggle, content, layoutMode }) => {
 
     const [message, setMessage] = useState('')
     const [messages, setMessages] = useState([])
@@ -149,7 +147,11 @@ const Formulate = ({ open, onToggle, content }) => {
     return (
     <Paper
         sx={{
-        width: open ? 700 : 0,
+        width:
+            !open || layoutMode === 'fullscreen' ? 0 :
+            layoutMode === 'collapse' ? 900 :
+            layoutMode === 'expand' ? 600 :
+            700,
         height: '95vh',
         position: 'fixed',
         right: '1.5vh',

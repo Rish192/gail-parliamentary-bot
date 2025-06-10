@@ -58,7 +58,7 @@ import fullscreenIcon from '../assets/full.png'
 import collapseIcon from '../assets/collapse.png'
 import expandIcon from '../assets/expand.png'
 
-const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightMenu, activeSessionID, onDraftGenerated, onMenuClick, messages, setMessages }) => {
+const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightMenu, activeSessionID, onDraftGenerated, onMenuClick, messages, setMessages, layoutMode, setLayoutMode }) => {
     const messageRefs = useRef({})
     const [message, setMessage] = useState('')
     const [cutoff,  setCutoff]  = useState(0.80)
@@ -437,11 +437,15 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                 maxWidth: {
                     xs: '90%',
                     sm: '94.5%',
-                    md: rightSidebarOpen
-                        ? (activeRightMenu === MenuType.FORMULATE 
-                                ? 'calc(100% - 738px)'      
-                                : 'calc(100% - 500px)')    
-                        : '97%',
+                    md: layoutMode === 'fullscreen'
+                        ? '97%'
+                        : layoutMode === 'expand'
+                        ? 'calc(100% - 638px)'
+                        : layoutMode === 'collapse'
+                            ? 'calc(100% - 938px)'
+                            : rightSidebarOpen
+                            ? (activeRightMenu === MenuType.FORMULATE ? 'calc(100% - 738px)' : 'calc(100% - 500px)')
+                            : '97%',
                 },
                 transition: 'max-width 0.3s ease',
                 bgcolor:'#F6F6F6',
@@ -536,23 +540,6 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
 
                 {/* Right: Icons */}
                 <Box sx={{ display: 'flex', gap: 1 }}>
-                    <Button
-                    variant="outlined"
-                    startIcon={<AutoFixHigh sx={{ width: 18, height: 'auto' }} />} // replace with any icon you want
-                    sx={{
-                        background: 'linear-gradient(to bottom right, #FFD95C, #FFCB42)',
-                        border: '1px solid #081A33',
-                        borderRadius: '8px',
-                        color: '#081A33',
-                        textTransform: 'none',
-                        px: 2,
-                        py: 1,
-                        fontSize: '0.875rem',
-                    }}
-                    onClick={() => {onMenuClick(MenuType.FORMULATE)}}
-                    >
-                        Formulate Response
-                    </Button>
                 <IconButton
                     sx={{
                         border: '1px solid #081A33',
@@ -560,6 +547,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                         py: 0.5,
                         px: 1.5,
                         color: '#081A33',
+                        display: 'none'
                     }}
                 >
                     <PersonAdd sx={{width: '18px', height: 'auto'}}/>
@@ -577,31 +565,51 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                 {/* ─── Layout Controls ──────────────────────────────────────────── */}
                     {showLayoutIcons && (
                         <>
-                        <IconButton size="small" sx={{ color: '#081A33' }}>
+                        <IconButton size="small" sx={{ color: '#081A33' }} 
+                            onClick={() => {
+                                setLayoutMode('collapse')
+                                if (activeRightMenu != MenuType.FORMULATE) {
+                                onMenuClick(MenuType.FORMULATE)
+                                }
+                            }}
+                            >
                             <img src={collapseIcon} alt="Collapse" style={{ width: 20, height: 20 }} />
                         </IconButton>
-                        <IconButton size="small" sx={{ color: '#081A33' }}>
+                        <IconButton size="small" sx={{ color: '#081A33' }} 
+                        onClick={() => {
+                            setLayoutMode('expand')
+                            if (activeRightMenu != MenuType.FORMULATE) {
+                            onMenuClick(MenuType.FORMULATE)
+                            }
+                        }}>
                             <img src={expandIcon} alt="Expand" style={{ width: 20, height: 20 }} />
                         </IconButton>
-                        <IconButton size="small" sx={{ color: '#081A33' }}>
+                        <IconButton size="small" sx={{ color: '#081A33' }} 
+                        onClick={() => {
+                            setLayoutMode('fullscreen')
+                            if (activeRightMenu === MenuType.FORMULATE) {
+                            onMenuClick(MenuType.FORMULATE)
+                            }
+                        }}
+                        >
                             <img src={fullscreenIcon} alt="Fullscreen" style={{ width: 20, height: 20 }} />
                         </IconButton>
                         </>
                     )}
-                <IconButton
-                    size="small"
-                    onClick={toggleLayoutIcons}
-                    sx={{
-                    backgroundColor: '#ffd24e',
-                    color: '#081A33',
-                    borderRadius: 1,
-                    '&:hover': {
-                        backgroundColor: '#FFD700',
-                    },
-                    }}
-                >
-                    <AspectRatioIcon fontSize="small" style={{ width: 20, height: 20 }} />
-                </IconButton>
+                    <IconButton
+                        size="small"
+                        onClick={toggleLayoutIcons}
+                        sx={{
+                        backgroundColor: '#ffd24e',
+                        color: '#081A33',
+                        borderRadius: 1,
+                        '&:hover': {
+                            backgroundColor: '#FFD700',
+                        },
+                        }}
+                    >
+                        <AspectRatioIcon fontSize="small" style={{ width: 20, height: 20 }} />
+                    </IconButton>
                 </Box>
             </Box>
             </Toolbar>

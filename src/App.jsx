@@ -86,6 +86,9 @@ function App() {
   const [sessionMessages, setSessionMessages] = useState({
     [initial.id]: []
   })
+    
+  const [layoutMode, setLayoutMode] = useState('default')
+
 
   const messages = sessionMessages[activeSessionID] || []
   const setMessages = (newMessages) => {
@@ -174,6 +177,7 @@ function App() {
             open={rightSidebarOpen}
             onToggle={handleRightDrawerToggle}
             content={draftContent}
+            layoutMode={layoutMode}
           />
         )
       default:
@@ -276,6 +280,8 @@ function App() {
             onMenuClick={handleMenuClick}
             messages={messages}
             setMessages={setMessages}
+            layoutMode={layoutMode}                
+            setLayoutMode={setLayoutMode}     
           />
           {renderRightMenu()}
         </Box>
