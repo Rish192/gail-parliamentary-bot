@@ -1,3 +1,4 @@
+import React, { useState } from 'react'
 import {
     Box,
     Paper,
@@ -6,11 +7,12 @@ import {
     TextField,
     InputAdornment,
     List,
-    ListItem,
+    ListItemButton,
     ListItemText,
     Chip,
     Divider,
     Stack,
+    Collapse,
 } from '@mui/material'
 import {
     QuestionAnswer,
@@ -18,25 +20,35 @@ import {
     Search as SearchIcon,
     KeyboardArrowRight,
 } from '@mui/icons-material'
-
-import FilterListIcon from '@mui/icons-material/FilterList';
+import FilterListIcon from '@mui/icons-material/FilterList'
 
 const FAQs = ({ open, onToggle }) => {
     const categories = ['All', 'HR', 'Finance', 'Procurement']
-    const faqs = [
+    const initialFaqs = [
         {
             question: "What is GAIL's role in India's energy sector?",
+            answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
             isExpanded: false,
         },
         {
             question: "What initiatives has GAIL undertaken for expanding the natural gas pipeline network?",
+            answer: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
             isExpanded: false,
         },
         {
             question: "How does GAIL support government initiatives like 'Make in India' and 'Aatmanirbhar Bharat'?",
+            answer: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
             isExpanded: false,
         },
     ]
+
+    const [faqs, setFaqs] = useState(initialFaqs)
+
+    const handleToggle = (index) => {
+        setFaqs(prev => prev.map((faq, i) =>
+            i === index ? { ...faq, isExpanded: !faq.isExpanded } : faq
+        ))
+    }
 
     return (
         <Paper
@@ -67,7 +79,7 @@ const FAQs = ({ open, onToggle }) => {
             }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <QuestionAnswer /> 
+                        <QuestionAnswer />
                         <Typography variant="h6" sx={{ fontWeight: 600 }}>
                             FAQs
                         </Typography>
@@ -77,9 +89,7 @@ const FAQs = ({ open, onToggle }) => {
                             onClick={onToggle}
                             sx={{
                                 color: 'text.primary',
-                                '&:hover': {
-                                    bgcolor: 'action.hover',
-                                },
+                                '&:hover': { bgcolor: 'action.hover' },
                             }}
                         >
                             <ChevronRight />
@@ -97,7 +107,7 @@ const FAQs = ({ open, onToggle }) => {
                         '& .MuiOutlinedInput-root': {
                             bgcolor: '#c0e1f4',
                             borderRadius: 10,
-                        }
+                        },
                     }}
                     InputProps={{
                         startAdornment: (
@@ -118,7 +128,7 @@ const FAQs = ({ open, onToggle }) => {
                         <Chip
                             key={category}
                             label={category}
-                            variant={category === 'ALL' ? 'filled' : 'outlined'}
+                            variant={category === 'All' ? 'filled' : 'outlined'}
                             sx={{
                                 px: 0.5,
                                 fontSize: '10px',
@@ -132,32 +142,41 @@ const FAQs = ({ open, onToggle }) => {
 
             <List sx={{ flexGrow: 1, overflow: 'auto', px: 2, py: 1 }}>
                 {faqs.map((faq, index) => (
-                    <ListItem
-                        key={index}
-                        sx={{
-                            bgcolor: '#f8eecf',
-                            borderRadius: 3,
-                            mb: 1,
-                            p: 2,
-                            cursor: 'pointer',
-                            '&:hover': {
-                                bgcolor: '#ffd350',
-                            },
-                        }}
-                    >
-                        <ListItemText
-                            primary={faq.question}
-                            primaryTypographyProps={{
-                                variant: 'body2',
-                                sx: { color: 'text.primary', fontWeight: '600' }
+                    <Box key={index} sx={{ mb: 1, borderRadius: 3, overflow: 'hidden' }}>
+                        <ListItemButton
+                            onClick={() => handleToggle(index)}
+                            sx={{
+                                bgcolor: '#f8eecf',
+                                '&:hover': { bgcolor: '#ffd350' },
                             }}
-                        />
-                        <KeyboardArrowRight sx={{ color: '#000' }} />
-                    </ListItem>
+                        >
+                            <ListItemText
+                                primary={faq.question}
+                                primaryTypographyProps={{
+                                    variant: 'body2',
+                                    sx: { color: 'text.primary', fontWeight: 600 },
+                                }}
+                            />
+                            <KeyboardArrowRight
+                                sx={{
+                                    color: '#000',
+                                    transform: faq.isExpanded ? 'rotate(90deg)' : 'rotate(0deg)',
+                                    transition: 'transform 0.2s ease',
+                                }}
+                            />
+                        </ListItemButton>
+                        <Collapse in={faq.isExpanded} timeout="auto" unmountOnExit>
+                            <Box sx={{ p: 2, bgcolor: '#ffffff' }}>
+                                <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                                    {faq.answer}
+                                </Typography>
+                            </Box>
+                        </Collapse>
+                    </Box>
                 ))}
             </List>
         </Paper>
     )
 }
 
-export default FAQs 
+export default FAQs

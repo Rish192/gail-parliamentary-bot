@@ -45,12 +45,30 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
     };
 
     const content = (
-    <>
-        <List sx={{
-            flexGrow: embedded ? 'unset' : 1,
+        <Box
+        sx={{
+            flex: 1,
             minHeight: embedded ? 175 : 'auto',
             maxHeight: embedded ? 175 : 'auto',
-            overflow: embedded ? 'auto' : 'hidden',
+            overflowY: embedded ? 'auto !important' : 'hidden',
+            overflowX: 'hidden',
+            ...(embedded && {
+            // Chrome, Edge, Safari
+            '&::-webkit-scrollbar': {
+                width: '4px',
+            },
+            '&::-webkit-scrollbar-track': {
+                background: 'transparent',
+            },
+            '&::-webkit-scrollbar-thumb': {
+                backgroundColor: '#0088d7',
+                borderRadius: '3px',
+            },
+            scrollbarWidth: 'thin',
+            scrollbarColor: '#0088d7 transparent',
+            }),
+        }}>
+        <List sx={{
             px: embedded ? 0 : 2,
             py: 1,
         }}>
@@ -109,7 +127,7 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                 )
             })}
             </List>
-        </>
+        </Box>
     )
     if (embedded) {
         return <Box sx={{ px: 2, pt: 1 }}>{content}</Box>
