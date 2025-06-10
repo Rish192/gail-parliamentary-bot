@@ -42,13 +42,10 @@ import {
 import NavigateBefore from '@mui/icons-material/NavigateBefore'
 import NavigateNext from '@mui/icons-material/NavigateNext'
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
-import FullscreenIcon from '@mui/icons-material/Fullscreen';
-import ViewSidebarIcon from '@mui/icons-material/ViewSidebar';
-import ViewModuleIcon from '@mui/icons-material/ViewModule';
-import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import AspectRatioIcon from '@mui/icons-material/AspectRatio'
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import SpeedIcon from '@mui/icons-material/Speed';
+import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 
 
 import Linkify from 'react-linkify'
@@ -925,15 +922,6 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                                 {/* Left: Flag & Volume */}
                                                 <Box sx={{ display: 'flex', gap: 1 }}>
                                                     <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
-                                                        <Flag sx={{ fontSize: 16 }} />
-                                                    </IconButton>
-                                                    <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
-                                                        <VolumeUp sx={{ fontSize: 16 }} />
-                                                    </IconButton>
-                                                </Box>
-                                                {/* Right: Source, Copy, Share, Download */}
-                                                <Box sx={{ display: 'flex', gap: 1 }}>
-                                                    <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
                                                         <Source sx={{ fontSize: 16 }} />
                                                     </IconButton>
                                                     <IconButton
@@ -946,12 +934,21 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                                     <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
                                                         <IosShare sx={{ fontSize: 16 }} />
                                                     </IconButton>
+                                                </Box>
+                                                {/* Right: Source, Copy, Share, Download */}
+                                                <Box sx={{ display: 'flex', gap: 1 }}>
+                                                    <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
+                                                        <BookmarkBorderIcon sx={{ fontSize: 16 }} />
+                                                    </IconButton>
                                                     <IconButton
                                                         size="small"
                                                         onClick={() => handleDownload(index)}
                                                         sx={{ p: '2px', color: '#fff' }}
                                                     >
                                                         <Download sx={{ fontSize: 16 }} />
+                                                    </IconButton>
+                                                    <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
+                                                        <VolumeUp sx={{ fontSize: 16 }} />
                                                     </IconButton>
                                                 </Box>
                                             </Box>
