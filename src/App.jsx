@@ -80,7 +80,9 @@ function App() {
   const [leftSidebarOpen, setLeftSidebarOpen] = useState(true)
   const [showNotepad, setShowNotepad] = useState(false)
 
-  const [draftContent, setDraftContent] = useState('')
+  const [sessionDrafts, setSessionDrafts] = useState({
+      [ initial.id ]: ''
+  })
   const [sessionMessages, setSessionMessages] = useState({
     [initial.id]: []
   })
@@ -111,20 +113,51 @@ function App() {
   }
 
   const handleDeleteSession = (id) => {
-    setSessions(prev => prev.filter(s => s.id !== id))
-    if (activeSessionID === id && sessions.length > 1) {
-      setActiveSessionID(sessions.find(s => s.id !== id).id)
-    }
+    setSessions(prevSessions => {
+     // 1) drop the deleted session
+      const remaining = prevSessions.filter(s => s.id !== id)
+
+      // 2) create new session
+      const newName = getNextSessionName(remaining)
+     const newId   = Date.now().toString()
+
+      // 3) update sessions list
+      const updatedSessions = [
+        ...remaining,
+        { id: newId, name: newName }
+      ]
+
+      // 4) prune old data & init new session’s storage
+      setSessionMessages(old => {
+        const copy = { ...old }
+        delete copy[id]
+        copy[newId] = []
+        return copy
+      })
+      setSessionDrafts(old => {
+        const copy = { ...old }
+        delete copy[id]
+        copy[newId] = ''
+        return copy
+      })
+
+      // 5) switch to new session
+      setActiveSessionID(newId)
+
+      return updatedSessions
+    })
   }
+
 
   const handleResetSession = (id) => {
     setSessionMessages(prev => ({
       ...prev,
       [id]: []
     }))
-    if (activeSessionID === id) {
-      setDraftContent('')
-    }
+    setSessionDrafts(prev => ({
+      ...prev,
+      [id]: ''
+    }))
   }    
 
 
@@ -138,15 +171,18 @@ function App() {
 
   const handleMenuClick = (menuType) => {
       if (menuType === 'NEW_SESSION') {
-        const name = getNextSessionName(sessions);
-        const newSession = {
-          id: Date.now().toString(),   
-            name,
-          };
-        setSessions(s => [...s, newSession]);
-        setActiveSessionID(newSession.id);
-        return
-      }
+      const name = getNextSessionName(sessions);
+      const newId = Date.now().toString();
+      const newSession = { id: newId, name };
+      // add to sessions
+      setSessions(s => [...s, newSession]);
+      // initialize its messages + draft
+      setSessionMessages(prev => ({ ...prev, [newId]: [] }));
+      setSessionDrafts(prev => ({ ...prev, [newId]: '' }));
+      // make it active
+      setActiveSessionID(newId);
+      return;
+    }
     if (menuType !== MenuType.FORMULATE && layoutMode === 'collapse') {
       setLayoutMode('expand');
     }
@@ -180,8 +216,9 @@ function App() {
           <Formulate
             open={rightSidebarOpen}
             onToggle={handleRightDrawerToggle}
-            content={draftContent}
+            content={sessionDrafts[activeSessionID] || ''}
             layoutMode={layoutMode}
+            sessionId={activeSessionID}
           />
         )
       default:
@@ -190,12 +227,15 @@ function App() {
   }
 
   const handleDraftGenerated = (draftText) => {
-    // 1. Save it in state
-    setDraftContent(draftText || '')
-    // 2. Force‐open the Formulate panel
+    // save into this session’s draft
+    setSessionDrafts(prev => ({
+      ...prev,
+      [activeSessionID]: draftText || ''
+    }))
+    // open Formulate
     setActiveRightMenu(MenuType.FORMULATE)
     setRightSidebarOpen(true)
-  }  
+  }
 
 
   return (

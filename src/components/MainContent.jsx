@@ -298,12 +298,12 @@ const MainContent = ({
         });
         const draftedText = resp.data?.results || "Couldn't generate a draft.";
 
-        const aiDraftedMessage = {
-            type: 'ai',
-            content: { error: false, answers: draftedText },
-            timestamp: new Date().toISOString(),
-        };
-        setMessages(prev => [...prev, aiDraftedMessage]);
+        //const aiDraftedMessage = {
+          //  type: 'ai',
+            //content: { error: false, answers: draftedText },
+            //timestamp: new Date().toISOString(),
+        //};
+        //setMessages(prev => [...prev, aiDraftedMessage]);
         if (typeof onDraftGenerated === 'function') {
                 onDraftGenerated(draftedText);
         }
