@@ -49,8 +49,8 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
         <Box
         sx={{
             flex: 1,
-            minHeight: embedded ? 175 : 'auto',
-            maxHeight: embedded ? 175 : 'auto',
+            minHeight: embedded ? 125 : 'auto',
+            maxHeight: embedded ? 125 : 'auto',
             overflowY: embedded ? 'auto !important' : 'hidden',
             overflowX: 'hidden',
             ...(embedded && {

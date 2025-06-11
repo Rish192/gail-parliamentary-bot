@@ -13,6 +13,7 @@ import {
     Stack,
     Button,
     Divider,
+    Collapse
 } from '@mui/material'
 import {
     ChevronRight,
@@ -25,18 +26,29 @@ import {
     ContentCopy,
 } from '@mui/icons-material'
 
+
 import FilterListIcon from '@mui/icons-material/FilterList';
 import PushPinIcon from '@mui/icons-material/PushPin';
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import jsPDF from 'jspdf'
 
 const SavedQueries = ({ open, onToggle }) => {
     const categories = ['All', 'HR', 'Finance', 'Procurement']
     const [notes, setNotes] = useState([]);
+    const [expanded, setExpanded] = useState({});
+    const handleToggle = (key) => {
+        setExpanded(prev => ({ ...prev, [key]: !prev[key] }));
+    };
     const loadNotes = () => {
         const all = Object.keys(localStorage)
             .filter(k => k.startsWith('savedQuery_'))
-            .map(k => JSON.parse(localStorage.getItem(k)));
+            .map(k => {
+                const note = JSON.parse(localStorage.getItem(k));
+                return { key: k, ...note };
+            })
+            // pinned notes first
+            .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
         setNotes(all);
     };
     useEffect(() => {
@@ -44,6 +56,65 @@ const SavedQueries = ({ open, onToggle }) => {
         window.addEventListener('saved-query', loadNotes);
         return () => window.removeEventListener('saved-query', loadNotes);
     }, []);
+
+
+    const handleDelete = (key) => {
+        localStorage.removeItem(key);
+        window.dispatchEvent(new Event('saved-query'));
+    };
+    const handleCopy = (answerText, referencePage) => {
+    let textToCopy = `ANSWER: ${answerText}`;
+
+    if (referencePage) {
+    const sourceMarkdown = formatResponse(referencePage);
+    textToCopy += `\n\nSOURCE:\n${sourceMarkdown.replace(/\*\*/g, '')}`;
+    }
+
+    navigator.clipboard
+    .writeText(textToCopy)
+    .then(() => {
+    })
+    .catch((err) => {
+        console.error('Failed to copy: ', err);
+    });
+    };
+    const handleDownload = async (note) => {
+        const pdf = new jsPDF();
+        const lines = pdf.splitTextToSize(note.content, 180);
+        pdf.text(lines, 10, 10);
+        const pdfBlob = pdf.output('blob');
+        if (window.showSaveFilePicker) {
+            try {
+                const handle = await window.showSaveFilePicker({
+                    suggestedName: `${note.title}.pdf`,
+                    types: [{
+                        description: 'PDF Document',
+                        accept: { 'application/pdf': ['.pdf'] },
+                    }],
+                });
+                const writable = await handle.createWritable();
+                await writable.write(pdfBlob);
+                await writable.close();
+                return;
+            } catch (fsError) {
+                console.warn('Save canceled or failed:', fsError);
+            }
+        }
+        const blobUrl = URL.createObjectURL(pdfBlob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = `${note.title}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(blobUrl);
+    };
+    const handlePin = (key) => {
+        const note = JSON.parse(localStorage.getItem(key));
+        note.pinned = !note.pinned;
+        localStorage.setItem(key, JSON.stringify(note));
+        window.dispatchEvent(new Event('saved-query'));
+    };
 
     return (
         <Paper
@@ -143,11 +214,13 @@ const SavedQueries = ({ open, onToggle }) => {
             </Box>
 
             <List sx={{ flexGrow: 1, overflow: 'auto', px: 2, py: 1 }}>
-                {notes.map((note, index) => (
-                    <ListItem
-                        key={index}
-                            sx={{
+                {notes.map((note) => (
+                    <ListItem key={note.key}
+                        onClick={() => handleToggle(note.key)}
+                        sx={{
+                            cursor: 'pointer',
                             bgcolor: '#fef2cb',
+                            '&:hover': { bgcolor: '#ffd350' },
                             borderRadius: 3,
                             mb: 1,
                             px: 2,
@@ -157,47 +230,100 @@ const SavedQueries = ({ open, onToggle }) => {
                             flexDirection: 'column',
                             alignItems: 'stretch',
                             position: 'relative',
-                        }}
-                    >
+                        }}>
                     `   <Box sx={{ position: 'absolute', top: 8, left: 8 }}>
-                            <IconButton size="small" >
-                                <PushPinIcon sx={{ fontSize: '1rem', color: '#444' }} />
+                            <IconButton
+                                size="small"
+                                onClick={(e) => {
+                                        e.stopPropagation();
+                                        handlePin(note.key)}}
+                            >
+                                <PushPinIcon
+                                    sx={{
+                                        fontSize: '1rem',
+                                        fill: note.pinned ? 'black' : 'none',
+                                        stroke: 'black',
+                                        strokeWidth: 1.5,
+                                        transition: 'all 0.2s ease',
+                                    }}
+                                />
                             </IconButton>
-                        </Box>  
-                        <Box sx={{ position: 'absolute', top: 8, right: 8 }}>
+                        </Box> 
+                        <Box sx={{ position: 'absolute', top: 8, right: 20 }}>
                             <Stack direction="row" spacing={1}>
-                                <IconButton size="small" sx={{ height: 24, width: 24, bgcolor: '#0087d6', borderRadius: 1 }}>
-                                <ContentCopy sx={{ fontSize: '0.8rem', color: '#fff' }} />
+                                <IconButton
+                                    size="small"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleCopy(note.content)}}
+                                    sx={{ 
+                                        height: 24, width: 24, bgcolor: '#0087d6', borderRadius: 1,
+                                        '&:hover': {
+                                            bgcolor: '#006bb3', 
+                                        }, 
+                                    }}>
+                                    <ContentCopy sx={{ fontSize: '0.8rem', color: '#fff' }} />
                                 </IconButton>
-                                <IconButton size="small" sx={{ height: 24, width: 24, bgcolor: '#0087d6', borderRadius: 1 }}>
-                                <Download sx={{ fontSize: '0.8rem', color: '#fff' }} />
+                                <IconButton
+                                    size="small"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleDownload(note)}}
+                                    sx={{ height: 24, width: 24, bgcolor: '#0087d6', borderRadius: 1,
+                                        '&:hover': {
+                                            bgcolor: '#006bb3', 
+                                        }, 
+                                    }}>
+                                    <Download sx={{ fontSize: '0.8rem', color: '#fff' }} />
                                 </IconButton>
                             </Stack>
                         </Box>
-                        <Box sx={{ display: 'flex', alignItems: 'center', mb: 0.5, mt: 0.5 }}>
-                            <Typography variant="subtitle2" sx={{ flexGrow: 1, fontWeight: '600', fontSize: 'large'}}>
+                        <Box sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            mb: 0.5,
+                            mt: 0.5
+                        }}>
+                            <Typography variant="subtitle2" sx={{ flexGrow: 1, fontWeight: 600, fontSize: 'large' }}>
                                 {note.title}
                             </Typography>
-                        </Box>
-                        <Box sx={{ml:2, mr: 2, mb: 1 }}>
-                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                                {note.content}
-                            </ReactMarkdown>
+                            <IconButton size="small" >
+                                <ChevronRight sx={{
+                                    transform: expanded[note.key] ? 'rotate(90deg)' : 'rotate(0deg)',
+                                    transition: 'transform 0.2s ease',
+                                    color: '#000',
+                                }} />
+                            </IconButton>
                         </Box>
                         {/* Bottom Bar: Date + Delete */}
                         <Box sx={{
                             display: 'flex',
                             justifyContent: 'space-between',
                             alignItems: 'center',
-                            mt: 0.5,
+                            mt: 0,
                         }}>
                             <Typography variant="caption" sx={{ color: '#aaa' }}>
                                 {note.date}
                             </Typography>
-                            <IconButton size="small" sx={{ p: 0.5 }}>
+                            <IconButton
+                                size="small"
+                                sx={{ p: 0.5 }}
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleDelete(note.key);
+                                }}
+                            >
                                 <Delete sx={{ fontSize: '1rem', color: '#f08a8a' }} />
                             </IconButton>
                         </Box>
+                        <Collapse in={expanded[note.key]} timeout="auto" unmountOnExit>
+                            <Box sx={{ ml: 2, mr: 2, mb: 1 }}>
+                                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                    {note.content}
+                                </ReactMarkdown>
+                            </Box>
+                        </Collapse>
 
                     </ListItem>
                 ))}

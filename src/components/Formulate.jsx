@@ -42,6 +42,8 @@ import FilterAltIcon from '@mui/icons-material/FilterAlt';
 
 import Linkify from 'react-linkify'
 
+import formulateIcon from '../assets/formulate.png'
+
 const Formulate = ({ open, onToggle, content, layoutMode, sessionId  }) => {
 
     const [message, setMessage] = useState('')
@@ -319,7 +321,7 @@ const Formulate = ({ open, onToggle, content, layoutMode, sessionId  }) => {
             }}
         >
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <AutoFixHigh /> 
+                <img src={formulateIcon} alt="Collapse" style={{ width: 24, height: 24 }} />
                 <Typography variant="h6" sx={{ fontWeight: 600 }}>
                     Formulate Response
                 </Typography>
