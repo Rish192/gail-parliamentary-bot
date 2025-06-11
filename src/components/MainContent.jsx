@@ -46,6 +46,7 @@ import AspectRatioIcon from '@mui/icons-material/AspectRatio'
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import SpeedIcon from '@mui/icons-material/Speed';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
+import EditNoteIcon from '@mui/icons-material/EditNote';
 
 import Linkify from 'react-linkify'
 
@@ -60,7 +61,15 @@ import fullscreenIcon from '../assets/full.png'
 import collapseIcon from '../assets/collapse.png'
 import expandIcon from '../assets/expand.png'
 
-const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightMenu, activeSessionID, onDraftGenerated, onMenuClick, messages, setMessages, layoutMode, setLayoutMode }) => {
+const MainContent = ({ 
+    sessions, 
+    rightSidebarOpen, 
+    leftSidebarOpen, activeRightMenu, 
+    activeSessionID, onDraftGenerated, 
+    onMenuClick, 
+    messages, setMessages, 
+    layoutMode, setLayoutMode,
+    showNotepad,  onNotepadToggle, }) => {
     const messageRefs = useRef({})
     const [message, setMessage] = useState('')
     const [cutoff,  setCutoff]  = useState(0.80)
@@ -289,12 +298,12 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
         });
         const draftedText = resp.data?.results || "Couldn't generate a draft.";
 
-        const aiDraftedMessage = {
-            type: 'ai',
-            content: { error: false, answers: draftedText },
-            timestamp: new Date().toISOString(),
-        };
-        setMessages(prev => [...prev, aiDraftedMessage]);
+        //const aiDraftedMessage = {
+          //  type: 'ai',
+            //content: { error: false, answers: draftedText },
+            //timestamp: new Date().toISOString(),
+        //};
+        //setMessages(prev => [...prev, aiDraftedMessage]);
         if (typeof onDraftGenerated === 'function') {
                 onDraftGenerated(draftedText);
         }
@@ -1468,7 +1477,8 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                     width: '36px',
                                     height: '36px',
                                     borderRadius: '8px',
-                                    color: '#FFD95C',                                    bgcolor: '#fff',
+                                    color: '#FFD95C',                                    
+                                    bgcolor: '#fff',
                                     '&:hover': {
                                         bgcolor: '#ddd',
                                     },
@@ -1476,21 +1486,38 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                 >
                                 <FilterAltIcon sx={{ fontSize: 18 }} />
                             </IconButton>
+                            <Box sx={{ position: 'relative', display: 'inline-block' }}>
+                            <IconButton
+                                onClick={onNotepadToggle}
+                                sx={{
+                                position: 'absolute',
+                                top: -68,
+                                left: '50%',
+                                transform: 'translateX(-50%)',
+                                p: 1,
+                                color: '#515151',
+                                bgcolor: '#ffd24e',
+                                '&:hover': { bgcolor: '#ffd24e' },
+                                }}
+                            >
+                                <EditNoteIcon sx={{ fontSize: 18 }}  />
+                            </IconButton>
+
+                            {/* your existing Send button */}
                             <IconButton
                                 sx={{
-                                    bgcolor: '#FFD95C',
-                                    width: '36px',
-                                    height: '36px',
-                                    borderRadius: '8px',
-                                    color: '#515151',
-                                    '&:hover': {
-                                        bgcolor: '#FFCB42',
-                                    },
+                                bgcolor: '#FFD95C',
+                                width: '36px',
+                                height: '36px',
+                                borderRadius: '8px',
+                                color: '#515151',
+                                '&:hover': { bgcolor: '#FFCB42' },
                                 }}
                                 onClick={handleSend}
-                                >
+                            >
                                 <Send sx={{ fontSize: 18 }} />
                             </IconButton>
+                            </Box>
                         </Box>
                         </Box>
 

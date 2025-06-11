@@ -112,15 +112,37 @@ const Sidebar = ({ open, handleDrawerToggle, onMenuClick, onNotepadToggle, activ
                 },
             }}
         >
-            <ListItemIcon sx={{ color: (item.type === 'TOGGLE_NOTEPAD' ? showNotepad : activeMenu === item.type) ? '#303030' : '#081A3366' }}>
-                {item.icon}
+            <ListItemIcon sx={{ color: 'inherit' }}>
+                {item.type === 'TOGGLE_NOTEPAD' ? (
+                    <Box
+                        sx={{
+                            bgcolor: '#FFD95C',
+                            color: '#081A33',
+                            borderRadius: '50%',
+                            p: 1,
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            width: 32,
+                            height: 32,
+                        }}
+                    >
+                        <EditNoteIcon fontSize="small" />
+                    </Box>
+                ) : (
+                    item.icon
+                )}
             </ListItemIcon>
             <ListItemText
                 primary={item.text}
                 sx={{
                     '& .MuiListItemText-primary': {
-                        color: (item.type === 'TOGGLE_NOTEPAD' ? showNotepad : activeMenu === item.type) ? '#303030' : '#081A3366',
-                        fontWeight: (item.type === 'TOGGLE_NOTEPAD' ? showNotepad : activeMenu === item.type) ? 600 : 300,
+                        color: item.type === 'TOGGLE_NOTEPAD'
+                            ? '#303030'
+                            : activeMenu === item.type
+                            ? '#303030'
+                            : '#081A3366',
+                        fontWeight: item.type === 'TOGGLE_NOTEPAD' ? 600 : (activeMenu === item.type ? 600 : 300),
                     },
                 }}
             />

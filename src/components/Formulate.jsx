@@ -42,7 +42,7 @@ import FilterAltIcon from '@mui/icons-material/FilterAlt';
 
 import Linkify from 'react-linkify'
 
-const Formulate = ({ open, onToggle, content, layoutMode }) => {
+const Formulate = ({ open, onToggle, content, layoutMode, sessionId  }) => {
 
     const [message, setMessage] = useState('')
     const [messages, setMessages] = useState([])
@@ -55,6 +55,11 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }, [messages])
+
+    useEffect(() => {
+        setMessages([])
+        setLastInjectedContent('')
+    }, [sessionId])
 
     const handleSend = async () => {
         const query = message.trim()
@@ -175,20 +180,27 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
 
     const [lastInjectedContent, setLastInjectedContent] = useState('')
 
-     useEffect(() => {
-         if (!content || content === lastInjectedContent) return
-      setLastInjectedContent(content)
-      const yesMsg = {
+    useEffect(() => {
+    if (content === '') {
+        setMessages([])
+        setLastInjectedContent('')
+    }
+    }, [content])
+
+        useEffect(() => {
+            if (!content || content === lastInjectedContent) return
+        setLastInjectedContent(content)
+        const yesMsg = {
         type: 'user',
         content: 'Yes',
         timestamp: new Date().toISOString(),
-      }
-      const aiDraft = {
+        }
+        const aiDraft = {
         type: 'ai',
         content: { error: false, answers: content },
         timestamp: new Date().toISOString(),
-      }
-      setMessages(prev => [...prev, yesMsg, aiDraft])
+        }
+        setMessages(prev => [...prev, yesMsg, aiDraft])
     }, [content, lastInjectedContent])
 
     const handleDraftClick = async (msgIndex) => {
