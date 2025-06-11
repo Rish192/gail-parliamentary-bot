@@ -22,7 +22,7 @@ import {
     ChevronRight,
     Search as SearchIcon,
     FilterList as FilterIcon,
-    Download,
+    IosShare,
     Edit,
     Delete,
     Add as AddIcon,
@@ -113,16 +113,38 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                     anchorEl={anchorEl}
                     open={Boolean(anchorEl) && menuSessionId === session.id}
                     onClose={handleMenuClose}
-                    PaperProps={{ sx: { bgcolor: 'rgba(164,191,255,0.08)', borderRadius: 1, boxShadow: '0px 4px 8px rgba(18,18,18,0.25)' } }}
+                    PaperProps={{ sx: { bgcolor: '#fff', borderRadius: 1, boxShadow: '0px 4px 8px rgba(18,18,18,0.25)' } }}
                     >
+                    <MenuItem onClick={() => { if (confirm('Reset?')) onReset(menuSessionId); handleMenuClose() }}>
+                        <History sx={{ fontSize: 20, mr: 1 }} />
+                        Reset
+                    </MenuItem>
+                    <MenuItem
+                        onClick={() => {
+                        alert('Export clicked!');
+                        handleMenuClose();
+                        }}
+                    >
+                        <IosShare sx={{ fontSize: 20, mr: 1 }} />
+                        Export
+                    </MenuItem>
                     <MenuItem onClick={() => {
                         const newName = prompt('New name?', session.name);
                         if (newName) onRename(menuSessionId, newName);
                         handleMenuClose();
-                    }}>Rename</MenuItem>
-                    <MenuItem onClick={() => { if (confirm('Delete?')) onDelete(menuSessionId); handleMenuClose() }}>Delete</MenuItem>
-                    <MenuItem onClick={() => { if (confirm('Reset?')) onReset(menuSessionId); handleMenuClose() }}>Reset</MenuItem>
-                    {/* <MenuItem onClick={handleMenuClose}>Export</MenuItem> */}
+                    }}>
+                        <Edit sx={{ fontSize: 20, mr: 1 }} />
+                        Rename
+                    </MenuItem>
+                    <MenuItem 
+                        onClick={() => { if (confirm('Delete?')) onDelete(menuSessionId); handleMenuClose() }}
+                        sx={{
+                            color: '#f44336', 
+                            '& svg': { color: '#f44336' }, 
+                        }}>
+                        <Delete sx={{ fontSize: 20, mr: 1 }} />
+                        Delete
+                    </MenuItem>
                     </Menu>
                 </ListItem>
                 )

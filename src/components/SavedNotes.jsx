@@ -49,7 +49,7 @@ const SavedNotes = ({ open, onToggle }) => {
     return (
         <Paper
             sx={{
-                width: open ? 450 : 0,
+                width: open ? 500 : 0,
                 height: '95vh',
                 position: 'fixed',
                 right: '1.5vh',

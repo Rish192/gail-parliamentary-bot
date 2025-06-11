@@ -456,7 +456,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                         : layoutMode === 'collapse'
                             ? 'calc(100% - 938px)'
                             : rightSidebarOpen
-                            ? (activeRightMenu === MenuType.FORMULATE ? 'calc(100% - 738px)' : 'calc(100% - 500px)')
+                            ? (activeRightMenu === MenuType.FORMULATE ? 'calc(100% - 738px)' : 'calc(100% - 538px)')
                             : '97%',
                 },
                 transition: 'max-width 0.3s ease',

@@ -53,7 +53,7 @@ const FAQs = ({ open, onToggle }) => {
     return (
         <Paper
             sx={{
-                width: open ? 450 : 0,
+                width: open ? 500 : 0,
                 marginTop: '2.5vh',
                 height: '95vh',
                 position: 'fixed',
