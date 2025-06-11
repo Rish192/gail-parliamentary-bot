@@ -18,15 +18,19 @@ import {
     ChevronRight,
     Search as SearchIcon,
     FilterList as FilterIcon,
-    Download,
     Edit,
+    Download,
     Delete,
     Note,
     Add as AddIcon,
 } from '@mui/icons-material'
+import PushPinIcon from '@mui/icons-material/PushPin';
+import EditIcon from '@mui/icons-material/Edit';
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 
 const SavedNotes = ({ open, onToggle }) => {
-    const categories = ['All', 'HR', 'Finance', 'Procurement']
+    const categories = ['All', 'Pinned', 'Formulated Responses']
     const notes = [
         {
             title: 'Note 1',
@@ -123,24 +127,28 @@ const SavedNotes = ({ open, onToggle }) => {
                 />
 
                 <Stack direction="row" spacing={1} sx={{ mb: -1, flexWrap: 'wrap', gap: 1 }}>
-                    {categories.map((category) => (
-                        <Chip
-                        key={category}
-                        label={category}
-                        variant="filled"
-                        size="small"
-                        sx={{
-                            px: 1,
-                            fontWeight: 500,
-                            color: '#fff',
-                            borderRadius: '16px',
-                            bgcolor: '#0087d6',
-                            '&:hover': {
-                            backgroundColor: '#007ac2',
-                            },
-                        }}
-                        />
-                    ))}
+                    <Box sx={{ 
+                        display: 'flex', flexWrap: 'wrap',
+                         gap: 1, flexGrow: 1 }}>
+                        {categories.map((category) => (
+                            <Chip
+                                key={category}
+                                label={category}
+                                variant="filled"
+                                size="small"
+                                sx={{
+                                    px: 1,
+                                    fontWeight: 500,
+                                    color: '#fff',
+                                    borderRadius: '16px',
+                                    bgcolor: '#0087d6',
+                                    '&:hover': {
+                                        backgroundColor: '#007ac2',
+                                    },
+                                }}
+                            />
+                        ))}
+                    </Box>
                     <Tooltip title="Add Category" arrow>
                         <IconButton
                         size="small"
@@ -151,6 +159,7 @@ const SavedNotes = ({ open, onToggle }) => {
                             height: 24,
                             borderRadius: '50%',
                             boxShadow: 1,
+                            
                             '&:hover': {
                             backgroundColor: '#007ac2',
                             },
@@ -171,31 +180,61 @@ const SavedNotes = ({ open, onToggle }) => {
                             bgcolor: '#f8eecf',
                             borderRadius: 3,
                             mb: 1,
-                            p: 2,
+                            px: 2,
+                            pt: 1,
+                            pb: 0.5,
                             display: 'flex',
                             flexDirection: 'column',
                             alignItems: 'stretch',
+                            position: 'relative',
                         }}
                     >
-                        <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-                            <Typography variant="subtitle2" sx={{ flexGrow: 1, fontWeight: '600', fontSize: 'large' }}>
-                                {note.title}
-                            </Typography>
+                        {/* Top Icons */}
+                        <Box sx={{ position: 'absolute', top: 8, left: 8 }}>
+                            <IconButton size="small" >
+                                <PushPinIcon sx={{ fontSize: '1rem', color: '#444' }} />
+                            </IconButton>
+                        </Box>
+                        <Box sx={{ position: 'absolute', top: 8, right: 8 }}>
                             <Stack direction="row" spacing={1}>
-                                <IconButton size="smaller" sx={{height: 24, width: 24, bgcolor: '#0087d6',  borderRadius: 1,}}>
-                                    <Download sx={{ fontSize: '0.8rem' ,color: '#fff', }} />
+                                <IconButton size="small" 
+                                sx={{ height: 24, width: 24, 
+                                bgcolor: '#0087d6', borderRadius: 1 }}>
+                                    <EditIcon sx={{ fontSize: '0.8rem', color: '#fff' }} />
                                 </IconButton>
-                                <IconButton size="small" sx={{height: 24, width: 24, bgcolor: '#0087d6',  borderRadius: 1,}}>
-                                    <Edit sx={{ fontSize: '0.8rem' ,color: '#fff'}} />
-                                </IconButton>
-                                <IconButton size="small" sx={{height: 24, width: 24, bgcolor: '#0087d6',  borderRadius: 1,}}>
-                                    <Delete sx={{ fontSize: '0.8rem' ,color: '#fff'}} />
+                                <IconButton size="small"
+                                 sx={{ height: 24, width: 24, 
+                                 bgcolor: '#0087d6', borderRadius: 1 }}>
+                                    <Download sx={{ fontSize: '0.8rem', color: '#fff' }} />
                                 </IconButton>
                             </Stack>
                         </Box>
-                        <Typography variant="body2">
-                            {note.content}
-                        </Typography>
+                        {/* Note title & content */}
+                        <Box sx={{ 
+                            display: 'flex', alignItems: 'center', 
+                            mb: 0.5, mt: 1 }}>
+                            <Typography variant="subtitle2" sx={{ 
+                                flexGrow: 1, fontWeight: '600', 
+                                fontSize: 'large', mt: 2, cursor: 'pointer' }}>
+                                    {note.title}
+                            </Typography>
+                        </Box>
+                        <Box sx={{ml: 2, mr: 2, mb: 1, cursor: 'pointer' }}>
+                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                {note.content}
+                            </ReactMarkdown>
+                        </Box>
+                        {/* Bottom Bar: Delete Icon */}
+                        <Box sx={{
+                            display: 'flex',
+                            justifyContent: 'flex-end'
+                        }}>
+                            <IconButton size="small" 
+                                onClick={() => handleDownload(index)}
+                                sx={{ py: 0.5, px: 0 }}>
+                                <Delete sx={{ fontSize: '0.8rem', color: '#f08a8a' }} />
+                            </IconButton>
+                        </Box>
                     </ListItem>
                 ))}
             </List>
