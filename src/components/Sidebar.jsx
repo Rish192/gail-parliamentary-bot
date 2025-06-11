@@ -42,7 +42,7 @@ const menuItems = [
     //{ text: 'AI Configuration', icon: <Settings />, type: MenuType.AI_CONFIGURATION },
     { text: 'New Session', icon: <DifferenceIcon/>, type: 'NEW_SESSION' },
     { text: 'Saved Notes', icon: <Note />, type: MenuType.SAVED_NOTES },
-    { text: 'Doc Management', icon: <FilePresentIcon />, type: ''},    
+    { text: 'Doc Management', icon: <FilePresentIcon />, type: '', disabled: true},    
     { text: 'FAQs', icon: <QuestionAnswer />, type: MenuType.FAQS },
     { text: 'Saved Queries', icon: <GetApp />, type: MenuType.SAVED_QUERIES },
     //{ text: 'Session Log', icon: <History />, type: MenuType.SESSION_LOG },
@@ -94,7 +94,8 @@ const Sidebar = ({ open, handleDrawerToggle, onMenuClick, onNotepadToggle, activ
 
     const renderMenuItem = (item) => (
         <ListItemButton
-            onClick={() => handleMenuItemClick(item.type)}
+            onClick={item.disabled ? undefined : () => handleMenuItemClick(item.type)}
+        disabled={item.disabled}
             selected={item.type === 'TOGGLE_NOTEPAD' ? showNotepad : activeMenu === item.type}
             sx={{
                 pl: 2,
@@ -184,7 +185,7 @@ const Sidebar = ({ open, handleDrawerToggle, onMenuClick, onNotepadToggle, activ
                 )}
             </Box>
         
-            <Box sx={{ px: 2, pb: 2 }}>
+            <Box sx={{ px: 2, pb: 2, mx:-2 }}>
                 <RecentSessions
                     embedded
                     open={open}                          

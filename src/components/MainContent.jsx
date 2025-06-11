@@ -69,7 +69,9 @@ const MainContent = ({
     onMenuClick, 
     messages, setMessages, 
     layoutMode, setLayoutMode,
-    showNotepad,  onNotepadToggle, }) => {
+    showNotepad,  onNotepadToggle,
+    dimMainContent 
+    }) => {
     const messageRefs = useRef({})
     const [message, setMessage] = useState('')
     const [cutoff,  setCutoff]  = useState(0.80)
@@ -463,6 +465,7 @@ const MainContent = ({
                             : '97%',
                 },
                 transition: 'max-width 0.3s ease',
+                filter: dimMainContent ? 'grayscale(0.5) brightness(0.5)' : 'none',
                 bgcolor:'#F6F6F6',
                 //bgcolor: 'linear-gradient(180deg, #1F2A44 0%, #000B25 100%)',
                 position: 'relative',
@@ -536,7 +539,8 @@ const MainContent = ({
                         color: '#888',
                         },
                         textAlign: 'center',
-                        flex: 1
+                        flex: 1,
+                        display: 'none'
                     }}
                     InputProps={{
                         startAdornment: (
@@ -584,9 +588,6 @@ const MainContent = ({
                             onClick={() => {
                                 setLayoutMode('collapse')
                                 setShowFilterOptions(false)
-                                if (activeRightMenu != MenuType.FORMULATE) {
-                                onMenuClick(MenuType.FORMULATE)
-                                }
                             }}
                             >
                             <img src={collapseIcon} alt="Collapse" style={{ width: 20, height: 20 }} />
@@ -595,9 +596,6 @@ const MainContent = ({
                         onClick={() => {
                             setLayoutMode('expand')
                             setShowFilterOptions(false)
-                            if (activeRightMenu != MenuType.FORMULATE) {
-                            onMenuClick(MenuType.FORMULATE)
-                            }
                         }}>
                             <img src={expandIcon} alt="Expand" style={{ width: 20, height: 20 }} />
                         </IconButton>
@@ -605,9 +603,6 @@ const MainContent = ({
                         onClick={() => {
                             setLayoutMode('fullscreen')
                             setShowFilterOptions(false)
-                            if (activeRightMenu === MenuType.FORMULATE) {
-                            onMenuClick(MenuType.FORMULATE)
-                            }
                         }}
                         >
                             <img src={fullscreenIcon} alt="Fullscreen" style={{ width: 20, height: 20 }} />
@@ -1493,6 +1488,7 @@ const MainContent = ({
                                 color: '#515151',
                                 bgcolor: '#ffd24e',
                                 '&:hover': { bgcolor: '#ffd24e' },
+                                display: 'none'
                                 }}
                             >
                                 <EditNoteIcon sx={{ fontSize: 18 }}  />

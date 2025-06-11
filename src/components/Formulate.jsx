@@ -44,7 +44,7 @@ import Linkify from 'react-linkify'
 
 import formulateIcon from '../assets/formulate.png'
 
-const Formulate = ({ open, onToggle, content, layoutMode, sessionId  }) => {
+const Formulate = ({ open, onToggle, content, layoutMode, sessionId, dimFormulate  }) => {
 
     const [message, setMessage] = useState('')
     const [messages, setMessages] = useState([])
@@ -284,10 +284,10 @@ const Formulate = ({ open, onToggle, content, layoutMode, sessionId  }) => {
     <Paper
         sx={{
         width:
-            !open || layoutMode === 'fullscreen' ? 0 :
-            layoutMode === 'collapse' ? 900 :
-            layoutMode === 'expand' ? 500 :
-            700,
+            layoutMode === 'fullscreen' ? 0 :
+            layoutMode === 'collapse'   ? 900 :
+            layoutMode === 'expand'     ? 500 :
+                                        700,
         height: '95vh',
         position: 'fixed',
         right: '1.5vh',
@@ -296,10 +296,11 @@ const Formulate = ({ open, onToggle, content, layoutMode, sessionId  }) => {
         display: 'flex',
         flexDirection: 'column',
         transition: 'width 0.3s ease',
+        filter: dimFormulate ? 'grayscale(0.5) brightness(0.5)' : 'none',
         overflow: 'hidden',
         borderLeft: '1px solid',
         borderColor: 'divider',
-        zIndex: 1100,
+        zIndex: 1050,
         borderRadius: '15px',
         }}
     >

@@ -192,9 +192,12 @@ function App() {
       setActiveSessionID(newId);
       return;
     }
+
+    //keep this future may come up as a future FUNCTIONALITY
     if (menuType !== MenuType.FORMULATE && layoutMode === 'collapse') {
-      setLayoutMode('expand');
+      //setLayoutMode('expand');
     }
+
     if (activeRightMenu === menuType && rightSidebarOpen) {
       // If clicking the same menu that's already open, close it
       setRightSidebarOpen(false)
@@ -353,7 +356,17 @@ function App() {
             setLayoutMode={setLayoutMode} 
             showNotepad={showNotepad}
             onNotepadToggle={() => setShowNotepad(v => !v)}    
+            dimMainContent={rightSidebarOpen && activeRightMenu !== MenuType.FORMULATE }
           />
+          <Formulate
+            open={true}
+            onToggle={handleRightDrawerToggle}
+            content={sessionDrafts[activeSessionID] || ''}
+            layoutMode={layoutMode}
+            sessionId={activeSessionID}
+            dimFormulate={rightSidebarOpen }
+          />
+
           {renderRightMenu()}
         </Box>
       </Box>
