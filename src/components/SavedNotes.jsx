@@ -1,3 +1,5 @@
+import {useState, useRef, useEffect} from 'react';
+
 import {
     Box,
     Paper,
@@ -26,29 +28,90 @@ import {
 } from '@mui/icons-material'
 import PushPinIcon from '@mui/icons-material/PushPin';
 import EditIcon from '@mui/icons-material/Edit';
+import EditNoteIcon from '@mui/icons-material/EditNote';
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import html2canvas from 'html2canvas';
+import jsPDF from 'jspdf';
 
-const SavedNotes = ({ open, onToggle }) => {
+
+const SavedNotes = ({ 
+    open, onToggle,
+    showNotepad,  onNotepadToggle,
+    savedNotes = [],
+    setSelectedNote }) => {
     const categories = ['All', 'Pinned', 'Formulated Responses']
-    const notes = [
-        {
-            title: 'Note 1',
-            content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed porta arcu quam, at lobortis leo ultricies sit amet. Donec porttitor dui nulla, sed dictum tortor viverra id.',
-        },
-        {
-            title: 'Note 2',
-            content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed porta arcu quam, at lobortis leo ultricies sit amet. Donec porttitor dui nulla, sed dictum tortor viverra id.',
-        },
-        {
-            title: 'Note 3',
-            content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed porta arcu quam, at lobortis leo ultricies sit amet. Donec porttitor dui nulla, sed dictum tortor viverra id.',
-        },
-        {
-            title: 'Note 4',
-            content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed porta arcu quam, at lobortis leo ultricies sit amet. Donec porttitor dui nulla, sed dictum tortor viverra id.',
-        },
-    ]
+    const [notes, setNotes] = useState(savedNotes);
+
+    useEffect(() => {setNotes(savedNotes);}, [savedNotes]);
+
+    const handleDelete = (index) => {
+        const confirmDelete = window.confirm('Delete?');
+        if (confirmDelete) {
+            setNotes(prevNotes => prevNotes.filter((_, i) => i !== index));
+        }
+    };
+
+
+    const messageRefs = useRef([]);
+
+    const handleDownload = async (index) => {
+        const element = messageRefs.current[index];
+        if (!element) return;
+
+        const clone = element.cloneNode(true);
+        const wrapper = document.createElement('div');
+        wrapper.style.padding = '20px';
+        wrapper.style.backgroundColor = '#ffffff';
+        wrapper.appendChild(clone);
+
+        document.body.appendChild(wrapper);
+        const canvas = await html2canvas(wrapper, {
+            backgroundColor: '#ffffff',
+            scale: 2,
+            useCORS: true,
+        });
+        document.body.removeChild(wrapper);
+
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF();
+        const imgProps = pdf.getImageProperties(imgData);
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+        pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+        const pdfBlob = pdf.output('blob');
+
+        if (window.showSaveFilePicker) {
+            try {
+                const handle = await window.showSaveFilePicker({
+                    suggestedName: 'note.pdf',
+                    types: [{ description: 'PDF Document', accept: { 'application/pdf': ['.pdf'] } }],
+                });
+                const writable = await handle.createWritable();
+                await writable.write(pdfBlob);
+                await writable.close();
+            } catch {
+                const blobUrl = URL.createObjectURL(pdfBlob);
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = 'note.pdf';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(blobUrl);
+            }
+        } else {
+            const blobUrl = URL.createObjectURL(pdfBlob);
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            a.download = 'note.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(blobUrl);
+        }
+    };
+
 
     return (
         <Paper
@@ -149,23 +212,26 @@ const SavedNotes = ({ open, onToggle }) => {
                             />
                         ))}
                     </Box>
-                    <Tooltip title="Add Category" arrow>
+                    <Tooltip title="Add Note" arrow>
                         <IconButton
                         size="small"
+                        onClick={onNotepadToggle}
                         sx={{
-                            backgroundColor: '#0087d6',
-                            color: '#fff',
+                            backgroundColor: '#ffd24e',
+                            color: '#515151',
                             width: 24,
                             height: 24,
+                            p: 1,
                             borderRadius: '50%',
                             boxShadow: 1,
                             
                             '&:hover': {
-                            backgroundColor: '#007ac2',
+                            backgroundColor: '#ffd24e',
                             },
                         }}
                         >
-                        <AddIcon sx={{ fontSize: 16 }} />
+                        <EditNoteIcon
+                        sx={{ fontSize: 18 }} />
                         </IconButton>
                     </Tooltip>
                 </Stack>
@@ -175,6 +241,7 @@ const SavedNotes = ({ open, onToggle }) => {
             <List sx={{ flexGrow: 1, overflow: 'auto', px: 2, py: 1 }}>
                 {notes.map((note, index) => (
                     <ListItem
+                        ref={(el) => messageRefs.current[index] = el}
                         key={index}
                         sx={{
                             bgcolor: '#f8eecf',
@@ -198,6 +265,10 @@ const SavedNotes = ({ open, onToggle }) => {
                         <Box sx={{ position: 'absolute', top: 8, right: 8 }}>
                             <Stack direction="row" spacing={1}>
                                 <IconButton size="small" 
+                                onClick={() => {
+                                    setSelectedNote({ ...note, index});
+                                    onNotepadToggle();
+                                }}
                                 sx={{ height: 24, width: 24, 
                                 bgcolor: '#0087d6', borderRadius: 1 }}>
                                     <EditIcon sx={{ fontSize: '0.8rem', color: '#fff' }} />
@@ -205,7 +276,9 @@ const SavedNotes = ({ open, onToggle }) => {
                                 <IconButton size="small"
                                  sx={{ height: 24, width: 24, 
                                  bgcolor: '#0087d6', borderRadius: 1 }}>
-                                    <Download sx={{ fontSize: '0.8rem', color: '#fff' }} />
+                                    <Download 
+                                    onClick={() => handleDownload(index)}
+                                    sx={{ fontSize: '0.8rem', color: '#fff' }} />
                                 </IconButton>
                             </Stack>
                         </Box>
@@ -220,9 +293,8 @@ const SavedNotes = ({ open, onToggle }) => {
                             </Typography>
                         </Box>
                         <Box sx={{ml: 2, mr: 2, mb: 1, cursor: 'pointer' }}>
-                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                                {note.content}
-                            </ReactMarkdown>
+                            <div dangerouslySetInnerHTML={{ __html: note.content }} />
+                            
                         </Box>
                         {/* Bottom Bar: Delete Icon */}
                         <Box sx={{
@@ -230,7 +302,7 @@ const SavedNotes = ({ open, onToggle }) => {
                             justifyContent: 'flex-end'
                         }}>
                             <IconButton size="small" 
-                                onClick={() => handleDownload(index)}
+                                onClick={() => handleDelete(index)}
                                 sx={{ py: 0.5, px: 0 }}>
                                 <Delete sx={{ fontSize: '0.8rem', color: '#f08a8a' }} />
                             </IconButton>
@@ -254,6 +326,7 @@ const SavedNotes = ({ open, onToggle }) => {
                     Save and update
                 </Button>
             </Box>
+            {/* Notepad Popup */}
         </Paper>
     )
 }
