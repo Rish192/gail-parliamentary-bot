@@ -262,7 +262,7 @@ const SavedNotes = ({
                                 <PushPinIcon sx={{ fontSize: '1rem', color: '#444' }} />
                             </IconButton>
                         </Box>
-                        <Box sx={{ position: 'absolute', top: 8, right: 8 }}>
+                        <Box sx={{ position: 'absolute', top: 8, right: 16 }}>
                             <Stack direction="row" spacing={1}>
                                 <IconButton size="small" 
                                 onClick={() => {
