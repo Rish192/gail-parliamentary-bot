@@ -47,7 +47,6 @@ import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import SpeedIcon from '@mui/icons-material/Speed';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 
-
 import Linkify from 'react-linkify'
 
 import axios from 'axios'
@@ -271,7 +270,6 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
         const originalQuery = aiMsg.originalQuery;
         if (!originalQuery) return;
 
-        // 1) Push the “user: Yes” bubble right after the AI message
         const userYesMessage = {
         type: 'user',
         content: 'Yes',
@@ -282,8 +280,6 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
         copy.splice(msgIndex + 1, 0, userYesMessage);
         return copy;
         });
-
-        // 2) Call /draft-response endpoint
         setLoading(true);
         try {
         const resp = await axios.post(`${BASE_URL}/draft-response`, {
@@ -292,7 +288,6 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
         });
         const draftedText = resp.data?.results || "Couldn't generate a draft.";
 
-        // 3) Push the AI-drafted message
         const aiDraftedMessage = {
             type: 'ai',
             content: { error: false, answers: draftedText },
