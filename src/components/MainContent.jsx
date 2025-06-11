@@ -73,6 +73,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
     const [maxWidthPx, setMaxWidthPx] = useState(0)
     const [showFilterOptions, setShowFilterOptions] = useState(false)
     const filterButtonRef = useRef(null)
+    const [activeFilterPanel, setActiveFilterPanel] = useState(null);
 
     const [fromDay, setFromDay] = useState(1);
     const [fromMonth, setFromMonth] = useState(6);
@@ -583,6 +584,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                         <IconButton size="small" sx={{ color: '#081A33' }} 
                             onClick={() => {
                                 setLayoutMode('collapse')
+                                setShowFilterOptions(false)
                                 if (activeRightMenu != MenuType.FORMULATE) {
                                 onMenuClick(MenuType.FORMULATE)
                                 }
@@ -593,6 +595,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                         <IconButton size="small" sx={{ color: '#081A33' }} 
                         onClick={() => {
                             setLayoutMode('expand')
+                            setShowFilterOptions(false)
                             if (activeRightMenu != MenuType.FORMULATE) {
                             onMenuClick(MenuType.FORMULATE)
                             }
@@ -602,6 +605,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                         <IconButton size="small" sx={{ color: '#081A33' }} 
                         onClick={() => {
                             setLayoutMode('fullscreen')
+                            setShowFilterOptions(false)
                             if (activeRightMenu === MenuType.FORMULATE) {
                             onMenuClick(MenuType.FORMULATE)
                             }
@@ -1215,7 +1219,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                         {
                             name: 'offset',
                             options: {
-                                offset: [-190, 20],
+                                offset: [-210, 15],
                             },
                         },
                     ]}
@@ -1225,8 +1229,9 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                 
                                 {/* Left Side */}
 
-                                <Box sx={{display: 'flex', flexDirection: 'column', gap: 1.2}}>
-                                    <Box sx={{ display: 'flex', gap: 1, height: '45px'}}>
+                                 <Box sx={{display: 'flex', flexDirection: 'column', gap: 1.2}}>
+                                    <Box sx={{ display: 'flex', gap: 1, height: activeFilterPanel === 'calendar' ? 'auto' : 'auto', visibility: activeFilterPanel === 'calendar' ? 'visible' : 'hidden', overflow: 'hidden'}}>
+                                    
                                         <Box sx={{display: 'flex', flexDirection: 'column', gap: 0.2}}>
                                             <Typography variant="caption" sx={{fontSize: '8px', ml: 0.5}} color="text.primary">From</Typography>
                                             <Box sx={{display: 'flex', justifyContent: 'space-evenly', gap: 0.5, backgroundColor: '#fff', borderRadius: '8px', px: 0.5, alignItems: 'center', height: '28px'}}>
@@ -1250,7 +1255,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                                 MenuProps={{anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
                                                 PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px', '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
                                                 sx={{fontSize: '10px', width: 70, height: '24px', backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
-                                                    {Array.from({ length: 26 }, (_, i) => 2000 + i).map((year) => (
+                                                    {Array.from({ length: 101 }, (_, i) => 1950 + i).map((year) => (
                                                         <MenuItem key={year} value={year}>{year}</MenuItem>
                                                     ))}
                                                 </Select>
@@ -1280,18 +1285,23 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                                 MenuProps={{anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
                                                 PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px', '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
                                                 sx={{fontSize: '10px', width: 70, height: '24px', backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
-                                                    {Array.from({ length: 26 }, (_, i) => 2000 + i).map((year) => (
+                                                    {Array.from({ length: 101 }, (_, i) => 1950 + i).map((year) => (
                                                         <MenuItem key={year} value={year}>{year}</MenuItem>
                                                     ))}
                                                 </Select>
                                             </Box>
                                         </Box>
                                     </Box>
-                                    <Box sx={{p: 0.5, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.5, backgroundColor: "#fff", borderRadius: '8px', height: '45px', width: '150px', marginLeft: 'auto'}}>
+                                    
+                                    <Box sx={{p: 0.5, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.5, 
+                                    backgroundColor: "#fff", borderRadius: '8px', width: '150px', marginLeft: 'auto', 
+                                    height: activeFilterPanel === 'similarity' ? '45px' : 0, overflow: 'hidden', 
+                                    visibility: activeFilterPanel === 'similarity' ? 'visible' : 'hidden'}}>
                                         <Box sx={{display: 'flex', justifyContent: 'space-between', width: '100%', px: 0.5}}>
                                             <Typography sx={{fontSize: '10px'}} variant="caption" color="text.primary">
                                                 Similarity Score 
                                             </Typography>
+                                            
                                             <Typography sx={{fontSize: '10px'}} variant="caption" color="text.primary">
                                                 {cutoff.toFixed(2)} 
                                             </Typography>
@@ -1320,15 +1330,20 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                         }}
                                         />
                                     </Box>
+                                    
                                 </Box>
 
                                 {/* Right Side */}
 
                                 <Box sx={{display: 'flex', flexDirection: 'column', gap: 1.5}}>
-                                    <IconButton sx={{color: '#FFD95C', backgroundColor: '#fff', width: '45px', height: '45px', borderRadius: '8px'}}>
+                                    <IconButton 
+                                    onClick={() => setActiveFilterPanel(activeFilterPanel === 'calendar' ? null : 'calendar')}
+                                    sx={{color: '#FFD95C', backgroundColor: '#fff', width: '45px', height: '45px', borderRadius: '8px'}}>
                                         <CalendarMonthIcon />
                                     </IconButton>
-                                    <IconButton sx={{color: '#FFD95C', backgroundColor: '#fff', width: '45px', height: '45px', borderRadius: '8px'}}>
+                                    <IconButton 
+                                    onClick={() => setActiveFilterPanel(activeFilterPanel === 'similarity' ? null : 'similarity')}
+                                    sx={{color: '#FFD95C', backgroundColor: '#fff', width: '45px', height: '45px', borderRadius: '8px'}}>
                                         <SpeedIcon />
                                     </IconButton>
                                 </Box>
