@@ -43,7 +43,15 @@ const SavedNotes = ({
     const categories = ['All', 'Pinned', 'Formulated Responses']
     const [notes, setNotes] = useState(savedNotes);
 
-    useEffect(() => {setNotes(savedNotes);}, [savedNotes]);
+    //useEffect(() => {setNotes(savedNotes);}, [savedNotes]);
+    useEffect(() => {
+        const withIndex = savedNotes.map((note, i) => ({
+            ...note,
+            originalIndex: note.originalIndex ?? i,
+        }));
+        setNotes(withIndex);
+    }, [savedNotes]);
+
 
     const handleDelete = (index) => {
         const confirmDelete = window.confirm('Delete?');
@@ -54,6 +62,20 @@ const SavedNotes = ({
 
 
     const messageRefs = useRef([]);
+
+    const handlePinToggle = (index) => {
+        setNotes(prev => {
+            const updated = [...prev];
+            updated[index] = { ...updated[index], pinned: !updated[index].pinned };
+
+            return updated.sort((a, b) => {
+            if (a.pinned && !b.pinned) return -1;
+            if (!a.pinned && b.pinned) return 1;
+            return a.originalIndex - b.originalIndex;
+            });
+        });
+    };
+
 
     const handleDownload = async (index) => {
         const element = messageRefs.current[index];
@@ -258,8 +280,12 @@ const SavedNotes = ({
                     >
                         {/* Top Icons */}
                         <Box sx={{ position: 'absolute', top: 8, left: 8 }}>
-                            <IconButton size="small" >
-                                <PushPinIcon sx={{ fontSize: '1rem', color: '#444' }} />
+                            <IconButton size="small"
+                            onClick={() => {handlePinToggle(index)}} >
+                                <PushPinIcon 
+                                sx={{ fontSize: '1rem', stroke: '#000',
+                                    fill: note.pinned ? '#000' : 'none',
+                                    strokeWidth: 1.5,}} />
                             </IconButton>
                         </Box>
                         <Box sx={{ position: 'absolute', top: 8, right: 16 }}>
@@ -332,3 +358,4 @@ const SavedNotes = ({
 }
 
 export default SavedNotes 
+

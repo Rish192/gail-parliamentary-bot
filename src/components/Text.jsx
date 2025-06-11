@@ -105,7 +105,7 @@ const Text = ({
               }}
             >
               <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
-                GAIL Notepad
+                {title || 'GAIL Notepad'}
               </Typography>
               <IconButton onClick={() => setIsEditing(true)} sx={{ ml: 'auto' }}>
                 <EditIcon sx={{ color: 'black' }} />
