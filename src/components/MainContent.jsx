@@ -936,7 +936,22 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                                 </Box>
                                                 {/* Right: Source, Copy, Share, Download */}
                                                 <Box sx={{ display: 'flex', gap: 1 }}>
-                                                    <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
+                                                    <IconButton
+                                                        size="small"
+                                                        sx={{ p: '2px', color: '#fff' }}
+                                                        onClick={() => {
+                                                        const title = window.prompt("Enter a title for this query:");
+                                                        if (!title) return;  
+                                                        const note = {
+                                                            title,
+                                                            content: formatResponse(content),
+                                                            date: new Date().toLocaleDateString("en-GB"),  
+                                                        };
+                                                        const key = `savedQuery_${Date.now()}`;
+                                                        localStorage.setItem(key, JSON.stringify(note));
+                                                        window.dispatchEvent(new Event('saved-query'));
+                                                        }}
+                                                    >
                                                         <BookmarkBorderIcon sx={{ fontSize: 16 }} />
                                                     </IconButton>
                                                     <IconButton
