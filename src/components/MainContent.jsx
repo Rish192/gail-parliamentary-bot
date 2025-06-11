@@ -42,14 +42,10 @@ import {
 import NavigateBefore from '@mui/icons-material/NavigateBefore'
 import NavigateNext from '@mui/icons-material/NavigateNext'
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
-import FullscreenIcon from '@mui/icons-material/Fullscreen';
-import ViewSidebarIcon from '@mui/icons-material/ViewSidebar';
-import ViewModuleIcon from '@mui/icons-material/ViewModule';
-import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import AspectRatioIcon from '@mui/icons-material/AspectRatio'
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import SpeedIcon from '@mui/icons-material/Speed';
-
+import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 
 import Linkify from 'react-linkify'
 
@@ -275,7 +271,6 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
         const originalQuery = aiMsg.originalQuery;
         if (!originalQuery) return;
 
-        // 1) Push the “user: Yes” bubble right after the AI message
         const userYesMessage = {
         type: 'user',
         content: 'Yes',
@@ -286,8 +281,6 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
         copy.splice(msgIndex + 1, 0, userYesMessage);
         return copy;
         });
-
-        // 2) Call /draft-response endpoint
         setLoading(true);
         try {
         const resp = await axios.post(`${BASE_URL}/draft-response`, {
@@ -296,7 +289,6 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
         });
         const draftedText = resp.data?.results || "Couldn't generate a draft.";
 
-        // 3) Push the AI-drafted message
         const aiDraftedMessage = {
             type: 'ai',
             content: { error: false, answers: draftedText },
@@ -305,6 +297,10 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
         setMessages(prev => [...prev, aiDraftedMessage]);
         if (typeof onDraftGenerated === 'function') {
                 onDraftGenerated(draftedText);
+        }
+        if (layoutMode === 'fullscreen') {
+            setLayoutMode('expand');                  
+            onMenuClick(MenuType.FORMULATE);          
         }
         } catch (error) {
         console.error('Error fetching draft response:', error);
@@ -460,7 +456,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                         : layoutMode === 'collapse'
                             ? 'calc(100% - 938px)'
                             : rightSidebarOpen
-                            ? (activeRightMenu === MenuType.FORMULATE ? 'calc(100% - 738px)' : 'calc(100% - 500px)')
+                            ? (activeRightMenu === MenuType.FORMULATE ? 'calc(100% - 738px)' : 'calc(100% - 538px)')
                             : '97%',
                 },
                 transition: 'max-width 0.3s ease',
@@ -707,42 +703,6 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                 flex: 1,
                                 minWidth: 0,
                             }}>
-                                {msg.type === 'ai' && (
-                                    <Box
-                                        sx={{
-                                            display: 'flex',
-                                            justifyContent: 'flex-end',
-                                            mt: -2,
-                                            mb: 2,
-                                            gap: 1,
-                                        }}
-                                    >
-                                        <IconButton
-                                            size="small"
-                                            sx={{
-                                                color: 'black',
-                                                padding: '0px',
-                                                '&:hover': {
-                                                    color: 'black',
-                                                },
-                                            }}
-                                        >
-                                            <Flag sx={{ fontSize: 16 }} />
-                                        </IconButton>
-                                        <IconButton
-                                            size="small"
-                                            sx={{
-                                                color: 'black',
-                                                padding: '0px',
-                                                '&:hover': {
-                                                    color: 'black',
-                                                },
-                                            }}
-                                        >
-                                            <VolumeUp sx={{ fontSize: 16 }} />
-                                        </IconButton>
-                                    </Box>
-                                )}
                                 <Paper
                                     elevation={0}
                                     sx={{
@@ -959,38 +919,58 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                                 </Button>
                                             </Box>
                                         )}
-                                            {msg.type === 'ai' && (
-                                                <Box
-                                                    sx={{
-                                                    display: 'flex',
-                                                    justifyContent: 'flex-end',
-                                                    gap: 1,
-                                                    mt: 1,
-                                                    }}
-                                                >
-                                                    <IconButton size="small" sx={{ color: '#fff', padding: '2px' }}>
+                                            {msg.type === 'ai' && ( 
+                                                ((Array.isArray(msg.pages) && msg.pages.length > 0) || (msg.content && msg.content.answers)) && (
+                                                <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
+                                                {/* Left: Flag & Volume */}
+                                                <Box sx={{ display: 'flex', gap: 1 }}>
+                                                    <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
                                                         <Source sx={{ fontSize: 16 }} />
                                                     </IconButton>
                                                     <IconButton
-                                                    size="small"
-                                                    onClick={() => handleCopy(answerText, referencePage)}
-                                                    sx={{ color: '#fff', padding: '2px' }}
+                                                        size="small"
+                                                        onClick={() => handleCopy(answerText, referencePage)}
+                                                        sx={{ p: '2px', color: '#fff' }}
                                                     >
                                                         <ContentCopy sx={{ fontSize: 16 }} />
                                                     </IconButton>
-                                                    <IconButton size="small" sx={{ color: '#fff', padding: '2px' }}>
+                                                    <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
                                                         <IosShare sx={{ fontSize: 16 }} />
                                                     </IconButton>
+                                                </Box>
+                                                {/* Right: Source, Copy, Share, Download */}
+                                                <Box sx={{ display: 'flex', gap: 1 }}>
                                                     <IconButton
-                                                    size="small"
-                                                    onClick={() => handleDownload(index)}
-                                                    sx={{ color: '#fff', padding: '2px' }}
+                                                        size="small"
+                                                        sx={{ p: '2px', color: '#fff' }}
+                                                        onClick={() => {
+                                                        const title = window.prompt("Enter a title for this query:");
+                                                        if (!title) return;  
+                                                        const note = {
+                                                            title,
+                                                            content: formatResponse(content),
+                                                            date: new Date().toLocaleDateString("en-GB"),  
+                                                        };
+                                                        const key = `savedQuery_${Date.now()}`;
+                                                        localStorage.setItem(key, JSON.stringify(note));
+                                                        window.dispatchEvent(new Event('saved-query'));
+                                                        }}
+                                                    >
+                                                        <BookmarkBorderIcon sx={{ fontSize: 16 }} />
+                                                    </IconButton>
+                                                    <IconButton
+                                                        size="small"
+                                                        onClick={() => handleDownload(index)}
+                                                        sx={{ p: '2px', color: '#fff' }}
                                                     >
                                                         <Download sx={{ fontSize: 16 }} />
                                                     </IconButton>
+                                                    <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
+                                                        <VolumeUp sx={{ fontSize: 16 }} />
+                                                    </IconButton>
                                                 </Box>
-                                            )}
-
+                                            </Box>
+                                            ))}
                                             {/* ← pagination controls moved inside the Paper */}
                                             {isPagedAI && (
                                                 <Box
@@ -1233,8 +1213,22 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                     <Box sx={{ display: 'flex', gap: 1, height: activeFilterPanel === 'calendar' ? 'auto' : 'auto', visibility: activeFilterPanel === 'calendar' ? 'visible' : 'hidden', overflow: 'hidden'}}>
                                     
                                         <Box sx={{display: 'flex', flexDirection: 'column', gap: 0.2}}>
-                                            <Typography variant="caption" sx={{fontSize: '8px', ml: 0.5}} color="text.primary">From</Typography>
-                                            <Box sx={{display: 'flex', justifyContent: 'space-evenly', gap: 0.5, backgroundColor: '#fff', borderRadius: '8px', px: 0.5, alignItems: 'center', height: '28px'}}>
+                                            <Typography variant="caption" 
+                                                sx={{fontSize: '8px', ml: 0.5}} 
+                                                color="text.primary">
+                                                    From
+                                            </Typography>
+                                            <Box 
+                                                sx={{
+                                                    display: 'flex', 
+                                                    justifyContent: 'space-evenly', 
+                                                    gap: 0.5, 
+                                                    backgroundColor: '#fff', 
+                                                    borderRadius: '8px', 
+                                                    px: 0.5, 
+                                                    alignItems: 'center', 
+                                                    height: '28px'
+                                                }}>
                                                 <Select value={fromDay} onChange={(e) => setFromDay(e.target.value)} size="small" IconComponent={() => null}
                                                 MenuProps={{anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
                                                 PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px', '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
@@ -1430,7 +1424,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                 }}
                             />
 
-                                 {/* <Box sx={{ width: 280, ml: 1, mr: 1, display: "flex", gap: 1 }}>
+                                {/* <Box sx={{ width: 280, ml: 1, mr: 1, display: "flex", gap: 1 }}>
                                     <TextField
                                     type="number"
                                     value={cutoff.toFixed(2)}

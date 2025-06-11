@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import {
     Box,
     Paper,
@@ -26,33 +27,28 @@ import {
 
 import FilterListIcon from '@mui/icons-material/FilterList';
 import PushPinIcon from '@mui/icons-material/PushPin';
-
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 
 const SavedQueries = ({ open, onToggle }) => {
     const categories = ['All', 'HR', 'Finance', 'Procurement']
-    const notes = [
-        {
-            title: 'Oil and Gas Budget',
-            content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed porta arcu quam, at lobortis leo ultricies sit amet. Donec porttitor dui nulla, sed dictum tortor viverra id.',
-        },
-        {
-            title: 'Oil and Gas Budget',
-            content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed porta arcu quam, at lobortis leo ultricies sit amet. Donec porttitor dui nulla, sed dictum tortor viverra id.',
-        },
-        {
-            title: 'Oil and Gas Budget',
-            content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed porta arcu quam, at lobortis leo ultricies sit amet. Donec porttitor dui nulla, sed dictum tortor viverra id.',
-        },
-        {
-            title: 'Oil and Gas Budget',
-            content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed porta arcu quam, at lobortis leo ultricies sit amet. Donec porttitor dui nulla, sed dictum tortor viverra id.',
-        },
-    ]
+    const [notes, setNotes] = useState([]);
+    const loadNotes = () => {
+        const all = Object.keys(localStorage)
+            .filter(k => k.startsWith('savedQuery_'))
+            .map(k => JSON.parse(localStorage.getItem(k)));
+        setNotes(all);
+    };
+    useEffect(() => {
+        loadNotes();
+        window.addEventListener('saved-query', loadNotes);
+        return () => window.removeEventListener('saved-query', loadNotes);
+    }, []);
 
     return (
         <Paper
             sx={{
-                width: open ? 450 : 0,
+                width: open ? 500 : 0,
                 height: '95vh',
                 position: 'fixed',
                 right: '1.5vh',
@@ -183,9 +179,11 @@ const SavedQueries = ({ open, onToggle }) => {
                                 {note.title}
                             </Typography>
                         </Box>
-                        <Typography variant="body2">
-                            {note.content}
-                        </Typography>
+                        <Box sx={{ml:2, mr: 2, mb: 1 }}>
+                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                {note.content}
+                            </ReactMarkdown>
+                        </Box>
                         {/* Bottom Bar: Date + Delete */}
                         <Box sx={{
                             display: 'flex',
@@ -194,7 +192,7 @@ const SavedQueries = ({ open, onToggle }) => {
                             mt: 0.5,
                         }}>
                             <Typography variant="caption" sx={{ color: '#aaa' }}>
-                                05-06-2025
+                                {note.date}
                             </Typography>
                             <IconButton size="small" sx={{ p: 0.5 }}>
                                 <Delete sx={{ fontSize: '1rem', color: '#f08a8a' }} />

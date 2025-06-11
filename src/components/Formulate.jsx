@@ -8,6 +8,8 @@ import {
     InputAdornment,
     Slider,
     Avatar,
+    Divider,
+    ButtonGroup,
 } from '@mui/material'
 import {
     Mic,
@@ -27,6 +29,8 @@ import {
     AutoFixHigh,
 } from '@mui/icons-material'
 
+import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
+
 import { useState, useEffect, useRef  } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -36,6 +40,8 @@ import jsPDF from 'jspdf'
 import html2canvas from 'html2canvas'
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
 
+import Linkify from 'react-linkify'
+
 const Formulate = ({ open, onToggle, content, layoutMode }) => {
 
     const [message, setMessage] = useState('')
@@ -44,6 +50,7 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
     const [loading, setLoading] = useState(false)
     const messageRefs = useRef({})
     const messagesEndRef = useRef(null)
+    const [maxWidthPx, setMaxWidthPx] = useState(0)
 
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -63,27 +70,21 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
         setLoading(true)
 
         try {
-        const resp = await axios.post(`${apiUrl}/query`, { query, cutoff })
-        const results = resp.data?.results || []
-        const text = resp.data?.message
-
-        if (results.length === 0) {
+            // directly generate a draft response
+            const resp = await axios.post(`${BASE_URL}/draft-response`, {
+                query,
+                draft_response_bool: true,
+            });
+            const draftedText = resp.data?.results || "Couldn't generate a draft.";
+            // push the AI draft
             setMessages(prev => [
-            ...prev,
-            {
-                type: 'ai',
-                content: { error: false, text: text || 'No results. Draft response?' },
-                needsDraft: true,
-                originalQuery: query,
-                timestamp: new Date().toISOString(),
-            },
-            ])
-        } else {
-            setMessages(prev => [
-            ...prev,
-            { type: 'ai', pages: results, currentPage: 0, timestamp: new Date().toISOString() },
-            ])
-        }
+                ...prev,
+                {
+                    type: 'ai',
+                    content: { error: false, answers: draftedText },
+                    timestamp: new Date().toISOString(),
+                }
+            ]);
         } catch (err) {
         console.error(err)
         let errorMessage = "I couldn't process that request."
@@ -101,13 +102,65 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
         }
     }
 
-    const formatResponse = resp => {
-        if (!resp) return ''
-        if (resp.text !== undefined) return resp.text
-        if (resp.error) return `**ERROR:** ${resp.message}`
-        if (resp.answers) return resp.answers
-        // For structured fields, map key-value pairs
-        return JSON.stringify(resp)
+    const formatResponse = (response) => {
+        if (typeof response === 'string') {
+            return response
+        }
+
+        if (!response) return ''
+
+        if (response.text !== undefined) {
+            return response.text
+        }
+
+        // Handle error responses
+        if (response.error) {
+            return `**ERROR:** ${response.message}`
+        }
+
+        if (response.answers !== undefined) {
+            return response.answers;
+        }
+
+        // Known fields 
+        const knownFields = [
+            'document_name',
+            'question',
+            'question_part',
+            'date',
+            'ministry',
+            'subject',
+            'has_answer',
+            'similarity_score',
+            'answer',
+            'document_link',
+        ]
+
+        // markdown for known fields
+        let markdown = knownFields
+            .filter(field => response[field] !== undefined)
+            .map(field => {
+                if (field === 'has_answer') {
+                    return `**${field.replace(/_/g, ' ').toUpperCase()}:** ${response[field] ? 'Yes' : 'No'}\n\n\n`
+                }
+                if (field === 'document_link') {
+                    return `**${field.replace(/_/g,' ').toUpperCase()}:** [View Document](${response[field]})\n\n\n`
+                }
+                return `**${field.replace(/_/g, ' ').toUpperCase()}:** ${response[field]}\n\n\n`
+            })
+            .join('')
+
+        // additional fields 
+        const additionalFields = Object.keys(response)
+            .filter(field => !knownFields.includes(field) && field !== 'error')
+            .map(field => `**${field.replace(/_/g, ' ').toUpperCase()}:** ${response[field]}\n\n`)
+            .join('')
+
+        if (additionalFields) {
+            markdown += '' + additionalFields
+        }
+
+        return markdown
     }
 
     const goToPage = (idx, delta) => {
@@ -119,6 +172,73 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
         )
         )
     }
+
+    const [lastInjectedContent, setLastInjectedContent] = useState('')
+
+     useEffect(() => {
+         if (!content || content === lastInjectedContent) return
+      setLastInjectedContent(content)
+      const yesMsg = {
+        type: 'user',
+        content: 'Yes',
+        timestamp: new Date().toISOString(),
+      }
+      const aiDraft = {
+        type: 'ai',
+        content: { error: false, answers: content },
+        timestamp: new Date().toISOString(),
+      }
+      setMessages(prev => [...prev, yesMsg, aiDraft])
+    }, [content, lastInjectedContent])
+
+    const handleDraftClick = async (msgIndex) => {
+        const aiMsg = messages[msgIndex];
+        const originalQuery = aiMsg.originalQuery;
+        if (!originalQuery) return;
+
+        const userYesMessage = {
+        type: 'user',
+        content: 'Yes',
+        timestamp: new Date().toISOString(),
+        };
+        setMessages(prev => {
+        const copy = [...prev];
+        copy.splice(msgIndex + 1, 0, userYesMessage);
+        return copy;
+        });
+        setLoading(true);
+        try {
+        const resp = await axios.post(`${BASE_URL}/draft-response`, {
+            query: originalQuery,
+            draft_response_bool: true,
+        });
+        const draftedText = resp.data?.results || "Couldn't generate a draft.";
+
+        const aiDraftedMessage = {
+            type: 'ai',
+            content: { error: false, answers: draftedText },
+            timestamp: new Date().toISOString(),
+        };
+        setMessages(prev => [...prev, aiDraftedMessage]);
+        if (typeof onDraftGenerated === 'function') {
+                onDraftGenerated(draftedText);
+        }
+        } catch (error) {
+        console.error('Error fetching draft response:', error);
+        const errMsg = {
+            type: 'ai',
+            content: {
+            error: true,
+            message: "Sorry, I couldn't get a draft response right now."
+            },
+            timestamp: new Date().toISOString(),
+            isError: true,
+        };
+        setMessages(prev => [...prev, errMsg]);
+        } finally {
+        setLoading(false);
+        }
+    };
 
     const handleCopy = (text, page) => {
         let toCopy = `ANSWER: ${text}`
@@ -143,6 +263,8 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
         pdf.addImage(img, 'PNG', 0, 0, width, height)
         pdf.save('response.pdf')
     }
+
+    const BASE_URL = import.meta.env.VITE_CHAT_API_URL;
 
     return (
     <Paper
@@ -170,9 +292,8 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
         {/* Top Bar */}
         <Box
         sx={{
-            p: 3,
+            p: 2,
             position: 'relative',
-            bgcolor: 'background.paper',
             borderBottom: '1px solid',
             borderColor: 'divider',
         }}
@@ -196,6 +317,7 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
                 onClick={onToggle}
                 sx={{
                 color: 'text.primary',
+                display: 'none',
                 '&:hover': {
                     bgcolor: 'action.hover',
                 },
@@ -205,9 +327,11 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
             </IconButton>
             )}
         </Box>
+        <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
         </Box>
-
-        <Box
+        
+        
+        {/* <Box
         sx={{
             flexGrow: 1,
             px: 2,
@@ -274,131 +398,661 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
             </Typography>
             )}
         </Paper>
-        </Box>
+        </Box> */}
 
-        <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-        <Box sx={{ flexGrow: 1, overflow: 'auto', p: 2 }}>
-        {messages.map((msg, idx) => {
-        const isPaged = msg.type === 'ai' && Array.isArray(msg.pages)
-        const content = isPaged ? msg.pages[msg.currentPage] : msg.content
-        const answer = msg.type === 'ai' && msg.content.answers ? msg.content.answers : msg.content
-
-        return (
-        <Box key={idx} sx={{ display: 'flex', mb: 3 }}>
-        <Avatar sx={{ bgcolor: msg.type === 'user' ? '#FFD95C' : '#0088d7' }}>
-        {msg.type === 'user' ? <Person /> : <PersonAdd />}
-        </Avatar>
-        <Box sx={{ ml: 2, flex: 1 }} ref={el => { messageRefs.current[idx] = el }}>  
-        <Paper sx={{ p: 2, bgcolor: msg.isError ? 'rgba(252,72,72,0.3)' : msg.type === 'user' ? '#FFD95C1A' : '#0088d7', color: msg.type === 'user' || msg.isError ? '#303308' : '#fff' }}>
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>
-        {formatResponse(content)}
-        </ReactMarkdown>
-        {msg.needsDraft && (
-        <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 1, gap: 1 }}>
-            <Button size="small" onClick={() => {}}>Yes</Button>
-            <Button size="small" disabled>No</Button>
-        </Box>
-        )}
-        {msg.type === 'ai' && (
-        <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 1, gap: 1 }}>
-            <IconButton onClick={() => handleCopy(answer, isPaged ? content : null)}><ContentCopy /></IconButton>
-            <IconButton onClick={() => handleDownload(idx)}><Download /></IconButton>
-        </Box>
-        )}
-        {isPaged && (
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 1 }}>
-            <IconButton disabled={msg.currentPage === 0} onClick={() => goToPage(idx, -1)}><NavigateBefore /></IconButton>
-            <Typography>{msg.currentPage + 1}/{msg.pages.length}</Typography>
-            <IconButton disabled={msg.currentPage >= msg.pages.length - 1} onClick={() => goToPage(idx, 1)}><NavigateNext /></IconButton>
-        </Box>
-        )}
-        </Paper>
-        </Box>
-        </Box>
-        )
-        })}
-        <div ref={messagesEndRef} />
-        {loading && <Typography>Loading...</Typography>}
-        </Box>
-
-    <Box
-        sx={{
-            maxWidth: '95%',
-            mx: 'auto',
-            my: 1,
-            width: '100%',
-            px: { xs: 2, sm: 2, md: 2, lg: 2 },
-            py: 1.5,
-            bgcolor: '#1846870D',
-            border: '1px solid #081A33',
-            borderRadius: '15px',
-        }}
+        {/* Chat Messages */}
+        <Box
+            sx={{
+                flexGrow: 1,
+                overflow: 'auto',
+                px: { xs: 1, sm: 1, md: 1, lg: 1 },
+                py: 1,
+                width: '100%',
+                '&::-webkit-scrollbar': {
+                    width: '4px',
+                },
+                '&::-webkit-scrollbar-track': {
+                    background: 'transparent',
+                },
+                '&::-webkit-scrollbar-thumb': {
+                    background: 'rgba(255, 255, 255, 0.1)',
+                    borderRadius: '4px',
+                },
+            }}
         >
-            
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, py: 1 }}>
-                <IconButton
-                    sx={{
-                        bgcolor: '#FFD95C',
-                        width: '36px',
-                        height: '36px',
-                        borderRadius: '8px',
-                        color: '#515151',
-                        '&:hover': {
-                            bgcolor: '#FFCB42',
-                        },
-                    }}
-                    onClick={() => {/* Handle Mic */}}
-                >
-                    <Mic sx={{ fontSize: 18 }} />
-                </IconButton>
+            {messages.map((msg, index) => {
+                const isPagedAI = msg.type === 'ai' && Array.isArray(msg.pages) && msg.pages.length > 1 
+                const content = isPagedAI
+                    ? msg.pages[msg.currentPage]       // only show the current page
+                    : msg.content
+                const referencePage = isPagedAI ? msg.pages[msg.currentPage] : null;
+                const answerText =
+                    msg.type === 'ai' && msg.content && msg.content.answers
+                    ? msg.content.answers
+                    : msg.content;
+                const isLast = index === messages.length - 1
+                return (
+                    <Box
+                        key={index}
+                        ref={el => {
+                            if (isLast) {
+                                messagesEndRef.current = el
+                            }
+                            if (msg.type === 'ai') {
+                                messageRefs.current[index] = el
+                            }
+                        }}
+                        sx={{
+                            display: 'flex',
+                            gap: 2,
+                            mb: 3,
+                            justifyContent: 'flex-start',
+                            alignItems: 'flex-start',
+                            maxWidth: '1200px',
+                            mx: 'auto',
+                            width: '100%',
+                        }}
+                    >
+                        <Avatar
+                            sx={{
+                                background: msg.type === 'user'
+                                ? '#FFD95C'                                                   // user: yellow
+                                : 'conic-gradient(from 180deg at 50% 50%, #FFD95C 0deg, #FF715E 360deg)',  
+                                width: 40,
+                                height: 40,
+                                mt: 0.5,
+                                flexShrink: 0,
+                            }}
+                            >
+                            {msg.type === 'user' 
+                                ? <Person sx={{ color: '#081A33', fontSize: 20 }} />       // user icon
+                                : <></>      // AI icon
+                            }
+                        </Avatar>
+                        <Box sx={{
+                            flex: 1,
+                            minWidth: 0,
+                        }}>
+                            <Paper
+                                elevation={0}
+                                sx={{
+                                    p: 2,
+                                    bgcolor: msg.type === 'user'
+                                        ? '#FFD95C1A'
+                                        : msg.isError
+                                            ? 'rgba(252, 72, 72, 0.30)'
+                                            : '#0088d7',
+                                    color: msg.type === 'user' || msg.isError ? '#303308' : '#ffffff',
+                                    borderRadius: '12px',
+                                    borderTopLeftRadius: '2px',
+                                    ...(isPagedAI
+                                        ? { width: maxWidthPx ? `${maxWidthPx}px` : 'fit-content', maxWidth: '100%' }
+                                        : { width: 'fit-content', maxWidth: '100%' }
+                                    ),
+                                    boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
+                                    '&:hover': {
+                                        boxShadow: '0 4px 8px rgba(0, 0, 0, 0.15)',
+                                    },
+                                }}
+                            >
+                                {msg.type === 'ai' ? (
+                                    <>
+                                    <ReactMarkdown
+                                        remarkPlugins={[remarkGfm]}
+                                        components={{
+                                            a: ({ node, ...props }) => (
+                                            <a
+                                                {...props}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            />
+                                            ),
+                                            p: ({ node, ...props }) => (
+                                                <Typography
+                                                    {...props}
+                                                    sx={{
+                                                        fontSize: '1rem',
+                                                        lineHeight: 1.6,
+                                                        letterSpacing: '0.01em',
+                                                        mb: 2,
+                                                        color: 'inherit',
+                                                    }}
+                                                />
+                                            ),
+                                            h1: ({ node, ...props }) => (
+                                                <Typography
+                                                    {...props}
+                                                    variant="h5"
+                                                    sx={{
+                                                        fontWeight: 600,
+                                                        mb: 2,
+                                                        color: 'inherit',
+                                                    }}
+                                                />
+                                            ),
+                                            h2: ({ node, ...props }) => (
+                                                <Typography
+                                                    {...props}
+                                                    variant="h6"
+                                                    sx={{
+                                                        fontWeight: 600,
+                                                        mb: 2,
+                                                        color: 'inherit',
+                                                    }}
+                                                />
+                                            ),
+                                            h3: ({ node, ...props }) => (
+                                                <Typography
+                                                    {...props}
+                                                    variant="subtitle1"
+                                                    sx={{
+                                                        fontWeight: 600,
+                                                        mb: 2,
+                                                        color: 'inherit',
+                                                    }}
+                                                />
+                                            ),
+                                            ul: ({ node, ...props }) => (
+                                                <Box
+                                                    component="ul"
+                                                    sx={{
+                                                        pl: 3,
+                                                        mb: 2,
+                                                        '& li': {
+                                                            mb: 1,
+                                                        },
+                                                    }}
+                                                    {...props}
+                                                />
+                                            ),
+                                            ol: ({ node, ...props }) => (
+                                                <Box
+                                                    component="ol"
+                                                    sx={{
+                                                        pl: 3,
+                                                        mb: 2,
+                                                        '& li': {
+                                                            mb: 1,
+                                                        },
+                                                    }}
+                                                    {...props}
+                                                />
+                                            ),
+                                            li: ({ node, ...props }) => (
+                                                <Typography
+                                                    component="li"
+                                                    sx={{
+                                                        fontSize: '1rem',
+                                                        lineHeight: 1.6,
+                                                        color: 'inherit',
+                                                    }}
+                                                    {...props}
+                                                />
+                                            ),
+                                            table: ({ node, ...props }) => (
+                                                <Box sx={{ overflowX: 'auto', mb: 2 }}>
+                                                    <table
+                                                        {...props}
+                                                        style={{
+                                                            borderCollapse: 'collapse',
+                                                            width: '100%',
+                                                            border: '1px solid rgba(255, 255, 255, 0.1)',
+                                                        }}
+                                                    />
+                                                </Box>
+                                            ),
+                                            th: ({ node, ...props }) => (
+                                                <th
+                                                    {...props}
+                                                    style={{
+                                                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                                                        padding: '12px',
+                                                        textAlign: 'left',
+                                                        backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                                                    }}
+                                                />
+                                            ),
+                                            td: ({ node, ...props }) => (
+                                                <td
+                                                    {...props}
+                                                    style={{
+                                                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                                                        padding: '12px',
+                                                    }}
+                                                />
+                                            ),
+                                            code: ({ node, ...props }) => (
+                                                <Box
+                                                    component="code"
+                                                    sx={{
+                                                        bgcolor: 'rgba(255, 255, 255, 0.1)',
+                                                        p: '2px 4px',
+                                                        borderRadius: '4px',
+                                                        fontSize: '0.9em',
+                                                        fontFamily: 'monospace',
+                                                    }}
+                                                    {...props}
+                                                />
+                                            ),
+                                            pre: ({ node, ...props }) => (
+                                                <Box
+                                                    component="pre"
+                                                    sx={{
+                                                        bgcolor: 'rgba(255, 255, 255, 0.1)',
+                                                        p: 2,
+                                                        borderRadius: '8px',
+                                                        overflowX: 'auto',
+                                                        mb: 2,
+                                                    }}
+                                                    {...props}
+                                                />
+                                            ),
+                                            blockquote: ({ node, ...props }) => (
+                                                <Box
+                                                    component="blockquote"
+                                                    sx={{
+                                                        borderLeft: '4px solid rgba(255, 255, 255, 0.2)',
+                                                        pl: 2,
+                                                        py: 1,
+                                                        my: 2,
+                                                        color: 'inherit',
+                                                    }}
+                                                    {...props}
+                                                />
+                                            ),
+                                        
+                                        }}
+                                        children={String(formatResponse(content))}
+                                    >
+                                        {formatResponse(content)}
+                                    </ReactMarkdown>
+                                    {msg.needsDraft && (
+                                        <Box sx={{ mt: 1, display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
+                                            <Button
+                                                size="small"
+                                                variant="contained"
+                                                onClick={() => handleDraftClick(index)}
+                                            >
+                                            Yes
+                                            </Button>
+                                            <Button
+                                                size="small"
+                                                variant="contained"
+                                                sx={{
+                                                    pointerEvents: 'none', // visually active, but no interaction
+                                                    '&:hover': {
+                                                        backgroundColor: 'grey.500',
+                                                    }
+                                                    }}
+                                            >
+                                            No
+                                            </Button>
+                                        </Box>
+                                    )}
+                                        {msg.type === 'ai' && ( 
+                                            ((Array.isArray(msg.pages) && msg.pages.length > 0) || (msg.content && msg.content.answers)) && (
+                                            <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
+                                            {/* Left: Flag & Volume */}
+                                            <Box sx={{ display: 'flex', gap: 1 }}>
+                                                <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
+                                                    <Source sx={{ fontSize: 16 }} />
+                                                </IconButton>
+                                                <IconButton
+                                                    size="small"
+                                                    onClick={() => handleCopy(answerText, referencePage)}
+                                                    sx={{ p: '2px', color: '#fff' }}
+                                                >
+                                                    <ContentCopy sx={{ fontSize: 16 }} />
+                                                </IconButton>
+                                                <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
+                                                    <IosShare sx={{ fontSize: 16 }} />
+                                                </IconButton>
+                                            </Box>
+                                            {/* Right: Source, Copy, Share, Download */}
+                                            <Box sx={{ display: 'flex', gap: 1 }}>
+                                                <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
+                                                    <BookmarkBorderIcon sx={{ fontSize: 16 }} />
+                                                </IconButton>
+                                                <IconButton
+                                                    size="small"
+                                                    onClick={() => handleDownload(index)}
+                                                    sx={{ p: '2px', color: '#fff' }}
+                                                >
+                                                    <Download sx={{ fontSize: 16 }} />
+                                                </IconButton>
+                                                <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
+                                                    <VolumeUp sx={{ fontSize: 16 }} />
+                                                </IconButton>
+                                            </Box>
+                                        </Box>
+                                        ))}
+                                        {/* ← pagination controls moved inside the Paper */}
+                                        {isPagedAI && (
+                                            <Box
+                                            sx={{
+                                            display: 'flex',
+                                            justifyContent: 'space-between',
+                                            alignItems: 'center',
+                                            mt: 1,
+                                            px: 1,
+                                            position: 'relative',
+                                            minHeight: 40,
+                                            }}
+                                            >
+                                            {/* Previous Button or Invisible Placeholder */}
+                                            {msg.currentPage > 0 ? (
+                                            <Button
+                                            size="large"
+                                            onClick={() => goToPage(index, -1)}
+                                            startIcon={<NavigateBefore />}
+                                            sx={{
+                                            color: '#000',
+                                            backgroundColor: '#FFD95C',
+                                            fontSize: '0.8rem',
+                                            textTransform: 'none',
+                                            px: 2,
+                                            py: 1,
+                                            '&:hover': {
+                                            backgroundColor: '#FFCB42',
+                                            },
+                                            }}
+                                            >
+                                            Previous Response
+                                            </Button>
+                                            ) : (
+                                            <Box sx={{ width: '160px', visibility: 'hidden' }} />
+                                            )}
 
-                <TextField
-                    fullWidth
-                    variant="outlined"
-                    placeholder="Ask or search anything..."
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    onKeyPress={(e) => e.key === 'Enter' && handleSend()}
+                                            {/* Response Counter - Always centered */}
+                                            <Typography
+                                            variant="caption"
+                                            sx={{
+                                            position: 'absolute',
+                                            left: '50%',
+                                            transform: 'translateX(-50%)',
+                                            color: '#fff',
+                                            fontWeight: 500,
+                                            }}
+                                            >
+                                                {msg.currentPage + 1}/{msg.pages.length}
+                                            </Typography>
+
+                                            {/* Next Button or Invisible Placeholder */}
+                                            {msg.currentPage < msg.pages.length - 1 ? (
+                                            <Button
+                                            size="large"
+                                            onClick={() => goToPage(index, 1)}
+                                            endIcon={<NavigateNext />}
+                                            sx={{
+                                            color: '#000',
+                                            backgroundColor: '#FFD95C',
+                                            fontSize: '0.8rem',
+                                            textTransform: 'none',
+                                            px: 2,
+                                            py: 1,
+                                            '&:hover': {
+                                            backgroundColor: '#FFCB42',
+                                            },
+                                            }}
+                                            >
+                                            Next Response
+                                            </Button>
+                                            ) : (
+                                            <Box sx={{ width: '130px', visibility: 'hidden' }} />
+                                            )}
+                                            </Box>
+
+
+                                        )}
+                                    </>
+                                ) : (
+                                    <Linkify
+                                        componentDecorator={(decoratedHref, decoratedText, key) => (
+                                            <a
+                                            href={decoratedHref}
+                                            key={key}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            >
+                                            {decoratedText}
+                                            </a>
+                                        )}
+                                        >
+                                        <Typography
+                                            sx={{
+                                            fontSize: '1rem',
+                                            lineHeight: 1.6,
+                                            letterSpacing: '0.01em',
+                                            overflowWrap: 'break-word',
+                                            wordBreak: 'break-word',
+                                            color: 'inherit',
+                                            }}
+                                        >
+                                            {msg.content}
+                                        </Typography>
+                                    </Linkify>
+                                )}
+                            </Paper>
+                        </Box>
+                    </Box>
+                )
+            })}
+            <div ref={messagesEndRef} />
+            {loading && (
+                <Box sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}>
+                    <Typography
+                        sx={{
+                            color: 'rgba(255, 255, 255, 0.5)',
+                            fontSize: '0.813rem',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 1,
+                        }}
+                    >
+                        <span className="typing-dot">•</span>
+                        <span className="typing-dot">•</span>
+                        <span className="typing-dot">•</span>
+                    </Typography>
+                </Box>
+            )}
+        </Box>
+
+        {/* Bottom Bar */}
+        <Paper
+            elevation={0}
+            sx={{
+                position: 'relative',
+                mt: 'auto',
+                ml: '2.5vh',
+                mr: '2.5vh',
+                mb: '1.5vh',
+                transition: 'left 0.3s ease, right 0.3s ease',
+                bgcolor: 'transparent',
+                zIndex: 3,
+            }}
+        >
+            <Box
+                sx={{
+                    maxWidth: 'auto',
+                    mx: 'auto',
+                    my: 'auto',
+                    width: '100%',
+                    px: { xs: 2, sm: 2, md: 2, lg: 2 },
+                    py: 1.5,
+                    bgcolor: '#1846870D',
+                border: '1px solid #081A33',
+                borderRadius: '15px',
+                }}
+            >
+                <Box
                     sx={{
-                        '& .MuiOutlinedInput-root': {
-                            borderRadius: '8px',
-                            height: '36px',
-                            color:'#878787',
-                            backgroundColor: '#FFD95C1A',
-                            '& fieldset': {
-                                borderColor: '#51515133',
-                            },
-                            '&:hover fieldset': {
-                                borderColor: '#51515133',
-                            },
-                            '&.Mui-focused fieldset': {
-                                borderColor: '#515151',
-                            },
-                        },
-                        '& .MuiOutlinedInput-input': {
-                            padding: '8px 14px',
-                            fontSize: '0.875rem',
-                        },
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 2,
+                        padding: '1px',
                     }}
-                />
-                <IconButton
-                    sx={{
-                        bgcolor: '#FFD95C',
-                        width: '36px',
-                        height: '36px',
-                        borderRadius: '8px',
-                        color: '#515151',
-                        '&:hover': {
-                            bgcolor: '#FFCB42',
-                        },
-                    }}
-                    onClick={handleSend}
                 >
-                    <Send sx={{ fontSize: 18 }} />
-                </IconButton>
+                
+                
+                {/* Wrapper for Input + Below Buttons */}
+                <Box
+                    sx={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 1,
+                    }}
+                >
+                    {/* Top Row: Mic + Input + Send */}
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <IconButton
+                            sx={{
+                                bgcolor: '#FFD95C',
+                                width: '36px',
+                                height: '36px',
+                                borderRadius: '8px',
+                                color: '#515151',
+                                '&:hover': {
+                                    bgcolor: '#FFCB42',
+                                },
+                            }}
+                            onClick={() => {/* Handle Mic */}}
+                        >
+                            <Mic sx={{ fontSize: 18 }} />
+                        </IconButton>
+
+                        <TextField
+                            fullWidth
+                            variant="outlined"
+                            placeholder="Ask or search anything..."
+                            value={message}
+                            onChange={(e) => setMessage(e.target.value)}
+                            onKeyPress={(e) => e.key === 'Enter' && handleSend()}
+                            sx={{
+                                '& .MuiOutlinedInput-root': {
+                                    borderRadius: '8px',
+                                    height: '36px',
+                                    color:'#878787',
+                                    backgroundColor: '#FFD95C1A',
+                                    '& fieldset': {
+                                        borderColor: '#51515133',
+                                    },
+                                    '&:hover fieldset': {
+                                        borderColor: '#51515133',
+                                    },
+                                    '&.Mui-focused fieldset': {
+                                        borderColor: '#515151',
+                                    },
+                                },
+                                '& .MuiOutlinedInput-input': {
+                                    padding: '8px 14px',
+                                    fontSize: '0.875rem',
+                                },
+                            }}
+                        />
+
+                                {/* <Box sx={{ width: 280, ml: 1, mr: 1, display: "flex", gap: 1 }}>
+                                <TextField
+                                type="number"
+                                value={cutoff.toFixed(2)}
+                                onChange={(e) => {
+                                    let value = parseFloat(e.target.value)
+                                    if (!isNaN(value)) {
+                                    value = Math.min(Math.max(value, 0), 1)
+                                    setCutoff(value)
+                                    }
+                                }}
+                                inputProps={{
+                                    step: 0.01,
+                                    min: 0,
+                                    max: 1,
+                                }}
+                                size="small"
+                                sx={{ width: 350 }}
+                                InputProps={{
+                                    startAdornment: (
+                                    <InputAdornment position="start">
+                                        <Typography variant="body2" color='text.primary'>Similarity:</Typography>
+                                    </InputAdornment>
+                                    ),
+                                }}
+                                />
+                                <Slider
+                                    value={cutoff}
+                                    min={0}
+                                    max={1}
+                                    step={0.01}
+                                    valueLabelDisplay="auto"
+                                    onChange={(_, v) => setCutoff(v)}
+                                    sx={{mt:0.5}}
+                                />
+                            </Box>  */}
+                        <IconButton
+                            sx={{
+                                bgcolor: '#FFD95C',
+                                width: '36px',
+                                height: '36px',
+                                borderRadius: '8px',
+                                color: '#515151',
+                                '&:hover': {
+                                    bgcolor: '#FFCB42',
+                                },
+                            }}
+                            onClick={handleSend}
+                            >
+                            <Send sx={{ fontSize: 18 }} />
+                        </IconButton>
+                    </Box>
+                    </Box>
+
+                    {/* Bottom Row: 2 Left buttons + 1 Right button */}
+                    {/* */}
+                    <Box
+                        sx={{
+                            display: 'none',// switch to flex
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                        }}
+                    >
+                        <Box sx={{ display: 'flex', gap: 1 }}>
+                            <IconButton
+                                sx={{
+                                    bgcolor: '#FFD95C',
+                                    width: '36px',
+                                    height: '36px',
+                                    borderRadius: '8px',
+                                    color: '#515151',
+                                    '&:hover': {
+                                        bgcolor: '#FFCB42',
+                                    },
+                                }}
+                            >
+                                <img src="./star-icon.svg" alt="Star" style={{ width: 24, height: 24 }} />
+                            </IconButton>
+                        </Box>
+
+                        <Button
+                            variant="contained"
+                            sx={{
+                                bgcolor: '#FFD95C',
+                                color: '#515151',
+                                borderRadius: '8px',
+                                textTransform: 'none',
+                                fontWeight: 500,
+                                px: 2,
+                                py: 0.8,
+                                '&:hover': {
+                                    bgcolor: '#FFCB42',
+                                },
+                            }}
+                            startIcon={<AutoFixHigh />}
+                        >
+                            Enhance
+                        </Button>
+                    </Box>
+                </Box>
             </Box>
-        </Box>   
-    </Box>
+        </Paper>
+
     </Paper>
     )
 }

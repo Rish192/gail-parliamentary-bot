@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState} from 'react'
 import {
   Box,
   CssBaseline,
@@ -78,8 +78,6 @@ function App() {
   const [sessions, setSessions]       = useState([ initial ])
   const [activeSessionID, setActiveSessionID] = useState(initial.id)
   const [leftSidebarOpen, setLeftSidebarOpen] = useState(true)
-  const [rightSidebarOpen, setRightSidebarOpen] = useState(false)
-  const [activeRightMenu, setActiveRightMenu] = useState(MenuType.NONE)
   const [showNotepad, setShowNotepad] = useState(false)
 
   const [draftContent, setDraftContent] = useState('')
@@ -87,7 +85,10 @@ function App() {
     [initial.id]: []
   })
     
-  const [layoutMode, setLayoutMode] = useState('default')
+  const [layoutMode, setLayoutMode] = useState('expand')
+  const [rightSidebarOpen, setRightSidebarOpen] = useState(true)
+  const [activeRightMenu, setActiveRightMenu] = useState(MenuType.FORMULATE)
+
 
 
   const messages = sessionMessages[activeSessionID] || []
@@ -146,6 +147,9 @@ function App() {
         setActiveSessionID(newSession.id);
         return
       }
+    if (menuType !== MenuType.FORMULATE && layoutMode === 'collapse') {
+      setLayoutMode('expand');
+    }
     if (activeRightMenu === menuType && rightSidebarOpen) {
       // If clicking the same menu that's already open, close it
       setRightSidebarOpen(false)
