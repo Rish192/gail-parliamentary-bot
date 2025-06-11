@@ -70,27 +70,21 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
         setLoading(true)
 
         try {
-        const resp = await axios.post(`${BASE_URL}/query`, { query, cutoff })
-        const results = resp.data?.results || []
-        const text = resp.data?.message
-
-        if (results.length === 0) {
+            // directly generate a draft response
+            const resp = await axios.post(`${BASE_URL}/draft-response`, {
+                query,
+                draft_response_bool: true,
+            });
+            const draftedText = resp.data?.results || "Couldn't generate a draft.";
+            // push the AI draft
             setMessages(prev => [
-            ...prev,
-            {
-                type: 'ai',
-                content: { error: false, text: text || 'No results. Draft response?' },
-                needsDraft: true,
-                originalQuery: query,
-                timestamp: new Date().toISOString(),
-            },
-            ])
-        } else {
-            setMessages(prev => [
-            ...prev,
-            { type: 'ai', pages: results, currentPage: 0, timestamp: new Date().toISOString() },
-            ])
-        }
+                ...prev,
+                {
+                    type: 'ai',
+                    content: { error: false, answers: draftedText },
+                    timestamp: new Date().toISOString(),
+                }
+            ]);
         } catch (err) {
         console.error(err)
         let errorMessage = "I couldn't process that request."
@@ -319,7 +313,7 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
         </Box>
         
         
-        <Box
+        {/* <Box
         sx={{
             flexGrow: 1,
             px: 2,
@@ -386,7 +380,7 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
             </Typography>
             )}
         </Paper>
-        </Box>
+        </Box> */}
 
         {/* Chat Messages */}
         <Box
