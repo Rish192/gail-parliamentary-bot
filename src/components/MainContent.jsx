@@ -297,6 +297,10 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
         if (typeof onDraftGenerated === 'function') {
                 onDraftGenerated(draftedText);
         }
+        if (layoutMode === 'fullscreen') {
+            setLayoutMode('expand');                  
+            onMenuClick(MenuType.FORMULATE);          
+        }
         } catch (error) {
         console.error('Error fetching draft response:', error);
         const errMsg = {
@@ -1189,8 +1193,22 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                 <Box sx={{display: 'flex', flexDirection: 'column', gap: 1.2}}>
                                     <Box sx={{ display: 'flex', gap: 1, height: '45px'}}>
                                         <Box sx={{display: 'flex', flexDirection: 'column', gap: 0.2}}>
-                                            <Typography variant="caption" sx={{fontSize: '8px', ml: 0.5}} color="text.primary">From</Typography>
-                                            <Box sx={{display: 'flex', justifyContent: 'space-evenly', gap: 0.5, backgroundColor: '#fff', borderRadius: '8px', px: 0.5, alignItems: 'center', height: '28px'}}>
+                                            <Typography variant="caption" 
+                                                sx={{fontSize: '8px', ml: 0.5}} 
+                                                color="text.primary">
+                                                    From
+                                            </Typography>
+                                            <Box 
+                                                sx={{
+                                                    display: 'flex', 
+                                                    justifyContent: 'space-evenly', 
+                                                    gap: 0.5, 
+                                                    backgroundColor: '#fff', 
+                                                    borderRadius: '8px', 
+                                                    px: 0.5, 
+                                                    alignItems: 'center', 
+                                                    height: '28px'
+                                                }}>
                                                 <Select value={fromDay} onChange={(e) => setFromDay(e.target.value)} size="small" IconComponent={() => null}
                                                 MenuProps={{anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
                                                 PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px', '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
@@ -1352,7 +1370,7 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                 }}
                             />
 
-                                 {/* <Box sx={{ width: 280, ml: 1, mr: 1, display: "flex", gap: 1 }}>
+                                {/* <Box sx={{ width: 280, ml: 1, mr: 1, display: "flex", gap: 1 }}>
                                     <TextField
                                     type="number"
                                     value={cutoff.toFixed(2)}

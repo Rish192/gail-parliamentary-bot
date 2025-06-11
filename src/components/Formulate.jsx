@@ -173,6 +173,24 @@ const Formulate = ({ open, onToggle, content, layoutMode }) => {
         )
     }
 
+    const [lastInjectedContent, setLastInjectedContent] = useState('')
+
+     useEffect(() => {
+         if (!content || content === lastInjectedContent) return
+      setLastInjectedContent(content)
+      const yesMsg = {
+        type: 'user',
+        content: 'Yes',
+        timestamp: new Date().toISOString(),
+      }
+      const aiDraft = {
+        type: 'ai',
+        content: { error: false, answers: content },
+        timestamp: new Date().toISOString(),
+      }
+      setMessages(prev => [...prev, yesMsg, aiDraft])
+    }, [content, lastInjectedContent])
+
     const handleDraftClick = async (msgIndex) => {
         const aiMsg = messages[msgIndex];
         const originalQuery = aiMsg.originalQuery;
