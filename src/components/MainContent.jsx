@@ -1301,10 +1301,34 @@ const MainContent = ({ sessions, rightSidebarOpen, leftSidebarOpen, activeRightM
                                             <Typography sx={{fontSize: '10px'}} variant="caption" color="text.primary">
                                                 Similarity Score 
                                             </Typography>
-                                            
-                                            <Typography sx={{fontSize: '10px'}} variant="caption" color="text.primary">
+                                            <TextField type="number" value={cutoff.toFixed(2)} 
+                                            onChange={(e) => {
+                                                let value= parseFloat(e.target.value)
+                                                if (!isNaN(value)) {
+                                                    value = Math.min(Math.max(value, 0), 1)
+                                                    setCutoff(value)
+                                                }
+                                            }}
+                                            inputProps={{
+                                                step: 0.01,
+                                                min: 0,
+                                                max: 1,
+                                                style: {
+                                                    padding: '1px',
+                                                    width: '40px',
+                                                    fontSize: '10px',
+                                                },
+                                            }}
+                                            InputProps={{
+                                                sx: {
+                                                    fontSize: '10px'
+                                                }
+                                            }}
+                                            size="small"
+                                             />
+                                            {/* <Typography sx={{fontSize: '10px'}} variant="caption" color="text.primary">
                                                 {cutoff.toFixed(2)} 
-                                            </Typography>
+                                            </Typography> */}
                                         </Box>
                                         <Slider
                                         value={cutoff}
