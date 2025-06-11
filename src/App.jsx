@@ -285,7 +285,9 @@ function App() {
             messages={messages}
             setMessages={setMessages}
             layoutMode={layoutMode}                
-            setLayoutMode={setLayoutMode}     
+            setLayoutMode={setLayoutMode} 
+            showNotepad={showNotepad}
+            onNotepadToggle={() => setShowNotepad(v => !v)}    
           />
           {renderRightMenu()}
         </Box>
