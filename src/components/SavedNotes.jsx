@@ -1,5 +1,4 @@
-import {useState, useRef} from 'react';
-import Text from './Text'
+import {useState, useRef, useEffect} from 'react';
 
 import {
     Box,
@@ -29,32 +28,22 @@ import {
 } from '@mui/icons-material'
 import PushPinIcon from '@mui/icons-material/PushPin';
 import EditIcon from '@mui/icons-material/Edit';
+import EditNoteIcon from '@mui/icons-material/EditNote';
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 
 
-const SavedNotes = ({ open, onToggle }) => {
+const SavedNotes = ({ 
+    open, onToggle,
+    showNotepad,  onNotepadToggle,
+    savedNotes = [],
+    setSelectedNote }) => {
     const categories = ['All', 'Pinned', 'Formulated Responses']
-    const [notes, setNotes] = useState([
-        {
-            title: 'Note 1',
-            content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed porta arcu quam, at lobortis leo ultricies sit amet. Donec porttitor dui nulla, sed dictum tortor viverra id.',
-        },
-        {
-            title: 'Note 2',
-            content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed porta arcu quam, at lobortis leo ultricies sit amet. Donec porttitor dui nulla, sed dictum tortor viverra id.',
-        },
-        {
-            title: 'Note 3',
-            content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed porta arcu quam, at lobortis leo ultricies sit amet. Donec porttitor dui nulla, sed dictum tortor viverra id.',
-        },
-        {
-            title: 'Note 4',
-            content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed porta arcu quam, at lobortis leo ultricies sit amet. Donec porttitor dui nulla, sed dictum tortor viverra id.',
-        },
-    ]);
+    const [notes, setNotes] = useState(savedNotes);
+
+    useEffect(() => {setNotes(savedNotes);}, [savedNotes]);
 
     const handleDelete = (index) => {
         const confirmDelete = window.confirm('Delete?');
@@ -63,7 +52,6 @@ const SavedNotes = ({ open, onToggle }) => {
         }
     };
 
-    const [showNotepad, setShowNotepad] = useState(false);
 
     const messageRefs = useRef([]);
 
@@ -224,25 +212,26 @@ const SavedNotes = ({ open, onToggle }) => {
                             />
                         ))}
                     </Box>
-                    <Tooltip title="Add Category" arrow>
+                    <Tooltip title="Add Note" arrow>
                         <IconButton
                         size="small"
+                        onClick={onNotepadToggle}
                         sx={{
-                            backgroundColor: '#0087d6',
-                            color: '#fff',
+                            backgroundColor: '#ffd24e',
+                            color: '#515151',
                             width: 24,
                             height: 24,
+                            p: 1,
                             borderRadius: '50%',
                             boxShadow: 1,
                             
                             '&:hover': {
-                            backgroundColor: '#007ac2',
+                            backgroundColor: '#ffd24e',
                             },
                         }}
                         >
-                        <AddIcon 
-                        onClick={() => setShowNotepad(true)}
-                        sx={{ fontSize: 16 }} />
+                        <EditNoteIcon
+                        sx={{ fontSize: 18 }} />
                         </IconButton>
                     </Tooltip>
                 </Stack>
@@ -276,6 +265,10 @@ const SavedNotes = ({ open, onToggle }) => {
                         <Box sx={{ position: 'absolute', top: 8, right: 8 }}>
                             <Stack direction="row" spacing={1}>
                                 <IconButton size="small" 
+                                onClick={() => {
+                                    setSelectedNote({ ...note, index});
+                                    onNotepadToggle();
+                                }}
                                 sx={{ height: 24, width: 24, 
                                 bgcolor: '#0087d6', borderRadius: 1 }}>
                                     <EditIcon sx={{ fontSize: '0.8rem', color: '#fff' }} />
@@ -300,9 +293,8 @@ const SavedNotes = ({ open, onToggle }) => {
                             </Typography>
                         </Box>
                         <Box sx={{ml: 2, mr: 2, mb: 1, cursor: 'pointer' }}>
-                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                                {note.content}
-                            </ReactMarkdown>
+                            <div dangerouslySetInnerHTML={{ __html: note.content }} />
+                            
                         </Box>
                         {/* Bottom Bar: Delete Icon */}
                         <Box sx={{
@@ -335,7 +327,6 @@ const SavedNotes = ({ open, onToggle }) => {
                 </Button>
             </Box>
             {/* Notepad Popup */}
-            {showNotepad && <Text />}
         </Paper>
     )
 }

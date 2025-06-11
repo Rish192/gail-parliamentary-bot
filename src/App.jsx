@@ -79,6 +79,7 @@ function App() {
   const [activeSessionID, setActiveSessionID] = useState(initial.id)
   const [leftSidebarOpen, setLeftSidebarOpen] = useState(true)
   const [showNotepad, setShowNotepad] = useState(false)
+  const [selectedNote, setSelectedNote] = useState(null)
 
   const [sessionDrafts, setSessionDrafts] = useState({
       [ initial.id ]: ''
@@ -91,7 +92,20 @@ function App() {
   const [rightSidebarOpen, setRightSidebarOpen] = useState(true)
   const [activeRightMenu, setActiveRightMenu] = useState(MenuType.FORMULATE)
 
+  const [savedNotes, setSavedNotes] = useState([])
 
+  const handleSaveNote = (newNote) => {
+    setSavedNotes((prev) => {
+      if (selectedNote?.index !== undefined){
+        const updated = [...prev];
+        updated[selectedNote.index] = newNote;
+        return updated;
+      }
+      else {
+        return [...prev, newNote];
+      }
+    });
+  };
 
   const messages = sessionMessages[activeSessionID] || []
   const setMessages = (newMessages) => {
@@ -208,7 +222,16 @@ function App() {
       case MenuType.SAVED_QUERIES:
         return <SavedQueries open={rightSidebarOpen} onToggle={handleRightDrawerToggle} />
       case MenuType.SAVED_NOTES:
-        return <SavedNotes open={rightSidebarOpen} onToggle={handleRightDrawerToggle} />
+        return (
+          <SavedNotes
+          open={rightSidebarOpen}
+          onToggle={handleRightDrawerToggle}
+          showNotepad={showNotepad}
+          onNotepadToggle={() => setShowNotepad((v) => !v)}
+          savedNotes={savedNotes}
+          setSelectedNote={setSelectedNote}
+        />
+        )
       case MenuType.SESSION_LOG:
         return <SessionLog open={rightSidebarOpen} onToggle={handleRightDrawerToggle} />
       case MenuType.FORMULATE:
@@ -243,7 +266,14 @@ function App() {
       <CssBaseline />
 
       {/*Notepad* */}
-      {showNotepad && <Text />}
+      {showNotepad && (<Text
+      initialTitle={selectedNote?.title || 'Note'}
+      initialContent={selectedNote?.content || 'Type content here'}
+      defaultEditing = {false}
+      onSave={handleSaveNote}
+      onClose={() => {
+        setShowNotepad(false);
+        setSelectedNote(null);}} />)}
 
       <Box sx={{ display: 'flex', minHeight: '100vh' }}>
         <Sidebar

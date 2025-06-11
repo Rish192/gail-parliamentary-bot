@@ -8,21 +8,26 @@ import AspectRatioIcon from '@mui/icons-material/AspectRatio'
 import CloseFullscreenIcon from '@mui/icons-material/CloseFullscreen'
 import Draggable from 'react-draggable'
 
-const Text = () => {
-  const [isEditing, setIsEditing] = useState(false)
-  const [text, setText] = useState('Editable Notepad for GAIL')
+const Text = ({
+  onSave, onClose, initialTitle = '',
+  initialContent = '', defaultEditing = false}) => {
+  const [title, setTitle] = useState(initialTitle)
+  const [text, setText] = useState(initialContent)
   const [fontSize, setFontSize] = useState(16)
   const [isMaximized, setIsMaximized] = useState(false)
+  const [isEditing, setIsEditing] = useState(defaultEditing)
 
   const nodeRef = useRef(null)
   const editorRef = useRef(null)
 
   useEffect(() => {
     if (isEditing && editorRef.current) {
-      const el = editorRef.current
-      el.focus()
+      editorRef.current.innerHTML = text;
+      editorRef.current.focus();
+      // const el = editorRef.current
+      // el.focus()
       const range = document.createRange()
-      range.selectNodeContents(el)
+      range.selectNodeContents(editorRef.current)
       range.collapse(false)
       const sel = window.getSelection()
       sel.removeAllRanges()
@@ -49,9 +54,16 @@ const Text = () => {
 
   const handleSave = () => {
     if (editorRef.current) {
-      setText(editorRef.current.innerHTML)
+      const content = editorRef.current.innerHTML;
+      setText(content);
+      if (onSave) {
+        onSave({
+          title: title || 'Untitled Note',
+          content: content
+        });
+      }
     }
-    setIsEditing(false)
+    if (onClose) onClose(); //to close notepad after saving
   }
 
   return (
@@ -144,9 +156,20 @@ const Text = () => {
                 cursor: 'move',
               }}
             >
-              <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
-                GAIL Notepad
-              </Typography>
+              {/* Note Heading */}
+              <TextField
+                variant="standard"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                inputProps={{
+                  style: {
+                    fontSize: '1.25rem',
+                    fontWeight: 'bold',
+                    padding: 0,
+                  },
+                }}
+                sx={{ width: 200 }}
+              />
               <IconButton sx={{ ml: 'auto', mr: 1 }} disabled>
                 <EditIcon sx={{ color: 'gray' }} />
               </IconButton>
