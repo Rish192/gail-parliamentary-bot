@@ -401,22 +401,16 @@ const MainContent = ({
     }
 
     const handleCopy = (answerText, referencePage) => {
-    // Build the text we want to copy. 
     let textToCopy = `ANSWER: ${answerText}`;
 
     if (referencePage) {
-    // formatResponse(referencePage) already returns a Markdown‐style snippet
-    // for that page (e.g. "**PAGE:** X  \n\n**DOCUMENT:** ...").
     const sourceMarkdown = formatResponse(referencePage);
     textToCopy += `\n\nSOURCE:\n${sourceMarkdown.replace(/\*\*/g, '')}`;
-    // (Optionally strip the "**" if you only want plain text.)
     }
 
     navigator.clipboard
     .writeText(textToCopy)
     .then(() => {
-        // you can toast or console.log if desired
-        // console.log('Copied to clipboard');
     })
     .catch((err) => {
         console.error('Failed to copy: ', err);
@@ -953,20 +947,21 @@ const MainContent = ({
                                                         size="small"
                                                         sx={{ p: '2px', color: '#fff' }}
                                                         onClick={() => {
-                                                        const title = window.prompt("Enter a title for this query:");
-                                                        if (!title) return;  
-                                                        const note = {
-                                                            title,
-                                                            content: formatResponse(content),
-                                                            date: new Date().toLocaleDateString("en-GB"),  
-                                                        };
-                                                        const key = `savedQuery_${Date.now()}`;
-                                                        localStorage.setItem(key, JSON.stringify(note));
-                                                        window.dispatchEvent(new Event('saved-query'));
+                                                            // Grab the immediately preceding user message as the title
+                                                            const prev = messages[index - 2];
+                                                            const title = `${prev?.content || 'Saved Query'} Response ${msg.currentPage + 1}/${msg.pages.length}`;
+                                                            const note = {
+                                                                title,
+                                                                content: formatResponse(content),
+                                                                date: new Date().toLocaleDateString("en-GB"),
+                                                            };
+                                                            const key = `savedQuery_${Date.now()}`;
+                                                            localStorage.setItem(key, JSON.stringify(note));
+                                                            window.dispatchEvent(new Event('saved-query'));
                                                         }}
                                                     >
                                                         <BookmarkBorderIcon sx={{ fontSize: 16 }} />
-                                                    </IconButton>
+                                                    </IconButton>                                                    
                                                     <IconButton
                                                         size="small"
                                                         onClick={() => handleDownload(index)}

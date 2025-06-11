@@ -29,6 +29,7 @@ import DifferenceIcon from '@mui/icons-material/Difference';
 import EditNoteIcon from '@mui/icons-material/EditNote';
 import { MenuType } from '../constants/menuTypes'
 import RecentSessions from './RecentSessions'
+import FilePresentIcon from '@mui/icons-material/FilePresent';
 
 const drawerWidth = 240
 const collapsedWidth = 56
@@ -41,9 +42,9 @@ const menuItems = [
     //{ text: 'AI Configuration', icon: <Settings />, type: MenuType.AI_CONFIGURATION },
     { text: 'New Session', icon: <DifferenceIcon/>, type: 'NEW_SESSION' },
     { text: 'Saved Notes', icon: <Note />, type: MenuType.SAVED_NOTES },
+    { text: 'Doc Management', icon: <FilePresentIcon />, type: ''},    
     { text: 'FAQs', icon: <QuestionAnswer />, type: MenuType.FAQS },
     { text: 'Saved Queries', icon: <GetApp />, type: MenuType.SAVED_QUERIES },
-    //{ text: 'Recent Sessions', icon: <History />, type: MenuType.RECENT_SESSIONS },
     //{ text: 'Session Log', icon: <History />, type: MenuType.SESSION_LOG },
 ]
 

@@ -113,38 +113,33 @@ function App() {
   }
 
   const handleDeleteSession = (id) => {
-    setSessions(prevSessions => {
-     // 1) drop the deleted session
-      const remaining = prevSessions.filter(s => s.id !== id)
+    setSessions(prev => {
+      const remaining = prev.filter(s => s.id !== id)
 
-      // 2) create new session
-      const newName = getNextSessionName(remaining)
-     const newId   = Date.now().toString()
-
-      // 3) update sessions list
-      const updatedSessions = [
-        ...remaining,
-        { id: newId, name: newName }
-      ]
-
-      // 4) prune old data & init new session’s storage
-      setSessionMessages(old => {
-        const copy = { ...old }
+      // remove stored data for the deleted session
+      setSessionMessages(msgs => {
+        const copy = { ...msgs }
         delete copy[id]
-        copy[newId] = []
         return copy
       })
-      setSessionDrafts(old => {
-        const copy = { ...old }
+      setSessionDrafts(drafts => {
+        const copy = { ...drafts }
         delete copy[id]
-        copy[newId] = ''
         return copy
       })
 
-      // 5) switch to new session
-      setActiveSessionID(newId)
-
-      return updatedSessions
+      if (remaining.length > 0) {
+        // just pick the first remaining session
+        setActiveSessionID(remaining[0].id)
+        return remaining
+      } else {
+        const newName = getNextSessionName([])
+        const newId   = Date.now().toString()
+        setSessionMessages(msgs => ({ ...msgs, [newId]: [] }))
+        setSessionDrafts(drafts => ({ ...drafts,   [newId]: '' }))
+        setActiveSessionID(newId)
+        return [{ id: newId, name: newName }]
+      }
     })
   }
 
