@@ -196,3 +196,4 @@ const FAQs = ({ open, onToggle }) => {
     )
 }
 
+export default FAQs
