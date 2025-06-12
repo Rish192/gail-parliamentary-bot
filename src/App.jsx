@@ -107,6 +107,10 @@ function App() {
     });
   };
 
+  const handleDeleteNote = (indexToDelete) => {
+    setSavedNotes(prev => prev.filter((_, i) => i !== indexToDelete));
+  };
+
   const messages = sessionMessages[activeSessionID] || []
   const setMessages = (newMessages) => {
     setSessionMessages(prev => ({
@@ -231,6 +235,7 @@ function App() {
           onNotepadToggle={() => setShowNotepad((v) => !v)}
           savedNotes={savedNotes}
           setSelectedNote={setSelectedNote}
+          onDeleteNote = {handleDeleteNote}
         />
         )
       case MenuType.SESSION_LOG:

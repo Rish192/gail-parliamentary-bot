@@ -1208,12 +1208,14 @@ const MainContent = ({
                     ]}
                     sx={{zIndex: 1300}}
                     >
-                            <Paper sx={{ p: 2, display: 'flex', gap: 1, borderRadius: 2, width: '320px', backgroundColor: 'transparent', boxShadow: 'none', border: 'none'}}>
+                            <Paper sx={{ p: 2, display: 'flex', gap: 1, borderRadius: 2, width: '320px', 
+                                backgroundColor: 'transparent', boxShadow: 'none', border: 'none'}}>
                                 
                                 {/* Left Side */}
 
-                                 <Box sx={{display: 'flex', flexDirection: 'column', gap: 1.2}}>
-                                    <Box sx={{ display: 'flex', gap: 1, height: activeFilterPanel === 'calendar' ? 'auto' : 'auto', visibility: activeFilterPanel === 'calendar' ? 'visible' : 'hidden', overflow: 'hidden'}}>
+                                 <Box sx={{display: 'flex', flexDirection: 'column', gap: 1.2, }}>
+                                    <Box sx={{ display: 'flex', gap: 1, height: activeFilterPanel === 'calendar' ? 'auto' : 'auto',
+                                         visibility: activeFilterPanel === 'calendar' ? 'visible' : 'hidden', overflow: 'hidden'}}>
                                     
                                         <Box sx={{display: 'flex', flexDirection: 'column', gap: 0.2}}>
                                             <Typography variant="caption" 
@@ -1233,25 +1235,40 @@ const MainContent = ({
                                                     height: '28px'
                                                 }}>
                                                 <Select value={fromDay} onChange={(e) => setFromDay(e.target.value)} size="small" IconComponent={() => null}
-                                                MenuProps={{anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
-                                                PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px', '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
-                                                sx={{fontSize: '10px', width: 30, height: '24px', backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
+                                                MenuProps={{
+                                                    anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
+                                                    PaperProps: 
+                                                    {sx:{ mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px',
+                                                        '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}
+                                                    }}} 
+                                                    sx={{fontSize: '10px', width: 30, height: '24px', 
+                                                    backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
                                                     {[...Array(31)].map((_, i) => (
                                                         <MenuItem key={i+1} value={i+1}>{String(i+1).padStart(2, '0')}</MenuItem>
                                                     ))}
                                                 </Select>
                                                 <Select value={fromMonth} onChange={(e) => setFromMonth(e.target.value)} size="small" IconComponent={() => null}
-                                                MenuProps={{anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
-                                                PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px', '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
-                                                sx={{fontSize: '10px', width: 30, height: '24px', backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
+                                                MenuProps={{
+                                                    anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
+                                                    PaperProps: 
+                                                    {sx:{ mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px',
+                                                        '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}
+                                                    }}} 
+                                                    sx={{fontSize: '10px', width: 30, height: '24px',
+                                                    backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
                                                     {[...Array(12)].map((_, i) => (
                                                         <MenuItem key={i+1} value={i+1}>{String(i+1).padStart(2, '0')}</MenuItem>
                                                     ))}
                                                 </Select>
                                                 <Select value={fromYear} onChange={(e) => setFromYear(e.target.value)} size="small" IconComponent={() => null}
-                                                MenuProps={{anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
-                                                PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px', '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
-                                                sx={{fontSize: '10px', width: 70, height: '24px', backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
+                                                MenuProps={{
+                                                    anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
+                                                    PaperProps: 
+                                                    {sx:{ mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px',
+                                                        '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}
+                                                    }}} 
+                                                    sx={{fontSize: '10px', width: 70, height: '24px',
+                                                     backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
                                                     {Array.from({ length: 101 }, (_, i) => 1950 + i).map((year) => (
                                                         <MenuItem key={year} value={year}>{year}</MenuItem>
                                                     ))}
@@ -1261,27 +1278,39 @@ const MainContent = ({
                                         <Typography sx={{marginTop: '15px'}}>:</Typography>
                                         <Box sx={{display: 'flex', flexDirection: 'column', gap: 0.3}}>
                                             <Typography variant="caption" sx={{fontSize: '8px', ml: 0.5}} color="text.primary">To</Typography>
-                                            <Box sx={{display: 'flex', justifyContent: 'space-evenly', gap: 1, backgroundColor: '#fff', borderRadius: '8px', px: 0.5, alignItems: 'center', height: '28px'}}>
+                                            <Box sx={{display: 'flex', justifyContent: 'space-evenly', gap: 1, backgroundColor: '#fff',
+                                                 borderRadius: '8px', px: 0.5, alignItems: 'center', height: '28px'}}>
                                                 <Select value={toDay} onChange={(e) => setToDay(e.target.value)} size="small" IconComponent={() => null}
-                                                MenuProps={{anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
-                                                PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px', '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
-                                                sx={{fontSize: '10px', width: 30, height: '24px', backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
+                                                MenuProps={{
+                                                    anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
+                                                PaperProps: 
+                                                {sx:{ mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px',
+                                                    '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
+                                                    sx={{fontSize: '10px', width: 30, height: '24px',
+                                                    backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
                                                     {[...Array(31)].map((_, i) => (
                                                         <MenuItem key={i+1} value={i+1}>{String(i+1).padStart(2, '0')}</MenuItem>
                                                     ))}
                                                 </Select>
                                                 <Select value={toMonth} onChange={(e) => setToMonth(e.target.value)} size="small" IconComponent={() => null}
-                                                MenuProps={{anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
-                                                PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px', '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
-                                                sx={{fontSize: '10px', width: 30, height: '24px', backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
+                                                MenuProps={{
+                                                    anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
+                                                    PaperProps: 
+                                                    {sx:{ mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px',
+                                                        '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
+                                                    sx={{fontSize: '10px', width: 30, height: '24px',
+                                                    backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
                                                     {[...Array(12)].map((_, i) => (
                                                         <MenuItem key={i+1} value={i+1}>{String(i+1).padStart(2, '0')}</MenuItem>
                                                     ))}
                                                 </Select>
                                                 <Select value={toYear} onChange={(e) => setToYear(e.target.value)} size="small" IconComponent={() => null}
-                                                MenuProps={{anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
-                                                PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px', '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
-                                                sx={{fontSize: '10px', width: 70, height: '24px', backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
+                                                MenuProps={{
+                                                    anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
+                                                    PaperProps: {sx: { mt: -1.5, maxHeight: 200, minWidth: 'unset', fontSize: '10px',
+                                                        '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}}}} 
+                                                    sx={{fontSize: '10px', width: 70, height: '24px',
+                                                    backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
                                                     {Array.from({ length: 101 }, (_, i) => 1950 + i).map((year) => (
                                                         <MenuItem key={year} value={year}>{year}</MenuItem>
                                                     ))}
@@ -1290,7 +1319,7 @@ const MainContent = ({
                                         </Box>
                                     </Box>
                                     
-                                    <Box sx={{p: 0.5, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.5, 
+                                    <Box sx={{p: 0.5, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.5, mt: '3px',
                                     backgroundColor: "#fff", borderRadius: '8px', width: '150px', marginLeft: 'auto', 
                                     height: activeFilterPanel === 'similarity' ? '45px' : 0, overflow: 'hidden', 
                                     visibility: activeFilterPanel === 'similarity' ? 'visible' : 'hidden'}}>
@@ -1323,9 +1352,7 @@ const MainContent = ({
                                             }}
                                             size="small"
                                              />
-                                            {/* <Typography sx={{fontSize: '10px'}} variant="caption" color="text.primary">
-                                                {cutoff.toFixed(2)} 
-                                            </Typography> */}
+
                                         </Box>
                                         <Slider
                                         value={cutoff}
@@ -1426,43 +1453,6 @@ const MainContent = ({
                                     },
                                 }}
                             />
-
-                                {/* <Box sx={{ width: 280, ml: 1, mr: 1, display: "flex", gap: 1 }}>
-                                    <TextField
-                                    type="number"
-                                    value={cutoff.toFixed(2)}
-                                    onChange={(e) => {
-                                        let value = parseFloat(e.target.value)
-                                        if (!isNaN(value)) {
-                                        value = Math.min(Math.max(value, 0), 1)
-                                        setCutoff(value)
-                                        }
-                                    }}
-                                    inputProps={{
-                                        step: 0.01,
-                                        min: 0,
-                                        max: 1,
-                                    }}
-                                    size="small"
-                                    sx={{ width: 350 }}
-                                    InputProps={{
-                                        startAdornment: (
-                                        <InputAdornment position="start">
-                                            <Typography variant="body2" color='text.primary'>Similarity:</Typography>
-                                        </InputAdornment>
-                                        ),
-                                    }}
-                                    />
-                                    <Slider
-                                        value={cutoff}
-                                        min={0}
-                                        max={1}
-                                        step={0.01}
-                                        valueLabelDisplay="auto"
-                                        onChange={(_, v) => setCutoff(v)}
-                                        sx={{mt:0.5}}
-                                    />
-                                </Box>  */}
                             
                             <IconButton
                                 ref={filterButtonRef}
