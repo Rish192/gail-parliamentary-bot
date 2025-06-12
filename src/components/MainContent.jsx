@@ -307,7 +307,7 @@ const MainContent = ({
         //};
         //setMessages(prev => [...prev, aiDraftedMessage]);
         if (typeof onDraftGenerated === 'function') {
-                onDraftGenerated(draftedText);
+                onDraftGenerated(draftedText, originalQuery);
         }
         if (layoutMode === 'fullscreen') {
             setLayoutMode('expand');                  
@@ -644,7 +644,6 @@ const MainContent = ({
             justifyItems: 'center',
             height: '100%',
             textAlign: 'center',
-            mt:-1,
             ml: 2, 
             mr: 2,
             }}
@@ -965,6 +964,11 @@ const MainContent = ({
                                                     <IconButton
                                                         size="small"
                                                         sx={{ p: '2px', color: '#fff' }}
+                                                    >
+                                                        <BookmarkBorderIcon sx={{ fontSize: 16 }} />
+                                                    </IconButton>                                                    
+                                                    <IconButton
+                                                        size="small"
                                                         onClick={() => {
                                                             // Grab the immediately preceding user message as the title
                                                             const prev = messages[index - 2];
@@ -978,12 +982,6 @@ const MainContent = ({
                                                             localStorage.setItem(key, JSON.stringify(note));
                                                             window.dispatchEvent(new Event('saved-query'));
                                                         }}
-                                                    >
-                                                        <BookmarkBorderIcon sx={{ fontSize: 16 }} />
-                                                    </IconButton>                                                    
-                                                    <IconButton
-                                                        size="small"
-                                                        onClick={() => handleDownload(index)}
                                                         sx={{ p: '2px', color: '#fff' }}
                                                     >
                                                         <Download sx={{ fontSize: 16 }} />
