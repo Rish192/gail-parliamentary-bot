@@ -34,6 +34,7 @@ import CloseFullscreenIcon from '@mui/icons-material/CloseFullscreen';
 
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import rehypeRaw   from 'rehype-raw'
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 
@@ -43,7 +44,7 @@ const SavedNotes = ({
     showNotepad,  onNotepadToggle,
     savedNotes = [],
     setSelectedNote,
-    onDeleteNote }) => {
+    onDeleteNote  }) => {
     const categories = ['All', 'Pinned', 'Formulated Responses']
     const [notes, setNotes] = useState(savedNotes);
     const [isWide, setIsWide] = useState(false);
@@ -60,10 +61,9 @@ const SavedNotes = ({
 
     const handleDelete = (index) => {
         const confirmDelete = window.confirm('Delete?');
-        if (confirmDelete) {
-            // setNotes(prevNotes => prevNotes.filter((_, i) => i !== index));
-            onDeleteNote(index);
-        }
+        if (!confirmDelete) return;
+        if (onDeleteNote) onDeleteNote(notes[index].originalIndex);
+        setNotes(prev => prev.filter((_, i) => i !== index));
     };
 
 
@@ -345,9 +345,10 @@ const SavedNotes = ({
                                     {note.title}
                             </Typography>
                         </Box>
-                        <Box sx={{ml: 2, mr: 2, mb: 1, cursor: 'pointer' }}>
-                            <div dangerouslySetInnerHTML={{ __html: note.content }} />
-                            
+                        <Box sx={{ ml: 2, mr: 2, mb: 1, cursor: 'pointer' }}>
+                            <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>
+                                {note.content}
+                            </ReactMarkdown>
                         </Box>
                         {/* Bottom Bar: Delete Icon */}
                         <Box sx={{

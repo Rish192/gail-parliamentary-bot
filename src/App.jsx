@@ -107,6 +107,13 @@ function App() {
       }
     });
   };
+  
+  function handleDeleteNote(originalIndex) {
+    setSavedNotes(prev =>
+      prev.filter((note, i) => (note.originalIndex ?? i) !== originalIndex)
+    );
+  }
+
 
   const handleDeleteNote = (indexToDelete) => {
     setSavedNotes(prev => prev.filter((_, i) => i !== indexToDelete));
@@ -236,7 +243,7 @@ function App() {
           onNotepadToggle={() => setShowNotepad((v) => !v)}
           savedNotes={savedNotes}
           setSelectedNote={setSelectedNote}
-          onDeleteNote = {handleDeleteNote}
+          onDeleteNote={handleDeleteNote}
         />
         )
       case MenuType.SESSION_LOG:
