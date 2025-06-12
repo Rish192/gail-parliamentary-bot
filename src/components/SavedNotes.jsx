@@ -243,10 +243,10 @@ const SavedNotes = ({
                                 sx={{
                                     px: 1,
                                     fontWeight: 500,
-                                    color: '#fff',
+                                    color: '#081A33',
                                     borderRadius: '16px',
-                                    bgcolor: selectedCategory === category ? '#005a9e' : '#0087d6',
-                                    '&:hover': { bgcolor: '#007ac2' },
+                                    bgcolor: selectedCategory === category ? '#edcc09' : '#FFD95C',
+                                    '&:hover': { bgcolor: '#FEC636' },
                                 }}
                             />
                         ))}
@@ -289,9 +289,10 @@ const SavedNotes = ({
                         ref={(el) => messageRefs.current[index] = el}
                         key={index}
                         sx={{
-                            bgcolor: '#f8eecf',
+                            bgcolor: '#FFFFFF',   //later
                             borderRadius: 3,
-                            mb: 1,
+                            boxShadow: '2px 8px 16px #DDEFFF',  //later
+                            mb: 2,   //later
                             px: 2,
                             pt: 1,
                             pb: 0.5,
@@ -320,25 +321,25 @@ const SavedNotes = ({
                                 }}
                                 sx={{ height: 24, 
                                     width: 24, 
-                                    bgcolor: '#0087d6', 
+                                    bgcolor: '#FFD95C', 
                                     borderRadius: 1, 
                                     '&:hover': {
-                                        bgcolor: '#006bb3', 
+                                        bgcolor: '#FEC636', 
                                     },  
                                     }}>
-                                    <EditIcon sx={{ fontSize: '0.8rem', color: '#fff' }} />
+                                    <EditIcon sx={{ fontSize: '0.8rem', color: '#000000' }} />
                                 </IconButton>
                                 <IconButton size="small"
                                     sx={{ height: 24,
                                         width: 24, 
-                                        bgcolor: '#0087d6', 
+                                        bgcolor: '#FFD95C', 
                                         borderRadius: 1, 
                                         '&:hover': {
-                                            bgcolor: '#006bb3', 
+                                            bgcolor: '#FEC636', 
                                         }, }}>
                                     <Download 
                                     onClick={() => handleDownload(index)}
-                                    sx={{ fontSize: '0.8rem', color: '#fff' }} />
+                                    sx={{ fontSize: '0.8rem', color: '#000000' }} />
                                 </IconButton>
                             </Stack>
                         </Box>
@@ -347,7 +348,7 @@ const SavedNotes = ({
                             display: 'flex', alignItems: 'center', 
                             mb: 0.5, mt: 1 }}>
                             <Typography variant="subtitle2" sx={{ 
-                                flexGrow: 1, fontWeight: '600', 
+                                flexGrow: 1, fontWeight: '600', color: '#081A33', 
                                 fontSize: 'large', mt: 2, cursor: 'pointer' }}>
                                     {note.title}
                             </Typography>
@@ -364,7 +365,7 @@ const SavedNotes = ({
                         }}>
                             <IconButton size="small" 
                                 onClick={() => handleDelete(index)}
-                                sx={{ py: 0.5, px: 0 }}>
+                                sx={{ py: 0.5, px: 0.5 }}>
                                 <Delete sx={{ fontSize: '0.8rem', color: '#f08a8a' }} />
                             </IconButton>
                         </Box>
