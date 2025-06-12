@@ -303,7 +303,7 @@ function App() {
             position: 'relative',
           }}
         >
-          {/* Left sidebar toggle button - shown only when sidebar is closed */}
+          {/* Left sidebar toggle button - shown only when sidebar is closed
           {!leftSidebarOpen && (
             <IconButton
               color="inherit"
@@ -323,7 +323,7 @@ function App() {
             >
               <MenuIcon />
             </IconButton>
-          )}
+          )} */}
 
           {/* Right sidebar toggle button - shown only when sidebar is closed */}
           {!rightSidebarOpen && activeRightMenu !== MenuType.NONE && (
