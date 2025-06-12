@@ -99,7 +99,7 @@ const Text = ({
       >
         {!isEditing ? (
           
-          <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+          <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0  }}>
             <Box
               className="drag-handle"
               sx={{
@@ -128,7 +128,7 @@ const Text = ({
                 p: 2,
                 border: '1px solid #ccc',
                 flex: 1,
-                overflowY: 'auto',
+                overflowY: 'scroll !important', 
                 whiteSpace: 'pre-wrap',
               }}
               dangerouslySetInnerHTML={{ __html: text }}
