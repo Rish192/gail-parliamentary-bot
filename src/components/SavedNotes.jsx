@@ -48,6 +48,7 @@ const SavedNotes = ({
     const categories = ['All', 'Pinned', 'Formulated Responses']
     const [notes, setNotes] = useState(savedNotes);
     const [isWide, setIsWide] = useState(false);
+    const [selectedCategory, setSelectedCategory] = useState('All');
 
     //useEffect(() => {setNotes(savedNotes);}, [savedNotes]);
     useEffect(() => {
@@ -231,22 +232,21 @@ const SavedNotes = ({
                 <Stack direction="row" spacing={1} sx={{ mb: -1, flexWrap: 'wrap', gap: 1 }}>
                     <Box sx={{ 
                         display: 'flex', flexWrap: 'wrap',
-                         gap: 1, flexGrow: 1 }}>
+                        gap: 1, flexGrow: 1 }}>
                         {categories.map((category) => (
                             <Chip
                                 key={category}
                                 label={category}
-                                variant="filled"
                                 size="small"
+                                variant="filled"
+                                onClick={() => setSelectedCategory(category)}
                                 sx={{
                                     px: 1,
                                     fontWeight: 500,
                                     color: '#fff',
                                     borderRadius: '16px',
-                                    bgcolor: '#0087d6',
-                                    '&:hover': {
-                                        backgroundColor: '#007ac2',
-                                    },
+                                    bgcolor: selectedCategory === category ? '#005a9e' : '#0087d6',
+                                    '&:hover': { bgcolor: '#007ac2' },
                                 }}
                             />
                         ))}
@@ -277,7 +277,14 @@ const SavedNotes = ({
             </Box>
 
             <List sx={{ flexGrow: 1, overflow: 'auto', px: 2, py: 1 }}>
-                {notes.map((note, index) => (
+            {notes
+                    .filter(note => {
+                        if (selectedCategory === 'All') return true;
+                        if (selectedCategory === 'Pinned') return note.pinned;
+                        if (selectedCategory === 'Formulated Responses') return note.formulated;
+                        return true;
+                    })
+                    .map((note, index) => (
                     <ListItem
                         ref={(el) => messageRefs.current[index] = el}
                         key={index}
