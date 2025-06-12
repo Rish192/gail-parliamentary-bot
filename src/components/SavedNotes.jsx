@@ -34,6 +34,7 @@ import CloseFullscreenIcon from '@mui/icons-material/CloseFullscreen';
 
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import rehypeRaw   from 'rehype-raw'
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 
@@ -343,9 +344,10 @@ const SavedNotes = ({
                                     {note.title}
                             </Typography>
                         </Box>
-                        <Box sx={{ml: 2, mr: 2, mb: 1, cursor: 'pointer' }}>
-                            <div dangerouslySetInnerHTML={{ __html: note.content }} />
-                            
+                        <Box sx={{ ml: 2, mr: 2, mb: 1, cursor: 'pointer' }}>
+                            <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>
+                                {note.content}
+                            </ReactMarkdown>
                         </Box>
                         {/* Bottom Bar: Delete Icon */}
                         <Box sx={{
