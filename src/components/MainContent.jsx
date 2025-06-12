@@ -58,8 +58,8 @@ import html2canvas from 'html2canvas'
 import { MenuType } from '../constants/menuTypes'
 
 import fullscreenIcon from '../assets/full.png'
-import collapseIcon from '../assets/collapse.png'
-import expandIcon from '../assets/expand.png'
+//import collapseIcon from '../assets/collapse.png'
+//import expandIcon from '../assets/expand.png'
 
 const MainContent = ({ 
     sessions, 
@@ -91,11 +91,11 @@ const MainContent = ({
 
     const BASE_URL = import.meta.env.VITE_CHAT_API_URL;
 
-    const [showLayoutIcons, setShowLayoutIcons] = useState(false)
+    //const [showLayoutIcons, setShowLayoutIcons] = useState(false)
     
-    const toggleLayoutIcons = () => {
-        setShowLayoutIcons(prev => !prev)
-    }
+    //const toggleLayoutIcons = () => {
+    //    setShowLayoutIcons(prev => !prev)
+    //}
 
     const handleSend = async () => {
     const query = message.trim()
@@ -562,8 +562,6 @@ const MainContent = ({
                         ),
                     }}
                 />
-
-
                 {/* Right: Icons */}
                 <Box sx={{ display: 'flex', gap: 1 }}>
                 <IconButton
@@ -589,7 +587,7 @@ const MainContent = ({
                     <img src="./incognito-1.svg" alt="Incognito" style={{ width: 24, height: 24 }} />
                 </IconButton>
                 {/* ─── Layout Controls ──────────────────────────────────────────── */}
-                    {showLayoutIcons && (
+                    {/* {showLayoutIcons && (
                         <>
                         <IconButton size="small" sx={{ color: '#081A33' }} 
                             onClick={() => {
@@ -615,8 +613,27 @@ const MainContent = ({
                             <img src={fullscreenIcon} alt="Fullscreen" style={{ width: 20, height: 20 }} />
                         </IconButton>
                         </>
-                    )}
-                    <IconButton
+                    )} */}
+                    {/* Fullscreen toggle only */}
+                <IconButton
+                    size="small"
+                    onClick={() => {
+                        if (layoutMode === 'fullscreenMain') {
+                            // exit fullscreen back to formulate view
+                            setLayoutMode('expand');
+                            onMenuClick(MenuType.FORMULATE);
+                        } else {
+                            setLayoutMode('fullscreenMain');
+                        }
+                    }}
+                    sx={{
+                        color: '#081A33',
+                        borderRadius: 1,
+                    }}
+                >
+                    <img src={fullscreenIcon} alt="Fullscreen" style={{ width: 20, height: 20 }} />
+                </IconButton>
+                    {/* <IconButton
                         size="small"
                         onClick={toggleLayoutIcons}
                         sx={{
@@ -629,7 +646,7 @@ const MainContent = ({
                         }}
                     >
                         <AspectRatioIcon fontSize="small" style={{ width: 20, height: 20 }} />
-                    </IconButton>
+                    </IconButton> */}
                 </Box>
             </Box>
             </Toolbar>
