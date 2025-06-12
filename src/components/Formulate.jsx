@@ -312,14 +312,16 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
         position: 'fixed',
         right: '1.5vh',
         top: '2.5vh',
-        bgcolor: 'background.sidebar',
+        //bgcolor: 'background.sidebar',
+        bgcolor: '#FFFFFF',
         display: 'flex',
         flexDirection: 'column',
         transition: 'width 0.3s ease',
         filter: dimFormulate ? 'grayscale(0.5) brightness(0.5)' : 'none',
         overflow: 'hidden',
-        borderLeft: '1px solid',
-        borderColor: 'divider',
+        border: '1px solid #E0E7F0',
+        //borderLeft: '1px solid ',
+        //borderColor: 'divider',
         zIndex: 1050,
         borderRadius: layoutMode === 'expand' || layoutMode === 'collapse' 
             ? '0 15px 15px 0'  
@@ -344,8 +346,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
             }}
         >
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <img src={formulateIcon} alt="Collapse" style={{ width: 24, height: 24 }} />
-                <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                <img src={formulateIcon} alt="Collapse" style={{ width: 24, height: 24, color: "#081A33"  }} />
+                <Typography variant="h6" sx={{ fontWeight: 600, fontSize: 16, color: "#081A33" }}>
                     Formulate Response
                 </Typography>
             </Box>
@@ -470,7 +472,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
         {messages.length === 0
         ? (
         <Box
-            sx={{
+            sx={{    
             color: 'grey',
             display: 'flex',
             alignItems: 'center',
@@ -534,7 +536,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                             mb: 3,
                             justifyContent: 'flex-start',
                             alignItems: 'flex-start',
-                            maxWidth: '1200px',
+                            maxWidth: '1400px',
                             mx: 'auto',
                             width: '100%',
                         }}
@@ -563,22 +565,27 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                                 elevation={0}
                                 sx={{
                                     p: 2,
-                                    bgcolor: msg.type === 'user'
+                                    border: msg.type === 'user'
+                                            ? 'none'
+                                            : msg.isError
+                                                ? 'none'
+                                                : '1px solid #003699', //later
+                                    background: msg.type === 'user'
                                         ? '#FFD95C1A'
                                         : msg.isError
                                             ? 'rgba(252, 72, 72, 0.30)'
-                                            : '#0088d7',
-                                    color: msg.type === 'user' || msg.isError ? '#303308' : '#ffffff',
+                                            : 'linear-gradient(to right, rgba(230, 240, 250, 1), rgba(204, 229, 255, 1))', //later,
+                                    color: msg.type === 'user' || msg.isError ? '#303308' : '#003366', //later
                                     borderRadius: '12px',
                                     borderTopLeftRadius: '2px',
                                     ...(isPagedAI
                                         ? { width: maxWidthPx ? `${maxWidthPx}px` : 'fit-content', maxWidth: '100%' }
                                         : { width: 'fit-content', maxWidth: '100%' }
                                     ),
-                                    boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
-                                    '&:hover': {
-                                        boxShadow: '0 4px 8px rgba(0, 0, 0, 0.15)',
-                                    },
+                                    // boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
+                                    // '&:hover': {
+                                    //     boxShadow: '0 4px 8px rgba(0, 0, 0, 0.15)',
+                                    // },
                                 }}
                             >
                                 {msg.type === 'ai' ? (
@@ -783,13 +790,13 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                                                 <IconButton
                                                     size="small"
                                                     onClick={() => handleCopy(answerText, referencePage)}
-                                                    sx={{ p: '2px', color: '#fff' }}
+                                                    sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}
                                                 >
                                                     <ContentCopy sx={{ fontSize: 16 }} />
                                                 </IconButton>
                                                 <IconButton
                                                     size="small"
-                                                    sx={{ p: '2px', color: '#fff' }}
+                                                    sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}
                                                     onClick={() => {
                                                     // grab the immediately preceding user message as the title
                                                     const title = lastLocalQuery
@@ -813,11 +820,11 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                                             {/* Right Icons*/}
                                             <Box sx={{ display: 'flex', gap: 1 }}>
                                                 <IconButton size="small" 
-                                                sx={{ p: '2px', color: '#fff' }}
+                                                sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}
                                                 >
                                                     <BookmarkBorderIcon sx={{ fontSize: 16 }} />
                                                 </IconButton>
-                                                <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
+                                                <IconButton size="small" sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}>
                                                     <VolumeUp sx={{ fontSize: 16 }} />
                                                 </IconButton>
                                             </Box>

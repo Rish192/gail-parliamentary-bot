@@ -443,7 +443,9 @@ const MainContent = ({
                 marginTop: '2.5vh',
                 height: '95vh',
                 marginLeft: '1.5vh',
-                boxShadow: '0px 4px 8px rgba(18, 18, 18, 0.25)',
+                boxShadow: '2px 0px 8px #50505040',
+                bgcolor:'#FFFFFF',
+                border: '1px solid #E0E7F0',
                 borderRadius: layoutMode === 'expand' || layoutMode === 'collapse'
                     ? '15px 0 0 15px'  
                     : '15px',          
@@ -470,7 +472,6 @@ const MainContent = ({
                 },
                 transition: 'max-width 0.3s ease',
                 filter: dimMainContent ? 'grayscale(0.5) brightness(0.5)' : 'none',
-                bgcolor:'#F6F6F6',
                 //bgcolor: 'linear-gradient(180deg, #1F2A44 0%, #000B25 100%)',
                 position: 'relative',
             }}
@@ -483,10 +484,13 @@ const MainContent = ({
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 width: '100%',
-                maxWidth: '1400px',
-                mx: 'auto',
-                px: { xs: 2, sm: 2, md: 2, lg: 2 },
+                maxWidth: '1400px', //later
+                // mx: 'auto',
+                ml: -1,
+                // px: { xs: 2, sm: 2, md: 2, lg: 2 },
                 py: 1,
+                color: '#081A33',
+                font: 16,
                 }}
             >
                 {/* Left: Title */}
@@ -504,12 +508,11 @@ const MainContent = ({
                     variant="subtitle2"
                     sx={{
                         fontWeight: 600,
-                        fontSize: '1rem',
-                        color: '#3C3C3C',
+                        fontSize: 16,
+                        color: '#081A33',
                         mx: 3,
                         textAlign: 'center',
                         flex: 1,
-                        display:'none' //disable dispay none if banner is needed
                     }}
                     >
                     Parliamentary Queries
@@ -699,7 +702,7 @@ const MainContent = ({
                                 mb: 3,
                                 justifyContent: 'flex-start',
                                 alignItems: 'flex-start',
-                                maxWidth: '1200px',
+                                maxWidth: '1400px',
                                 mx: 'auto',
                                 width: '100%',
                             }}
@@ -728,12 +731,17 @@ const MainContent = ({
                                     elevation={0}
                                     sx={{
                                         p: 2,
-                                        bgcolor: msg.type === 'user'
+                                        border: msg.type === 'user'
+                                            ? 'none'
+                                            : msg.isError
+                                                ? 'none'
+                                                : '1px solid #003699', //later
+                                            background: msg.type === 'user'
                                             ? '#FFD95C1A'
                                             : msg.isError
                                                 ? 'rgba(252, 72, 72, 0.30)'
-                                                : '#0088d7',
-                                        color: msg.type === 'user' || msg.isError ? '#303308' : '#ffffff',
+                                                : 'linear-gradient(to right, rgba(230, 240, 250, 1), rgba(204, 229, 255, 1))', //later
+                                        color: msg.type === 'user' || msg.isError ? '#303308' : '#003366',  //later
                                         borderRadius: '12px',
                                         borderTopLeftRadius: '2px',
                                         ...(isPagedAI
@@ -945,17 +953,17 @@ const MainContent = ({
                                                 <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                                                 {/* Left: Flag & Volume */}
                                                 <Box sx={{ display: 'flex', gap: 1 }}>
-                                                    <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
+                                                    <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
                                                         <Source sx={{ fontSize: 16 }} />
                                                     </IconButton>
                                                     <IconButton
                                                         size="small"
                                                         onClick={() => handleCopy(answerText, referencePage)}
-                                                        sx={{ p: '2px', color: '#fff' }}
+                                                        sx={{ p: '2px', color: '#003366' }}
                                                     >
                                                         <ContentCopy sx={{ fontSize: 16 }} />
                                                     </IconButton>
-                                                    <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
+                                                    <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
                                                         <IosShare sx={{ fontSize: 16 }} />
                                                     </IconButton>
                                                 </Box>
@@ -963,7 +971,7 @@ const MainContent = ({
                                                 <Box sx={{ display: 'flex', gap: 1 }}>
                                                     <IconButton
                                                         size="small"
-                                                        sx={{ p: '2px', color: '#fff' }}
+                                                        sx={{ p: '2px', color: '#003366' }}
                                                     >
                                                         <BookmarkBorderIcon sx={{ fontSize: 16 }} />
                                                     </IconButton>                                                    
@@ -982,11 +990,11 @@ const MainContent = ({
                                                             localStorage.setItem(key, JSON.stringify(note));
                                                             window.dispatchEvent(new Event('saved-query'));
                                                         }}
-                                                        sx={{ p: '2px', color: '#fff' }}
+                                                        sx={{ p: '2px', color: '#003366' }}
                                                     >
                                                         <Download sx={{ fontSize: 16 }} />
                                                     </IconButton>
-                                                    <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
+                                                    <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
                                                         <VolumeUp sx={{ fontSize: 16 }} />
                                                     </IconButton>
                                                 </Box>
@@ -1036,7 +1044,7 @@ const MainContent = ({
                                                 position: 'absolute',
                                                 left: '50%',
                                                 transform: 'translateX(-50%)',
-                                                color: '#fff',
+                                                color: '#003366',
                                                 fontWeight: 500,
                                                 }}
                                                 >

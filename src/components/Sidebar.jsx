@@ -40,10 +40,10 @@ const menuItems = [
     { text: 'Notepad', icon: <EditNoteIcon />, type: 'TOGGLE_NOTEPAD' },
     { text: 'Home', icon: <Home />, type: MenuType.NONE },
     { text: 'New Session', icon: <DifferenceIcon />, type: 'NEW_SESSION' },
-    { text: 'Saved Notes', icon: <Note />, type: MenuType.SAVED_NOTES },
+    { text: 'Saved Notes', icon: <Note />, type: MenuType.SAVED_NOTES, disabled: true },
     { text: 'Doc Management', icon: <FilePresentIcon />, type: '', disabled: true },
-    { text: 'FAQs', icon: <QuestionAnswer />, type: MenuType.FAQS },
-    { text: 'Saved Queries', icon: <GetApp />, type: MenuType.SAVED_QUERIES },
+    { text: 'FAQs', icon: <QuestionAnswer />, type: MenuType.FAQS, disabled: true },
+    { text: 'Saved Queries', icon: <GetApp />, type: MenuType.SAVED_QUERIES, disabled: true },
 ]
 
 const bottomMenuItems = [
@@ -91,9 +91,18 @@ const Sidebar = ({
                 sx={{
                     pl: 2,
                     justifyContent: open ? 'initial' : 'center',
+                    //Darker_theme
                     borderLeft: (item.type === 'TOGGLE_NOTEPAD' ? showNotepad : activeMenu === item.type)
-                        ? '6px solid #303030'
+                        ? '6px solid #fff'
                         : '4px solid transparent',
+                    //Lighter_theme
+                    /*borderLeft: (item.type === 'TOGGLE_NOTEPAD' ? showNotepad : activeMenu === item.type)
+                        ? '6px solid #081a33'
+                        : '4px solid transparent', */
+                    //Darker theme
+                    color: '#fff',
+                    //Lighter_theme
+                    //color: activeMenu === item.type ? '#081a33': '#7090ac',
                     bgcolor: 'transparent',
                     '&:hover': { bgcolor: 'transparent' },
                     '&.Mui-selected': { bgcolor: 'transparent' },
@@ -133,11 +142,19 @@ const Sidebar = ({
                         primary={item.text}
                         sx={{
                             '& .MuiListItemText-primary': {
+                                //Darker theme
                                 color: item.type === 'TOGGLE_NOTEPAD'
+                                    ? '#fff'
+                                    : activeMenu === item.type
+                                        ? '#fff'
+                                        : '#678092',
+                                //Lighter theme
+                                /*color: item.type === 'TOGGLE_NOTEPAD'
                                     ? '#303030'
                                     : activeMenu === item.type
                                         ? '#303030'
-                                        : '#081A3366',
+                                        : '#081A3366',*/
+
                                 fontWeight: item.type === 'TOGGLE_NOTEPAD' || activeMenu === item.type ? 600 : 300,
                             },
                         }}
@@ -169,7 +186,10 @@ const Sidebar = ({
                             sx={{
                                 fontWeight: 600,
                                 fontSize: '16px',
-                                color: '#000000',
+                                //Darker_theme 
+                                color: '#FFFFFF',
+                                //Lighter theme
+                                //color: '#000000',
                                 whiteSpace: 'nowrap',
                             }}
                         >
@@ -180,8 +200,11 @@ const Sidebar = ({
                             sx={{
                                 position: 'absolute',
                                 right: 8,
-                                color: '#000000',
                                 '&:hover': { bgcolor: 'action.hover' },
+                                //Darker theme
+                                color: '#FFFFFF',
+                                //Lighter theme
+                                //color: '#081a33',
                             }}
                         >
                             <ChevronLeft />
@@ -255,7 +278,10 @@ const Sidebar = ({
                                     minWidth: 0,
                                     mr: open ? 2 : 'auto',
                                     justifyContent: 'center',
-                                    color: activeMenu === item.type ? '#303030' : '#081A3366',
+                                    //Darker theme
+                                    color: activeMenu === item.type ? '#fff' : '#678092',
+                                    //Lighter theme
+                                    //color: activeMenu === item.type ? '#303030' : '#081A3366',
                                     }}
                                 >
                                     {item.icon}
@@ -265,7 +291,10 @@ const Sidebar = ({
                                     primary={item.text}
                                     sx={{
                                         '& .MuiListItemText-primary': {
-                                        color: '#081A3366',
+                                        //Darker theme
+                                        color: activeMenu === item.type ? '#fff' : '678092',
+                                        //Lighter theme
+                                        //color: '#081A3366',
                                         },
                                     }}
                                     />
@@ -307,7 +336,11 @@ const Sidebar = ({
                         overflowX: 'hidden',
                         whiteSpace: 'nowrap',
                         boxSizing: 'border-box',
-                        bgcolor: '#FFFFFF',
+                        //Darker theme
+                        background: 'linear-gradient(to top, #001C30 0%, #005696 100%)',
+                        //Lighter_theme
+                        //background: 'linear-gradient(to top, #5EBBFF 0%,   #E3F2FD 100%)',
+                        color: '#FFFFFF',
                         borderRight: '0.5px solid rgba(255, 255, 255, 0.15)',
                         boxShadow: '0px 4px 8px rgba(18, 18, 18, 0.25)',
                         borderRadius: '15px',
