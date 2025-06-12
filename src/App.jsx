@@ -115,9 +115,6 @@ function App() {
   }
 
 
-  const handleDeleteNote = (indexToDelete) => {
-    setSavedNotes(prev => prev.filter((_, i) => i !== indexToDelete));
-  };
 
   const messages = sessionMessages[activeSessionID] || []
   const setMessages = (newMessages) => {
