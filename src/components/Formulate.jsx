@@ -459,6 +459,26 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
         </Box> */}
 
         {/* Chat Messages */}
+        {messages.length === 0
+        ? (
+        <Box
+            sx={{
+            color: 'grey',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            justifyItems: 'center',
+            height: '100%',
+            textAlign: 'center',
+            mt:-8,
+            ml: 2, 
+            mr: 2,
+            }}
+        >
+            Craft a new response from scratch or generate new responses. Everything you draft here can be reviewed, edited, and saved.
+        </Box>
+        )
+        : (
         <Box
             sx={{
                 flexGrow: 1,
@@ -752,9 +772,6 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                                             <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                                             {/* Left: Flag & Volume */}
                                             <Box sx={{ display: 'flex', gap: 1 }}>
-                                                <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
-                                                    <Source sx={{ fontSize: 16 }} />
-                                                </IconButton>
                                                 <IconButton
                                                     size="small"
                                                     onClick={() => handleCopy(answerText, referencePage)}
@@ -762,21 +779,18 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                                                 >
                                                     <ContentCopy sx={{ fontSize: 16 }} />
                                                 </IconButton>
-                                                <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
-                                                    <IosShare sx={{ fontSize: 16 }} />
-                                                </IconButton>
-                                            </Box>
-                                            {/* Right: Source, Copy, Share, Download */}
-                                            <Box sx={{ display: 'flex', gap: 1 }}>
-                                                <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
-                                                    <BookmarkBorderIcon sx={{ fontSize: 16 }} />
-                                                </IconButton>
                                                 <IconButton
                                                     size="small"
                                                     onClick={() => handleDownload(index)}
                                                     sx={{ p: '2px', color: '#fff' }}
                                                 >
                                                     <Download sx={{ fontSize: 16 }} />
+                                                </IconButton>
+                                            </Box>
+                                            {/* Right Icons*/}
+                                            <Box sx={{ display: 'flex', gap: 1 }}>
+                                                <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
+                                                    <BookmarkBorderIcon sx={{ fontSize: 16 }} />
                                                 </IconButton>
                                                 <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
                                                     <VolumeUp sx={{ fontSize: 16 }} />
@@ -914,6 +928,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                 </Box>
             )}
         </Box>
+        )}
 
         {/* Bottom Bar */}
         <Paper

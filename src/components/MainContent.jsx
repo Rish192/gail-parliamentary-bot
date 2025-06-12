@@ -633,6 +633,26 @@ const MainContent = ({
 
 
             {/* Chat Messages */}
+                    {messages.length === 0
+        ? (
+        <Box
+            sx={{
+            color: 'grey',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            justifyItems: 'center',
+            height: '100%',
+            textAlign: 'center',
+            mt:-1,
+            ml: 2, 
+            mr: 2,
+            }}
+        >
+            Welcome! You can query historical records to fetch relevant responses to parliamentary queries.
+        </Box>
+        )
+        : (
             <Box
                 sx={{
                     flexGrow: 1,
@@ -1104,6 +1124,7 @@ const MainContent = ({
                     </Box>
                 )}
             </Box>
+        )}
 
             {/* Bottom Bar */}
             <Paper
