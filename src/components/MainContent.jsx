@@ -282,15 +282,15 @@ const MainContent = ({
         const originalQuery = aiMsg.originalQuery;
         if (!originalQuery) return;
 
-        const userYesMessage = {
-        type: 'user',
-        content: 'Yes',
-        timestamp: new Date().toISOString(),
+        const loadingAiMessage = {
+            type: 'ai',
+            content: { error: false, text: 'Yes, Currently formulating a new response...' },
+            timestamp: new Date().toISOString(),
         };
         setMessages(prev => {
-        const copy = [...prev];
-        copy.splice(msgIndex + 1, 0, userYesMessage);
-        return copy;
+            const copy = [...prev];
+            copy.splice(msgIndex + 1, 0, loadingAiMessage);
+            return copy;
         });
         setLoading(true);
         try {

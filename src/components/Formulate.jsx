@@ -199,18 +199,13 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
 
         useEffect(() => {
             if (!content || content === lastInjectedContent) return
-        setLastInjectedContent(content)
-        const yesMsg = {
-        type: 'user',
-        content: 'Yes',
-        timestamp: new Date().toISOString(),
-        }
-        const aiDraft = {
+    setLastInjectedContent(content)
+    const aiDraft = {
         type: 'ai',
         content: { error: false, answers: content },
         timestamp: new Date().toISOString(),
-        }
-        setMessages(prev => [...prev, yesMsg, aiDraft])
+    }
+    setMessages(prev => [...prev, aiDraft])
     }, [content, lastInjectedContent])
 
     const handleDraftClick = async (msgIndex) => {
