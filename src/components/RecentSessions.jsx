@@ -96,7 +96,7 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                         alignItems: 'center',
                         bgcolor: isActive ? '#0088d7' : 'transparent',
                         '&:hover': {
-                        bgcolor: isActive ? '#0088d7' : '#f5f5f5',
+                        bgcolor: isActive ? '#0088d7' : '#0088a3',
                         },
                         '&:active': {
                         bgcolor: '#0087d6',
@@ -109,10 +109,10 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                     fontWeight: isActive ? 600 : 400,
                     color: isActive
                         ? (session.name === 'Session 1' ? '#fff' : '#fff')
-                        : '#000',
+                        : '#fff',
                     }}
                 />
-                <IconButton size="small" onClick={e => handleMenuClick(e, session.id)} sx={{ color: isActive ? '#fff' : '#000' }}>
+                <IconButton size="small" onClick={e => handleMenuClick(e, session.id)} sx={{ color: isActive ? '#fff' : '#fff' }}>
                     <MoreVert />
                 </IconButton>
                 <Menu
