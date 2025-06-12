@@ -43,8 +43,12 @@ import FilterAltIcon from '@mui/icons-material/FilterAlt';
 import Linkify from 'react-linkify'
 
 import formulateIcon from '../assets/formulate.png'
+import collapseIcon from '../assets/collapse.png'
+import expandIcon   from '../assets/expand.png'
+import fullscreenIcon from '../assets/full.png'
+import AspectRatioIcon from '@mui/icons-material/AspectRatio'
 
-const Formulate = ({ open, onToggle, content, layoutMode, sessionId, dimFormulate  }) => {
+const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, dimFormulate, setLayoutMode   }) => {
 
     const [message, setMessage] = useState('')
     const [messages, setMessages] = useState([])
@@ -53,6 +57,8 @@ const Formulate = ({ open, onToggle, content, layoutMode, sessionId, dimFormulat
     const messageRefs = useRef({})
     const messagesEndRef = useRef(null)
     const [maxWidthPx, setMaxWidthPx] = useState(0)
+    const [showLayoutIcons, setShowLayoutIcons] = useState(false)
+    const toggleLayoutIcons = () => setShowLayoutIcons(v => !v)
 
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -280,14 +286,20 @@ const Formulate = ({ open, onToggle, content, layoutMode, sessionId, dimFormulat
 
     const BASE_URL = import.meta.env.VITE_CHAT_API_URL;
 
+
     return (
     <Paper
         sx={{
         width:
-            layoutMode === 'fullscreen' ? 0 :
-            layoutMode === 'collapse'   ? 900 :
-            layoutMode === 'expand'     ? 500 :
-                                        700,
+        layoutMode === 'fullscreenFormulate'
+            ? (leftOpen ? 1435 : `calc(100vw - 6vw)`)
+            : layoutMode === 'fullscreenMain'
+                ? 0
+                : layoutMode === 'collapse'
+                    ? 900
+                    : layoutMode === 'expand'
+                        ? 500
+                        : 700,
         height: '95vh',
         position: 'fixed',
         right: '1.5vh',
@@ -301,7 +313,9 @@ const Formulate = ({ open, onToggle, content, layoutMode, sessionId, dimFormulat
         borderLeft: '1px solid',
         borderColor: 'divider',
         zIndex: 1050,
-        borderRadius: '15px',
+        borderRadius: layoutMode === 'expand' || layoutMode === 'collapse' 
+            ? '0 15px 15px 0'  
+            : '15px',          
         }}
     >
         {/* Top Bar */}
@@ -326,6 +340,35 @@ const Formulate = ({ open, onToggle, content, layoutMode, sessionId, dimFormulat
                 <Typography variant="h6" sx={{ fontWeight: 600 }}>
                     Formulate Response
                 </Typography>
+            </Box>
+            {/* ─── Layout Controls (mirror MainContent but reversed) ─── */}
+            <Box sx={{ display: 'flex', gap: 1, position: 'absolute', right: 16, top: 16 }}>
+                {showLayoutIcons && (
+                    <>
+                    <IconButton size="small" onClick={() => setLayoutMode('collapse')}>
+                        <img src={collapseIcon} alt="Expand Main / Collapse Formulate" style={{ width: 20, height: 20 }} />
+                    </IconButton>
+                    <IconButton size="small" onClick={() => setLayoutMode('expand')}>
+                        <img src={expandIcon} alt="Collapse Main / Expand Formulate" style={{ width: 20, height: 20 }} />
+                    </IconButton>
+                    <IconButton size="small" onClick={() => setLayoutMode('fullscreenFormulate')}>
+                        <img src={fullscreenIcon} alt="Hide Formulate" style={{ width: 20, height: 20 }} />
+                    </IconButton>
+                    </>
+                )}
+                <IconButton 
+                    size="small" 
+                    onClick={toggleLayoutIcons} 
+                    sx={{
+                        backgroundColor: '#ffd24e',
+                        color: '#081A33',
+                        borderRadius: 1,
+                        '&:hover': {
+                            backgroundColor: '#FFD700',
+                        },
+                    }}>
+                    <AspectRatioIcon fontSize="small" style={{ width: 20, height: 20 }} />
+                </IconButton>
             </Box>
             {open && (
             <IconButton

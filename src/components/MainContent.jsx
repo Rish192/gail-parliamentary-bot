@@ -444,7 +444,9 @@ const MainContent = ({
                 height: '95vh',
                 marginLeft: '1.5vh',
                 boxShadow: '0px 4px 8px rgba(18, 18, 18, 0.25)',
-                borderRadius: '15px',
+                borderRadius: layoutMode === 'expand' || layoutMode === 'collapse'
+                    ? '15px 0 0 15px'  
+                    : '15px',          
                 overflow: 'hidden', 
                 flexGrow: 1,
                 display: 'flex',
@@ -454,8 +456,10 @@ const MainContent = ({
                 maxWidth: {
                     xs: '90%',
                     sm: '94.5%',
-                    md: layoutMode === 'fullscreen'
-                        ? '97%'
+                    md: layoutMode === 'fullscreenMain'
+                    ? '97%'
+                    : layoutMode === 'fullscreenFormulate'
+                    ? '0'
                         : layoutMode === 'expand'
                         ? 'calc(100% - 538px)'
                         : layoutMode === 'collapse'
@@ -601,7 +605,7 @@ const MainContent = ({
                         </IconButton>
                         <IconButton size="small" sx={{ color: '#081A33' }} 
                         onClick={() => {
-                            setLayoutMode('fullscreen')
+                            setLayoutMode('fullscreenMain')
                             setShowFilterOptions(false)
                         }}
                         >

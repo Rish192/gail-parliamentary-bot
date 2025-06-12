@@ -29,6 +29,9 @@ import {
 import PushPinIcon from '@mui/icons-material/PushPin';
 import EditIcon from '@mui/icons-material/Edit';
 import EditNoteIcon from '@mui/icons-material/EditNote';
+import AspectRatioIcon from '@mui/icons-material/AspectRatio';
+import CloseFullscreenIcon from '@mui/icons-material/CloseFullscreen';
+
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import html2canvas from 'html2canvas';
@@ -42,6 +45,7 @@ const SavedNotes = ({
     setSelectedNote }) => {
     const categories = ['All', 'Pinned', 'Formulated Responses']
     const [notes, setNotes] = useState(savedNotes);
+    const [isWide, setIsWide] = useState(false);
 
     //useEffect(() => {setNotes(savedNotes);}, [savedNotes]);
     useEffect(() => {
@@ -138,7 +142,7 @@ const SavedNotes = ({
     return (
         <Paper
             sx={{
-                width: open ? 500 : 0,
+                width: open ? (isWide ? 900 : 500) : 0,
                 height: '95vh',
                 position: 'fixed',
                 right: '1.5vh',
@@ -168,19 +172,30 @@ const SavedNotes = ({
                             Saved Notes
                         </Typography>
                     </Box>
-                    {open && (
-                        <IconButton
-                            onClick={onToggle}
-                            sx={{
-                                color: 'text.primary',
-                                '&:hover': {
-                                    bgcolor: 'action.hover',
-                                },
-                            }}
-                        >
-                            <ChevronRight />
-                        </IconButton>
-                    )}
+                        {open && (
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                                <IconButton
+                                    onClick={() => setIsWide(prev => !prev)}
+                                    sx={{
+                                        color: 'text.primary',
+                                        '&:hover': { bgcolor: 'action.hover' },
+                                    }}
+                                >
+                                    {isWide ? <CloseFullscreenIcon /> : <AspectRatioIcon />}
+                                </IconButton>
+                                <IconButton
+                                    onClick={onToggle}
+                                    sx={{
+                                        color: 'text.primary',
+                                        '&:hover': {
+                                            bgcolor: 'action.hover',
+                                        },
+                                    }}
+                                >
+                                    <ChevronRight />
+                                </IconButton>
+                            </Box>
+                        )}
                 </Box>
                 <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
                 <TextField

@@ -185,7 +185,7 @@ const Sidebar = ({ open, handleDrawerToggle, onMenuClick, onNotepadToggle, activ
                 )}
             </Box>
         
-            <Box sx={{ px: 2, pb: 2, mx:-2 }}>
+            <Box sx={{ px: 2, pb: 2, mx: -2 }}>
                 <RecentSessions
                     embedded
                     open={open}                          
@@ -256,6 +256,7 @@ const Sidebar = ({ open, handleDrawerToggle, onMenuClick, onNotepadToggle, activ
             sx={{
                 width: { sm: open ? drawerWidth : collapsedWidth},
                 flexShrink: { sm: 0 },
+                overflowX: 'hidden',
                 transition: theme.transitions.create('width', {
                     easing: theme.transitions.easing.sharp,
                     duration: theme.transitions.duration.enteringScreen,
@@ -285,6 +286,7 @@ const Sidebar = ({ open, handleDrawerToggle, onMenuClick, onNotepadToggle, activ
                             easing: theme.transitions.easing.sharp,
                             duration: theme.transitions.duration.enteringScreen,
                         }),
+                        overflowX: 'hidden',
                     },
                 }}
             >

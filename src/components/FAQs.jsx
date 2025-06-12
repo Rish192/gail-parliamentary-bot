@@ -21,6 +21,8 @@ import {
     KeyboardArrowRight,
 } from '@mui/icons-material'
 import FilterListIcon from '@mui/icons-material/FilterList'
+import AspectRatioIcon from '@mui/icons-material/AspectRatio';
+import CloseFullscreenIcon from '@mui/icons-material/CloseFullscreen';
 
 const FAQs = ({ open, onToggle }) => {
     const categories = ['All', 'HR', 'Finance', 'Procurement']
@@ -43,6 +45,7 @@ const FAQs = ({ open, onToggle }) => {
     ]
 
     const [faqs, setFaqs] = useState(initialFaqs)
+    const [isWide, setIsWide] = useState(false);
 
     const handleToggle = (index) => {
         setFaqs(prev => prev.map((faq, i) =>
@@ -53,7 +56,7 @@ const FAQs = ({ open, onToggle }) => {
     return (
         <Paper
             sx={{
-                width: open ? 500 : 0,
+                width: open ? (isWide ? 900 : 500) : 0,
                 marginTop: '2.5vh',
                 height: '95vh',
                 position: 'fixed',
@@ -85,16 +88,30 @@ const FAQs = ({ open, onToggle }) => {
                         </Typography>
                     </Box>
                     {open && (
-                        <IconButton
-                            onClick={onToggle}
-                            sx={{
-                                color: 'text.primary',
-                                '&:hover': { bgcolor: 'action.hover' },
-                            }}
-                        >
-                            <ChevronRight />
-                        </IconButton>
+                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                            <IconButton
+                                onClick={() => setIsWide(prev => !prev)}
+                                sx={{
+                                    color: 'text.primary',
+                                    '&:hover': { bgcolor: 'action.hover' },
+                                }}
+                            >
+                                {isWide ? <CloseFullscreenIcon /> : <AspectRatioIcon />}
+                            </IconButton>
+                            <IconButton
+                                onClick={onToggle}
+                                sx={{
+                                    color: 'text.primary',
+                                    '&:hover': {
+                                        bgcolor: 'action.hover',
+                                    },
+                                }}
+                            >
+                                <ChevronRight />
+                            </IconButton>
+                        </Box>
                     )}
+
                 </Box>
                 <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
                 <TextField

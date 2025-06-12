@@ -175,7 +175,10 @@ function App() {
   }
 
   const handleRightDrawerToggle = () => {
-    setRightSidebarOpen(!rightSidebarOpen)
+    if (rightSidebarOpen) {
+      setActiveRightMenu(MenuType.NONE)
+    }
+    setRightSidebarOpen(prev => !prev)
   }
 
   const handleMenuClick = (menuType) => {
@@ -235,11 +238,13 @@ function App() {
       case MenuType.FORMULATE:
         return (
           <Formulate
+            leftOpen={leftSidebarOpen}
             open={rightSidebarOpen}
             onToggle={handleRightDrawerToggle}
             content={sessionDrafts[activeSessionID] || ''}
             layoutMode={layoutMode}
             sessionId={activeSessionID}
+            setLayoutMode={setLayoutMode}
           />
         )
       default:
@@ -287,6 +292,7 @@ function App() {
           onRename={handleRenameSession}
           onDelete={handleDeleteSession}
           onReset={handleResetSession}
+          layoutMode={layoutMode}
         />
         <Box
           component="main"
@@ -359,12 +365,14 @@ function App() {
             dimMainContent={rightSidebarOpen && activeRightMenu !== MenuType.FORMULATE }
           />
           <Formulate
+            leftOpen={leftSidebarOpen}
             open={true}
             onToggle={handleRightDrawerToggle}
             content={sessionDrafts[activeSessionID] || ''}
             layoutMode={layoutMode}
             sessionId={activeSessionID}
             dimFormulate={rightSidebarOpen }
+            setLayoutMode={setLayoutMode}
           />
 
           {renderRightMenu()}

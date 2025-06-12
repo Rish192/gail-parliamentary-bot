@@ -29,6 +29,9 @@ import {
 
 import FilterListIcon from '@mui/icons-material/FilterList';
 import PushPinIcon from '@mui/icons-material/PushPin';
+import AspectRatioIcon from '@mui/icons-material/AspectRatio';
+import CloseFullscreenIcon from '@mui/icons-material/CloseFullscreen';
+
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import jsPDF from 'jspdf'
@@ -37,6 +40,8 @@ const SavedQueries = ({ open, onToggle }) => {
     const categories = ['All', 'HR', 'Finance', 'Procurement']
     const [notes, setNotes] = useState([]);
     const [expanded, setExpanded] = useState({});
+    const [isWide, setIsWide] = useState(false);
+
     const handleToggle = (key) => {
         setExpanded(prev => ({ ...prev, [key]: !prev[key] }));
     };
@@ -119,7 +124,7 @@ const SavedQueries = ({ open, onToggle }) => {
     return (
         <Paper
             sx={{
-                width: open ? 500 : 0,
+                width: open ? (isWide ? 900 : 500) : 0,
                 height: '95vh',
                 position: 'fixed',
                 right: '1.5vh',
@@ -150,18 +155,30 @@ const SavedQueries = ({ open, onToggle }) => {
                         </Typography>
                     </Box>
                     {open && (
-                        <IconButton
-                            onClick={onToggle}
-                            sx={{
-                                color: 'text.primary',
-                                '&:hover': {
-                                    bgcolor: 'action.hover',
-                                },
-                            }}
-                        >
-                            <ChevronRight />
-                        </IconButton>
+                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                            <IconButton
+                                onClick={() => setIsWide(prev => !prev)}
+                                sx={{
+                                    color: 'text.primary',
+                                    '&:hover': { bgcolor: 'action.hover' },
+                                }}
+                            >
+                                {isWide ? <CloseFullscreenIcon /> : <AspectRatioIcon />}
+                            </IconButton>
+                            <IconButton
+                                onClick={onToggle}
+                                sx={{
+                                    color: 'text.primary',
+                                    '&:hover': {
+                                        bgcolor: 'action.hover',
+                                    },
+                                }}
+                            >
+                                <ChevronRight />
+                            </IconButton>
+                        </Box>
                     )}
+
                 </Box>
 
                 <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
