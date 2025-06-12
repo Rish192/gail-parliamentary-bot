@@ -33,6 +33,12 @@ import {
 const SessionList = ({ embedded = false, open, onToggle, sessions, activeSessionID, onSessionSelect, onRename, onDelete, onReset  }) => {
     const [anchorEl, setAnchorEl] = useState(null);
     const [menuSessionId, setMenuSessionId] = useState(null);
+
+    const [openResetDialog, setOpenResetDialog] = useState(false);
+    const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+    const [openRenameDialog, setOpenRenameDialog] = useState(false);
+    const [dialogSessionId, setDialogSessionId] = useState(null);
+    const [renameValue, setRenameValue] = useState('');
     
 
     const handleMenuClick = (event, sessionId) => {
@@ -115,7 +121,11 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                     onClose={handleMenuClose}
                     PaperProps={{ sx: { bgcolor: '#fff', borderRadius: 1, boxShadow: '0px 4px 8px rgba(18,18,18,0.25)' } }}
                     >
-                    <MenuItem onClick={() => { if (confirm('Reset?')) onReset(menuSessionId); handleMenuClose() }}>
+                    <MenuItem onClick={() => {
+                        setDialogSessionId(session.id);
+                        setOpenResetDialog(true);
+                        handleMenuClose();
+                    }}>
                         <History sx={{ fontSize: 20, mr: 1 }} />
                         Reset
                     </MenuItem>
@@ -129,18 +139,19 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                         Export
                     </MenuItem>
                     <MenuItem onClick={() => {
-                        const newName = prompt('New name?', session.name);
-                        if (newName) onRename(menuSessionId, newName);
+                        setDialogSessionId(session.id);
+                        setRenameValue(session.name);
+                        setOpenRenameDialog(true);
                         handleMenuClose();
                     }}>
                         <Edit sx={{ fontSize: 20, mr: 1 }} />
                         Rename
                     </MenuItem>
                     <MenuItem 
-                        onClick={() => { if (confirm('Delete?')) onDelete(menuSessionId); handleMenuClose() }}
-                        sx={{
-                            color: '#f44336', 
-                            '& svg': { color: '#f44336' }, 
+                        onClick={() => {
+                            setDialogSessionId(session.id);
+                            setOpenDeleteDialog(true);
+                            handleMenuClose();
                         }}>
                         <Delete sx={{ fontSize: 20, mr: 1 }} />
                         Delete
@@ -152,30 +163,129 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
             </List>
         </Box>
     )
+    const dialogs = (
+        <>
+        {/* Reset Confirmation */}
+        <Dialog
+            open={openResetDialog}
+            onClose={() => setOpenResetDialog(false)}
+            container={() => document.body}
+            BackdropProps={{ sx: { backdropFilter: 'grayscale(0.5) brightness(0.5)' } }}
+        >
+            <DialogTitle>Reset Session</DialogTitle>
+            <DialogContent>
+                <Typography>Are you sure you want to reset this session?</Typography>
+            </DialogContent>
+            <DialogActions>
+                <Button onClick={() => setOpenResetDialog(false)}>Cancel</Button>
+                <Button
+                variant="contained"
+                onClick={() => {
+                    onReset(dialogSessionId);
+                    setOpenResetDialog(false);
+                }}
+                >
+                    Reset
+                </Button>
+            </DialogActions>
+        </Dialog>
+
+        {/* Delete Confirmation */}
+        <Dialog
+            open={openDeleteDialog}
+            onClose={() => setOpenDeleteDialog(false)}
+            container={() => document.body}
+            BackdropProps={{ sx: { backdropFilter: 'grayscale(0.5) brightness(0.5)' } }}
+            >
+            <DialogTitle
+            sx= {{
+                color: '',
+            }}>
+                Delete Session</DialogTitle>
+            <DialogContent>
+                <Typography>Are you sure you want to delete this session?</Typography>
+            </DialogContent>
+            <DialogActions>
+                <Button onClick={() => setOpenDeleteDialog(false)}>Cancel</Button>
+                <Button
+                variant="contained"
+                color="error"
+                onClick={() => {
+                    onDelete(dialogSessionId);
+                    setOpenDeleteDialog(false);
+                }}
+                >
+                Delete
+                </Button>
+            </DialogActions>
+        </Dialog>
+
+        {/* Rename Dialog */}
+        <Dialog
+            open={openRenameDialog}
+            onClose={() => setOpenRenameDialog(false)}
+            container={() => document.body}
+            BackdropProps={{ sx: { backdropFilter: 'grayscale(0.5) brightness(0.5)' } }}
+            >
+            <DialogTitle>Rename Session</DialogTitle>
+            <DialogContent>
+                <TextField
+                autoFocus
+                margin="dense"
+                label="New Session Name"
+                fullWidth
+                value={renameValue}
+                onChange={e => setRenameValue(e.target.value)}
+                />
+            </DialogContent>
+            <DialogActions>
+                <Button onClick={() => setOpenRenameDialog(false)}>Cancel</Button>
+                <Button
+                variant="contained"
+                onClick={() => {
+                    onRename(dialogSessionId, renameValue);
+                    setOpenRenameDialog(false);
+                }}
+                >
+                Rename
+                </Button>
+            </DialogActions>
+        </Dialog>
+    </>
+    );
+
     if (embedded) {
-        return <Box sx={{ px: 2, pt: 1 }}>{content}</Box>
+        return (
+            <>
+            {dialogs}
+            <Box sx={{ px: 2, pt: 1 }}>{content}</Box>
+            </>
+        );
     }
     return (
+        <>
+        {dialogs}
         <Paper
             sx={{
-                width: open ? 450 : 0,
-                height: '95vh',
-                position: 'fixed',
-                right: '1.5vh',
-                top: '2.5vh',
-                bgcolor: 'background.sidebar',
-                display: 'flex',
-                flexDirection: 'column',
-                transition: 'width 0.3s ease',
-                overflow: 'hidden',
-                borderLeft: '0.5px solid rgba(255,255,255,0.15)',
-                boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
-                borderRadius: '15px',
-                zIndex: 1100,
+            width: open ? 450 : 0,
+            height: '95vh',
+            position: 'fixed',
+            right: '1.5vh',
+            top: '2.5vh',
+            bgcolor: 'background.sidebar',
+            display: 'flex',
+            flexDirection: 'column',
+            transition: 'width 0.3s ease',
+            overflow: 'hidden',
+            borderLeft: '0.5px solid rgba(255,255,255,0.15)',
+            boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
+            borderRadius: '15px',
+            zIndex: 1100,
             }}
         >
-        {content}
-    </Paper>
+            {content}
+        </Paper>
+        </>
     )
 }
 

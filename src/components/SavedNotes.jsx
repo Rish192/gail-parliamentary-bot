@@ -263,7 +263,6 @@ const SavedNotes = ({
                             p: 1,
                             borderRadius: '50%',
                             boxShadow: 1,
-                            
                             '&:hover': {
                             backgroundColor: '#ffd24e',
                             },
@@ -312,13 +311,24 @@ const SavedNotes = ({
                                     setSelectedNote({ ...note, index});
                                     onNotepadToggle();
                                 }}
-                                sx={{ height: 24, width: 24, 
-                                bgcolor: '#0087d6', borderRadius: 1 }}>
+                                sx={{ height: 24, 
+                                    width: 24, 
+                                    bgcolor: '#0087d6', 
+                                    borderRadius: 1, 
+                                    '&:hover': {
+                                        bgcolor: '#006bb3', 
+                                    },  
+                                    }}>
                                     <EditIcon sx={{ fontSize: '0.8rem', color: '#fff' }} />
                                 </IconButton>
                                 <IconButton size="small"
-                                 sx={{ height: 24, width: 24, 
-                                 bgcolor: '#0087d6', borderRadius: 1 }}>
+                                    sx={{ height: 24,
+                                        width: 24, 
+                                        bgcolor: '#0087d6', 
+                                        borderRadius: 1, 
+                                        '&:hover': {
+                                            bgcolor: '#006bb3', 
+                                        }, }}>
                                     <Download 
                                     onClick={() => handleDownload(index)}
                                     sx={{ fontSize: '0.8rem', color: '#fff' }} />

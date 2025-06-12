@@ -48,10 +48,11 @@ import expandIcon   from '../assets/expand.png'
 import fullscreenIcon from '../assets/full.png'
 import AspectRatioIcon from '@mui/icons-material/AspectRatio'
 
-const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, dimFormulate, setLayoutMode   }) => {
+const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, dimFormulate, setLayoutMode, originalQuery  }) => {
 
     const [message, setMessage] = useState('')
     const [messages, setMessages] = useState([])
+    const [lastLocalQuery, setLastLocalQuery] = useState('')
     const [cutoff, setCutoff] = useState(0.8)
     const [loading, setLoading] = useState(false)
     const messageRefs = useRef({})
@@ -72,6 +73,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
     const handleSend = async () => {
         const query = message.trim()
         if (!query) return
+        setLastLocalQuery(query)
         setMessage('')
 
         const userMessage = {
@@ -260,11 +262,22 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
         }
     };
 
-    const handleCopy = (text, page) => {
-        let toCopy = `ANSWER: ${text}`
-        if (page) toCopy += `\n\nSOURCE:\n${formatResponse(page)}`
-        navigator.clipboard.writeText(toCopy).catch(console.error)
-    }
+    const handleCopy = (answerText, referencePage) => {
+        let textToCopy = `ANSWER: ${answerText}`;
+
+        if (referencePage) {
+        const sourceMarkdown = formatResponse(referencePage);
+        textToCopy += `\n\nSOURCE:\n${sourceMarkdown.replace(/\*\*/g, '')}`;
+        }
+
+        navigator.clipboard
+        .writeText(textToCopy)
+        .then(() => {
+        })
+        .catch((err) => {
+            console.error('Failed to copy: ', err);
+        });
+    };
 
     const handleDownload = async idx => {
         const el = messageRefs.current[idx]
@@ -459,6 +472,26 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
         </Box> */}
 
         {/* Chat Messages */}
+        {messages.length === 0
+        ? (
+        <Box
+            sx={{
+            color: 'grey',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            justifyItems: 'center',
+            height: '100%',
+            textAlign: 'center',
+            mt:-8,
+            ml: 2, 
+            mr: 2,
+            }}
+        >
+            Craft a new response from scratch or generate new responses. Everything you draft here can be reviewed, edited, and saved.
+        </Box>
+        )
+        : (
         <Box
             sx={{
                 flexGrow: 1,
@@ -752,9 +785,6 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                                             <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                                             {/* Left: Flag & Volume */}
                                             <Box sx={{ display: 'flex', gap: 1 }}>
-                                                <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
-                                                    <Source sx={{ fontSize: 16 }} />
-                                                </IconButton>
                                                 <IconButton
                                                     size="small"
                                                     onClick={() => handleCopy(answerText, referencePage)}
@@ -762,21 +792,35 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                                                 >
                                                     <ContentCopy sx={{ fontSize: 16 }} />
                                                 </IconButton>
-                                                <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
-                                                    <IosShare sx={{ fontSize: 16 }} />
-                                                </IconButton>
-                                            </Box>
-                                            {/* Right: Source, Copy, Share, Download */}
-                                            <Box sx={{ display: 'flex', gap: 1 }}>
-                                                <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
-                                                    <BookmarkBorderIcon sx={{ fontSize: 16 }} />
-                                                </IconButton>
                                                 <IconButton
                                                     size="small"
-                                                    onClick={() => handleDownload(index)}
                                                     sx={{ p: '2px', color: '#fff' }}
+                                                    onClick={() => {
+                                                    // grab the immediately preceding user message as the title
+                                                    const title = lastLocalQuery
+                                                        || originalQuery
+                                                        || messages[index - 1]?.content
+                                                        || 'Saved Query'
+                                                    const note = {
+                                                    title,
+                                                    content: formatResponse(content),
+                                                    date: new Date().toLocaleDateString('en-GB'),
+                                                    };
+                                                    const key = `savedQuery_${Date.now()}`;
+                                                    localStorage.setItem(key, JSON.stringify(note));
+                                                    // let the SavedQueries pane know to reload
+                                                    window.dispatchEvent(new Event('saved-query'));
+                                                }}
                                                 >
                                                     <Download sx={{ fontSize: 16 }} />
+                                                </IconButton>
+                                            </Box>
+                                            {/* Right Icons*/}
+                                            <Box sx={{ display: 'flex', gap: 1 }}>
+                                                <IconButton size="small" 
+                                                sx={{ p: '2px', color: '#fff' }}
+                                                >
+                                                    <BookmarkBorderIcon sx={{ fontSize: 16 }} />
                                                 </IconButton>
                                                 <IconButton size="small" sx={{ p: '2px', color: '#fff' }}>
                                                     <VolumeUp sx={{ fontSize: 16 }} />
@@ -914,6 +958,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                 </Box>
             )}
         </Box>
+        )}
 
         {/* Bottom Bar */}
         <Paper
