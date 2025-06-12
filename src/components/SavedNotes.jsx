@@ -43,7 +43,8 @@ const SavedNotes = ({
     open, onToggle,
     showNotepad,  onNotepadToggle,
     savedNotes = [],
-    setSelectedNote }) => {
+    setSelectedNote,
+    onDeleteNote  }) => {
     const categories = ['All', 'Pinned', 'Formulated Responses']
     const [notes, setNotes] = useState(savedNotes);
     const [isWide, setIsWide] = useState(false);
@@ -60,9 +61,9 @@ const SavedNotes = ({
 
     const handleDelete = (index) => {
         const confirmDelete = window.confirm('Delete?');
-        if (confirmDelete) {
-            setNotes(prevNotes => prevNotes.filter((_, i) => i !== index));
-        }
+        if (!confirmDelete) return;
+        if (onDeleteNote) onDeleteNote(notes[index].originalIndex);
+        setNotes(prev => prev.filter((_, i) => i !== index));
     };
 
 
