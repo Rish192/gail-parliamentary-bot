@@ -636,501 +636,501 @@ const MainContent = ({
 
 
             {/* Chat Messages */}
-                    {messages.length === 0
-        ? (
-        <Box
-            sx={{
-            color: 'grey',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            justifyItems: 'center',
-            height: '100%',
-            textAlign: 'center',
-            ml: 2, 
-            mr: 2,
-            }}
-        >
-            Welcome! You can query historical records to fetch relevant responses to parliamentary queries.
-        </Box>
-        )
-        : (
-            <Box
-                sx={{
-                    flexGrow: 1,
-                    overflow: 'auto',
-                    px: { xs: 1, sm: 1, md: 1, lg: 1 },
-                    py: 1,
-                    width: '100%',
-                    '&::-webkit-scrollbar': {
-                        width: '4px',
-                    },
-                    '&::-webkit-scrollbar-track': {
-                        background: 'transparent',
-                    },
-                    '&::-webkit-scrollbar-thumb': {
-                        background: 'rgba(255, 255, 255, 0.1)',
-                        borderRadius: '4px',
-                    },
-                }}
-            >
-                {messages.map((msg, index) => {
-                    const isPagedAI = msg.type === 'ai' && Array.isArray(msg.pages) && msg.pages.length > 1 
-                    const content = isPagedAI
-                        ? msg.pages[msg.currentPage]       // only show the current page
-                        : msg.content
-                    const referencePage = isPagedAI ? msg.pages[msg.currentPage] : null;
-                    const answerText =
-                        msg.type === 'ai' && msg.content && msg.content.answers
-                        ? msg.content.answers
-                        : msg.content;
-                    const isLast = index === messages.length - 1
-                    return (
-                        <Box
-                            key={index}
-                            ref={el => {
-                                if (isLast) {
-                                    messagesEndRef.current = el
-                                }
-                                if (msg.type === 'ai') {
-                                    messageRefs.current[index] = el
-                                }
-                            }}
-                            sx={{
-                                display: 'flex',
-                                gap: 2,
-                                mb: 3,
-                                justifyContent: 'flex-start',
-                                alignItems: 'flex-start',
-                                maxWidth: '1400px',
-                                mx: 'auto',
-                                width: '100%',
-                            }}
-                        >
-                            <Avatar
-                                sx={{
-                                    background: msg.type === 'user'
-                                    ? '#FFD95C'                                                   // user: yellow
-                                    : 'conic-gradient(from 180deg at 50% 50%, #FFD95C 0deg, #FF715E 360deg)',  
-                                    width: 40,
-                                    height: 40,
-                                    mt: 0.5,
-                                    flexShrink: 0,
-                                }}
-                                >
-                                {msg.type === 'user' 
-                                    ? <Person sx={{ color: '#081A33', fontSize: 20 }} />       // user icon
-                                    : <></>      // AI icon
-                                }
-                            </Avatar>
-                            <Box sx={{
-                                flex: 1,
-                                minWidth: 0,
-                            }}>
-                                <Paper
-                                    elevation={0}
+            {messages.length === 0
+                ? (
+                <Box
+                    sx={{
+                    color: 'grey',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    justifyItems: 'center',
+                    height: '100%',
+                    textAlign: 'center',
+                    ml: 2, 
+                    mr: 2,
+                    }}
+                >
+                    Welcome! You can query historical records to fetch relevant responses to parliamentary queries.
+                </Box>
+                )
+                : (
+                    <Box
+                        sx={{
+                            flexGrow: 1,
+                            overflow: 'auto',
+                            px: { xs: 1, sm: 1, md: 1, lg: 1 },
+                            py: 1,
+                            width: '100%',
+                            '&::-webkit-scrollbar': {
+                                width: '4px',
+                            },
+                            '&::-webkit-scrollbar-track': {
+                                background: 'transparent',
+                            },
+                            '&::-webkit-scrollbar-thumb': {
+                                background: 'rgba(255, 255, 255, 0.1)',
+                                borderRadius: '4px',
+                            },
+                        }}
+                    >
+                        {messages.map((msg, index) => {
+                            const isPagedAI = msg.type === 'ai' && Array.isArray(msg.pages) && msg.pages.length > 1 
+                            const content = isPagedAI
+                                ? msg.pages[msg.currentPage]       // only show the current page
+                                : msg.content
+                            const referencePage = isPagedAI ? msg.pages[msg.currentPage] : null;
+                            const answerText =
+                                msg.type === 'ai' && msg.content && msg.content.answers
+                                ? msg.content.answers
+                                : msg.content;
+                            const isLast = index === messages.length - 1
+                            return (
+                                <Box
+                                    key={index}
+                                    ref={el => {
+                                        if (isLast) {
+                                            messagesEndRef.current = el
+                                        }
+                                        if (msg.type === 'ai') {
+                                            messageRefs.current[index] = el
+                                        }
+                                    }}
                                     sx={{
-                                        p: 2,
-                                        border: msg.type === 'user'
-                                            ? 'none'
-                                            : msg.isError
-                                                ? 'none'
-                                                : '1px solid #003699', //later
-                                            background: msg.type === 'user'
-                                            ? '#FFD95C1A'
-                                            : msg.isError
-                                                ? 'rgba(252, 72, 72, 0.30)'
-                                                : 'linear-gradient(to right, rgba(230, 240, 250, 1), rgba(204, 229, 255, 1))', //later
-                                        color: msg.type === 'user' || msg.isError ? '#303308' : '#003366',  //later
-                                        borderRadius: '12px',
-                                        borderTopLeftRadius: '2px',
-                                        ...(isPagedAI
-                                            ? { width: maxWidthPx ? `${maxWidthPx}px` : 'fit-content', maxWidth: '100%' }
-                                            : { width: 'fit-content', maxWidth: '100%' }
-                                        ),
-                                        boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
-                                        '&:hover': {
-                                            boxShadow: '0 4px 8px rgba(0, 0, 0, 0.15)',
-                                        },
+                                        display: 'flex',
+                                        gap: 2,
+                                        mb: 3,
+                                        justifyContent: 'flex-start',
+                                        alignItems: 'flex-start',
+                                        maxWidth: '1400px',
+                                        mx: 'auto',
+                                        width: '100%',
                                     }}
                                 >
-                                    {msg.type === 'ai' ? (
-                                        <>
-                                        <ReactMarkdown
-                                            remarkPlugins={[remarkGfm]}
-                                            components={{
-                                                a: ({ node, ...props }) => (
-                                                <a
-                                                    {...props}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                />
-                                                ),
-                                                p: ({ node, ...props }) => (
-                                                    <Typography
-                                                        {...props}
-                                                        sx={{
-                                                            fontSize: '1rem',
-                                                            lineHeight: 1.6,
-                                                            letterSpacing: '0.01em',
-                                                            mb: 2,
-                                                            color: 'inherit',
-                                                        }}
-                                                    />
-                                                ),
-                                                h1: ({ node, ...props }) => (
-                                                    <Typography
-                                                        {...props}
-                                                        variant="h5"
-                                                        sx={{
-                                                            fontWeight: 600,
-                                                            mb: 2,
-                                                            color: 'inherit',
-                                                        }}
-                                                    />
-                                                ),
-                                                h2: ({ node, ...props }) => (
-                                                    <Typography
-                                                        {...props}
-                                                        variant="h6"
-                                                        sx={{
-                                                            fontWeight: 600,
-                                                            mb: 2,
-                                                            color: 'inherit',
-                                                        }}
-                                                    />
-                                                ),
-                                                h3: ({ node, ...props }) => (
-                                                    <Typography
-                                                        {...props}
-                                                        variant="subtitle1"
-                                                        sx={{
-                                                            fontWeight: 600,
-                                                            mb: 2,
-                                                            color: 'inherit',
-                                                        }}
-                                                    />
-                                                ),
-                                                ul: ({ node, ...props }) => (
-                                                    <Box
-                                                        component="ul"
-                                                        sx={{
-                                                            pl: 3,
-                                                            mb: 2,
-                                                            '& li': {
-                                                                mb: 1,
-                                                            },
-                                                        }}
-                                                        {...props}
-                                                    />
-                                                ),
-                                                ol: ({ node, ...props }) => (
-                                                    <Box
-                                                        component="ol"
-                                                        sx={{
-                                                            pl: 3,
-                                                            mb: 2,
-                                                            '& li': {
-                                                                mb: 1,
-                                                            },
-                                                        }}
-                                                        {...props}
-                                                    />
-                                                ),
-                                                li: ({ node, ...props }) => (
-                                                    <Typography
-                                                        component="li"
-                                                        sx={{
-                                                            fontSize: '1rem',
-                                                            lineHeight: 1.6,
-                                                            color: 'inherit',
-                                                        }}
-                                                        {...props}
-                                                    />
-                                                ),
-                                                table: ({ node, ...props }) => (
-                                                    <Box sx={{ overflowX: 'auto', mb: 2 }}>
-                                                        <table
-                                                            {...props}
-                                                            style={{
-                                                                borderCollapse: 'collapse',
-                                                                width: '100%',
-                                                                border: '1px solid rgba(255, 255, 255, 0.1)',
-                                                            }}
-                                                        />
-                                                    </Box>
-                                                ),
-                                                th: ({ node, ...props }) => (
-                                                    <th
-                                                        {...props}
-                                                        style={{
-                                                            border: '1px solid rgba(255, 255, 255, 0.1)',
-                                                            padding: '12px',
-                                                            textAlign: 'left',
-                                                            backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                                                        }}
-                                                    />
-                                                ),
-                                                td: ({ node, ...props }) => (
-                                                    <td
-                                                        {...props}
-                                                        style={{
-                                                            border: '1px solid rgba(255, 255, 255, 0.1)',
-                                                            padding: '12px',
-                                                        }}
-                                                    />
-                                                ),
-                                                code: ({ node, ...props }) => (
-                                                    <Box
-                                                        component="code"
-                                                        sx={{
-                                                            bgcolor: 'rgba(255, 255, 255, 0.1)',
-                                                            p: '2px 4px',
-                                                            borderRadius: '4px',
-                                                            fontSize: '0.9em',
-                                                            fontFamily: 'monospace',
-                                                        }}
-                                                        {...props}
-                                                    />
-                                                ),
-                                                pre: ({ node, ...props }) => (
-                                                    <Box
-                                                        component="pre"
-                                                        sx={{
-                                                            bgcolor: 'rgba(255, 255, 255, 0.1)',
-                                                            p: 2,
-                                                            borderRadius: '8px',
-                                                            overflowX: 'auto',
-                                                            mb: 2,
-                                                        }}
-                                                        {...props}
-                                                    />
-                                                ),
-                                                blockquote: ({ node, ...props }) => (
-                                                    <Box
-                                                        component="blockquote"
-                                                        sx={{
-                                                            borderLeft: '4px solid rgba(255, 255, 255, 0.2)',
-                                                            pl: 2,
-                                                            py: 1,
-                                                            my: 2,
-                                                            color: 'inherit',
-                                                        }}
-                                                        {...props}
-                                                    />
-                                                ),
-                                            
-                                            }}
-                                            children={String(formatResponse(content))}
+                                    <Avatar
+                                        sx={{
+                                            background: msg.type === 'user'
+                                            ? '#FFD95C'                                                   // user: yellow
+                                            : 'conic-gradient(from 180deg at 50% 50%, #FFD95C 0deg, #FF715E 360deg)',  
+                                            width: 40,
+                                            height: 40,
+                                            mt: 0.5,
+                                            flexShrink: 0,
+                                        }}
                                         >
-                                            {formatResponse(content)}
-                                        </ReactMarkdown>
-                                        {msg.needsDraft && (
-                                            <Box sx={{ mt: 1, display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
-                                                <Button
-                                                    size="small"
-                                                    variant="contained"
-                                                    onClick={() => handleDraftClick(index)}
+                                        {msg.type === 'user' 
+                                            ? <Person sx={{ color: '#081A33', fontSize: 20 }} />       // user icon
+                                            : <></>      // AI icon
+                                        }
+                                    </Avatar>
+                                    <Box sx={{
+                                        flex: 1,
+                                        minWidth: 0,
+                                    }}>
+                                        <Paper
+                                            elevation={0}
+                                            sx={{
+                                                p: 2,
+                                                border: msg.type === 'user'
+                                                    ? 'none'
+                                                    : msg.isError
+                                                        ? 'none'
+                                                        : '1px solid #003699', //later
+                                                    background: msg.type === 'user'
+                                                    ? '#FFD95C1A'
+                                                    : msg.isError
+                                                        ? 'rgba(252, 72, 72, 0.30)'
+                                                        : 'linear-gradient(to right, rgba(230, 240, 250, 1), rgba(204, 229, 255, 1))', //later
+                                                color: msg.type === 'user' || msg.isError ? '#303308' : '#003366',  //later
+                                                borderRadius: '12px',
+                                                borderTopLeftRadius: '2px',
+                                                ...(isPagedAI
+                                                    ? { width: maxWidthPx ? `${maxWidthPx}px` : 'fit-content', maxWidth: '100%' }
+                                                    : { width: 'fit-content', maxWidth: '100%' }
+                                                ),
+                                                boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
+                                                '&:hover': {
+                                                    boxShadow: '0 4px 8px rgba(0, 0, 0, 0.15)',
+                                                },
+                                            }}
+                                        >
+                                            {msg.type === 'ai' ? (
+                                                <>
+                                                <ReactMarkdown
+                                                    remarkPlugins={[remarkGfm]}
+                                                    components={{
+                                                        a: ({ node, ...props }) => (
+                                                        <a
+                                                            {...props}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                        />
+                                                        ),
+                                                        p: ({ node, ...props }) => (
+                                                            <Typography
+                                                                {...props}
+                                                                sx={{
+                                                                    fontSize: '1rem',
+                                                                    lineHeight: 1.6,
+                                                                    letterSpacing: '0.01em',
+                                                                    mb: 2,
+                                                                    color: 'inherit',
+                                                                }}
+                                                            />
+                                                        ),
+                                                        h1: ({ node, ...props }) => (
+                                                            <Typography
+                                                                {...props}
+                                                                variant="h5"
+                                                                sx={{
+                                                                    fontWeight: 600,
+                                                                    mb: 2,
+                                                                    color: 'inherit',
+                                                                }}
+                                                            />
+                                                        ),
+                                                        h2: ({ node, ...props }) => (
+                                                            <Typography
+                                                                {...props}
+                                                                variant="h6"
+                                                                sx={{
+                                                                    fontWeight: 600,
+                                                                    mb: 2,
+                                                                    color: 'inherit',
+                                                                }}
+                                                            />
+                                                        ),
+                                                        h3: ({ node, ...props }) => (
+                                                            <Typography
+                                                                {...props}
+                                                                variant="subtitle1"
+                                                                sx={{
+                                                                    fontWeight: 600,
+                                                                    mb: 2,
+                                                                    color: 'inherit',
+                                                                }}
+                                                            />
+                                                        ),
+                                                        ul: ({ node, ...props }) => (
+                                                            <Box
+                                                                component="ul"
+                                                                sx={{
+                                                                    pl: 3,
+                                                                    mb: 2,
+                                                                    '& li': {
+                                                                        mb: 1,
+                                                                    },
+                                                                }}
+                                                                {...props}
+                                                            />
+                                                        ),
+                                                        ol: ({ node, ...props }) => (
+                                                            <Box
+                                                                component="ol"
+                                                                sx={{
+                                                                    pl: 3,
+                                                                    mb: 2,
+                                                                    '& li': {
+                                                                        mb: 1,
+                                                                    },
+                                                                }}
+                                                                {...props}
+                                                            />
+                                                        ),
+                                                        li: ({ node, ...props }) => (
+                                                            <Typography
+                                                                component="li"
+                                                                sx={{
+                                                                    fontSize: '1rem',
+                                                                    lineHeight: 1.6,
+                                                                    color: 'inherit',
+                                                                }}
+                                                                {...props}
+                                                            />
+                                                        ),
+                                                        table: ({ node, ...props }) => (
+                                                            <Box sx={{ overflowX: 'auto', mb: 2 }}>
+                                                                <table
+                                                                    {...props}
+                                                                    style={{
+                                                                        borderCollapse: 'collapse',
+                                                                        width: '100%',
+                                                                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                                                                    }}
+                                                                />
+                                                            </Box>
+                                                        ),
+                                                        th: ({ node, ...props }) => (
+                                                            <th
+                                                                {...props}
+                                                                style={{
+                                                                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                                                                    padding: '12px',
+                                                                    textAlign: 'left',
+                                                                    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                                                                }}
+                                                            />
+                                                        ),
+                                                        td: ({ node, ...props }) => (
+                                                            <td
+                                                                {...props}
+                                                                style={{
+                                                                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                                                                    padding: '12px',
+                                                                }}
+                                                            />
+                                                        ),
+                                                        code: ({ node, ...props }) => (
+                                                            <Box
+                                                                component="code"
+                                                                sx={{
+                                                                    bgcolor: 'rgba(255, 255, 255, 0.1)',
+                                                                    p: '2px 4px',
+                                                                    borderRadius: '4px',
+                                                                    fontSize: '0.9em',
+                                                                    fontFamily: 'monospace',
+                                                                }}
+                                                                {...props}
+                                                            />
+                                                        ),
+                                                        pre: ({ node, ...props }) => (
+                                                            <Box
+                                                                component="pre"
+                                                                sx={{
+                                                                    bgcolor: 'rgba(255, 255, 255, 0.1)',
+                                                                    p: 2,
+                                                                    borderRadius: '8px',
+                                                                    overflowX: 'auto',
+                                                                    mb: 2,
+                                                                }}
+                                                                {...props}
+                                                            />
+                                                        ),
+                                                        blockquote: ({ node, ...props }) => (
+                                                            <Box
+                                                                component="blockquote"
+                                                                sx={{
+                                                                    borderLeft: '4px solid rgba(255, 255, 255, 0.2)',
+                                                                    pl: 2,
+                                                                    py: 1,
+                                                                    my: 2,
+                                                                    color: 'inherit',
+                                                                }}
+                                                                {...props}
+                                                            />
+                                                        ),
+                                                    
+                                                    }}
+                                                    children={String(formatResponse(content))}
                                                 >
-                                                Yes
-                                                </Button>
-                                                <Button
-                                                    size="small"
-                                                    variant="contained"
-                                                    sx={{
-                                                        pointerEvents: 'none', // visually active, but no interaction
+                                                    {formatResponse(content)}
+                                                </ReactMarkdown>
+                                                {msg.needsDraft && (
+                                                    <Box sx={{ mt: 1, display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
+                                                        <Button
+                                                            size="small"
+                                                            variant="contained"
+                                                            onClick={() => handleDraftClick(index)}
+                                                        >
+                                                        Yes
+                                                        </Button>
+                                                        <Button
+                                                            size="small"
+                                                            variant="contained"
+                                                            sx={{
+                                                                pointerEvents: 'none', // visually active, but no interaction
+                                                                '&:hover': {
+                                                                    backgroundColor: 'grey.500',
+                                                                }
+                                                                }}
+                                                        >
+                                                        No
+                                                        </Button>
+                                                    </Box>
+                                                )}
+                                                    {msg.type === 'ai' && ( 
+                                                        ((Array.isArray(msg.pages) && msg.pages.length > 0) || (msg.content && msg.content.answers)) && (
+                                                        <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
+                                                        {/* Left: Flag & Volume */}
+                                                        <Box sx={{ display: 'flex', gap: 1 }}>
+                                                            <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
+                                                                <Source sx={{ fontSize: 16 }} />
+                                                            </IconButton>
+                                                            <IconButton
+                                                                size="small"
+                                                                onClick={() => handleCopy(answerText, referencePage)}
+                                                                sx={{ p: '2px', color: '#003366' }}
+                                                            >
+                                                                <ContentCopy sx={{ fontSize: 16 }} />
+                                                            </IconButton>
+                                                            <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
+                                                                <IosShare sx={{ fontSize: 16 }} />
+                                                            </IconButton>
+                                                        </Box>
+                                                        {/* Right: Source, Copy, Share, Download */}
+                                                        <Box sx={{ display: 'flex', gap: 1 }}>
+                                                            <IconButton
+                                                                size="small"
+                                                                sx={{ p: '2px', color: '#003366' }}
+                                                            >
+                                                                <BookmarkBorderIcon sx={{ fontSize: 16 }} />
+                                                            </IconButton>                                                    
+                                                            <IconButton
+                                                                size="small"
+                                                                onClick={() => {
+                                                                    // Grab the immediately preceding user message as the title
+                                                                    const prev = messages[index - 2];
+                                                                    const title = `${prev?.content || 'Saved Query'} Response ${msg.currentPage + 1}/${msg.pages.length}`;
+                                                                    const note = {
+                                                                        title,
+                                                                        content: formatResponse(content),
+                                                                        date: new Date().toLocaleDateString("en-GB"),
+                                                                    };
+                                                                    const key = `savedQuery_${Date.now()}`;
+                                                                    localStorage.setItem(key, JSON.stringify(note));
+                                                                    window.dispatchEvent(new Event('saved-query'));
+                                                                }}
+                                                                sx={{ p: '2px', color: '#003366' }}
+                                                            >
+                                                                <Download sx={{ fontSize: 16 }} />
+                                                            </IconButton>
+                                                            <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
+                                                                <VolumeUp sx={{ fontSize: 16 }} />
+                                                            </IconButton>
+                                                        </Box>
+                                                    </Box>
+                                                    ))}
+                                                    {/* ← pagination controls moved inside the Paper */}
+                                                    {isPagedAI && (
+                                                        <Box
+                                                        sx={{
+                                                        display: 'flex',
+                                                        justifyContent: 'space-between',
+                                                        alignItems: 'center',
+                                                        mt: 1,
+                                                        px: 1,
+                                                        position: 'relative',
+                                                        minHeight: 40,
+                                                        }}
+                                                        >
+                                                        {/* Previous Button or Invisible Placeholder */}
+                                                        {msg.currentPage > 0 ? (
+                                                        <Button
+                                                        size="large"
+                                                        onClick={() => goToPage(index, -1)}
+                                                        startIcon={<NavigateBefore />}
+                                                        sx={{
+                                                        color: '#000',
+                                                        backgroundColor: '#FFD95C',
+                                                        fontSize: '0.8rem',
+                                                        textTransform: 'none',
+                                                        px: 2,
+                                                        py: 1,
                                                         '&:hover': {
-                                                            backgroundColor: 'grey.500',
-                                                        }
+                                                        backgroundColor: '#FFCB42',
+                                                        },
                                                         }}
-                                                >
-                                                No
-                                                </Button>
-                                            </Box>
-                                        )}
-                                            {msg.type === 'ai' && ( 
-                                                ((Array.isArray(msg.pages) && msg.pages.length > 0) || (msg.content && msg.content.answers)) && (
-                                                <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
-                                                {/* Left: Flag & Volume */}
-                                                <Box sx={{ display: 'flex', gap: 1 }}>
-                                                    <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
-                                                        <Source sx={{ fontSize: 16 }} />
-                                                    </IconButton>
-                                                    <IconButton
-                                                        size="small"
-                                                        onClick={() => handleCopy(answerText, referencePage)}
-                                                        sx={{ p: '2px', color: '#003366' }}
-                                                    >
-                                                        <ContentCopy sx={{ fontSize: 16 }} />
-                                                    </IconButton>
-                                                    <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
-                                                        <IosShare sx={{ fontSize: 16 }} />
-                                                    </IconButton>
-                                                </Box>
-                                                {/* Right: Source, Copy, Share, Download */}
-                                                <Box sx={{ display: 'flex', gap: 1 }}>
-                                                    <IconButton
-                                                        size="small"
-                                                        sx={{ p: '2px', color: '#003366' }}
-                                                    >
-                                                        <BookmarkBorderIcon sx={{ fontSize: 16 }} />
-                                                    </IconButton>                                                    
-                                                    <IconButton
-                                                        size="small"
-                                                        onClick={() => {
-                                                            // Grab the immediately preceding user message as the title
-                                                            const prev = messages[index - 2];
-                                                            const title = `${prev?.content || 'Saved Query'} Response ${msg.currentPage + 1}/${msg.pages.length}`;
-                                                            const note = {
-                                                                title,
-                                                                content: formatResponse(content),
-                                                                date: new Date().toLocaleDateString("en-GB"),
-                                                            };
-                                                            const key = `savedQuery_${Date.now()}`;
-                                                            localStorage.setItem(key, JSON.stringify(note));
-                                                            window.dispatchEvent(new Event('saved-query'));
+                                                        >
+                                                        Previous Response
+                                                        </Button>
+                                                        ) : (
+                                                        <Box sx={{ width: '160px', visibility: 'hidden' }} />
+                                                        )}
+
+                                                        {/* Response Counter - Always centered */}
+                                                        <Typography
+                                                        variant="caption"
+                                                        sx={{
+                                                        position: 'absolute',
+                                                        left: '50%',
+                                                        transform: 'translateX(-50%)',
+                                                        color: '#003366',
+                                                        fontWeight: 500,
                                                         }}
-                                                        sx={{ p: '2px', color: '#003366' }}
+                                                        >
+                                                            {msg.currentPage + 1}/{msg.pages.length}
+                                                        </Typography>
+
+                                                        {/* Next Button or Invisible Placeholder */}
+                                                        {msg.currentPage < msg.pages.length - 1 ? (
+                                                        <Button
+                                                        size="large"
+                                                        onClick={() => goToPage(index, 1)}
+                                                        endIcon={<NavigateNext />}
+                                                        sx={{
+                                                        color: '#000',
+                                                        backgroundColor: '#FFD95C',
+                                                        fontSize: '0.8rem',
+                                                        textTransform: 'none',
+                                                        px: 2,
+                                                        py: 1,
+                                                        '&:hover': {
+                                                        backgroundColor: '#FFCB42',
+                                                        },
+                                                        }}
+                                                        >
+                                                        Next Response
+                                                        </Button>
+                                                        ) : (
+                                                        <Box sx={{ width: '130px', visibility: 'hidden' }} />
+                                                        )}
+                                                        </Box>
+
+
+                                                    )}
+                                                </>
+                                            ) : (
+                                                <Linkify
+                                                    componentDecorator={(decoratedHref, decoratedText, key) => (
+                                                        <a
+                                                        href={decoratedHref}
+                                                        key={key}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        >
+                                                        {decoratedText}
+                                                        </a>
+                                                    )}
                                                     >
-                                                        <Download sx={{ fontSize: 16 }} />
-                                                    </IconButton>
-                                                    <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
-                                                        <VolumeUp sx={{ fontSize: 16 }} />
-                                                    </IconButton>
-                                                </Box>
-                                            </Box>
-                                            ))}
-                                            {/* ← pagination controls moved inside the Paper */}
-                                            {isPagedAI && (
-                                                <Box
-                                                sx={{
-                                                display: 'flex',
-                                                justifyContent: 'space-between',
-                                                alignItems: 'center',
-                                                mt: 1,
-                                                px: 1,
-                                                position: 'relative',
-                                                minHeight: 40,
-                                                }}
-                                                >
-                                                {/* Previous Button or Invisible Placeholder */}
-                                                {msg.currentPage > 0 ? (
-                                                <Button
-                                                size="large"
-                                                onClick={() => goToPage(index, -1)}
-                                                startIcon={<NavigateBefore />}
-                                                sx={{
-                                                color: '#000',
-                                                backgroundColor: '#FFD95C',
-                                                fontSize: '0.8rem',
-                                                textTransform: 'none',
-                                                px: 2,
-                                                py: 1,
-                                                '&:hover': {
-                                                backgroundColor: '#FFCB42',
-                                                },
-                                                }}
-                                                >
-                                                Previous Response
-                                                </Button>
-                                                ) : (
-                                                <Box sx={{ width: '160px', visibility: 'hidden' }} />
-                                                )}
-
-                                                {/* Response Counter - Always centered */}
-                                                <Typography
-                                                variant="caption"
-                                                sx={{
-                                                position: 'absolute',
-                                                left: '50%',
-                                                transform: 'translateX(-50%)',
-                                                color: '#003366',
-                                                fontWeight: 500,
-                                                }}
-                                                >
-                                                    {msg.currentPage + 1}/{msg.pages.length}
-                                                </Typography>
-
-                                                {/* Next Button or Invisible Placeholder */}
-                                                {msg.currentPage < msg.pages.length - 1 ? (
-                                                <Button
-                                                size="large"
-                                                onClick={() => goToPage(index, 1)}
-                                                endIcon={<NavigateNext />}
-                                                sx={{
-                                                color: '#000',
-                                                backgroundColor: '#FFD95C',
-                                                fontSize: '0.8rem',
-                                                textTransform: 'none',
-                                                px: 2,
-                                                py: 1,
-                                                '&:hover': {
-                                                backgroundColor: '#FFCB42',
-                                                },
-                                                }}
-                                                >
-                                                Next Response
-                                                </Button>
-                                                ) : (
-                                                <Box sx={{ width: '130px', visibility: 'hidden' }} />
-                                                )}
-                                                </Box>
-
-
+                                                    <Typography
+                                                        sx={{
+                                                        fontSize: '1rem',
+                                                        lineHeight: 1.6,
+                                                        letterSpacing: '0.01em',
+                                                        overflowWrap: 'break-word',
+                                                        wordBreak: 'break-word',
+                                                        color: 'inherit',
+                                                        }}
+                                                    >
+                                                        {msg.content}
+                                                    </Typography>
+                                                </Linkify>
                                             )}
-                                        </>
-                                    ) : (
-                                        <Linkify
-                                            componentDecorator={(decoratedHref, decoratedText, key) => (
-                                                <a
-                                                href={decoratedHref}
-                                                key={key}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                >
-                                                {decoratedText}
-                                                </a>
-                                            )}
-                                            >
-                                            <Typography
-                                                sx={{
-                                                fontSize: '1rem',
-                                                lineHeight: 1.6,
-                                                letterSpacing: '0.01em',
-                                                overflowWrap: 'break-word',
-                                                wordBreak: 'break-word',
-                                                color: 'inherit',
-                                                }}
-                                            >
-                                                {msg.content}
-                                            </Typography>
-                                        </Linkify>
-                                    )}
-                                </Paper>
+                                        </Paper>
+                                    </Box>
+                                </Box>
+                            )
+                        })}
+                        <div ref={messagesEndRef} />
+                        {loading && (
+                            <Box sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}>
+                                <Typography
+                                    sx={{
+                                        color: 'rgba(255, 255, 255, 0.5)',
+                                        fontSize: '0.813rem',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: 1,
+                                    }}
+                                >
+                                    <span className="typing-dot">•</span>
+                                    <span className="typing-dot">•</span>
+                                    <span className="typing-dot">•</span>
+                                </Typography>
                             </Box>
-                        </Box>
-                    )
-                })}
-                <div ref={messagesEndRef} />
-                {loading && (
-                    <Box sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}>
-                        <Typography
-                            sx={{
-                                color: 'rgba(255, 255, 255, 0.5)',
-                                fontSize: '0.813rem',
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: 1,
-                            }}
-                        >
-                            <span className="typing-dot">•</span>
-                            <span className="typing-dot">•</span>
-                            <span className="typing-dot">•</span>
-                        </Typography>
+                        )}
                     </Box>
                 )}
-            </Box>
-        )}
 
             {/* Bottom Bar */}
             <Paper
