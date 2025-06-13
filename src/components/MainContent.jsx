@@ -1490,11 +1490,6 @@ const MainContent = ({
                         ]}
                         sx={{zIndex: 1300}}
                     >
-                        <ClickAwayListener onClickAway={() => {
-                            setShowFilterOptions(false);
-                            setShowCalendarPanel(false);
-                            setShowSimilarityPanel(false);
-                        }}>
                             <Paper sx={{
                                 p: 2,
                                 display: 'flex',
@@ -1687,12 +1682,12 @@ const MainContent = ({
                                     <Box sx={{
                                         flex: 1,
                                         // transition: 'max-height 0.3s ease',
-                                        maxHeight: showSimilarityPanel ? 80 : 0,
+                                        width: '10%',
+                                        maxHeight: showSimilarityPanel ? 50 : 0,
                                         overflow: 'hidden',
                                         visibility: showSimilarityPanel ? 'visible' : 'hidden'
                                     }}>
-                                        <Box sx={{ p: 0.5, backgroundColor: "#fff", borderRadius: '8px',
-                                             
+                                        <Box sx={{ px: 0.5, backgroundColor: "#fff", borderRadius: '8px',
                                             display: 'flex', flexDirection: 'column', gap: 0.5, }}>
                                                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                                                     <Typography sx={{ fontSize: '10px' }} variant="caption">Similarity Score</Typography>
@@ -1711,7 +1706,7 @@ const MainContent = ({
                                                 <Slider value={cutoff} min={0} max={1} step={0.01} valueLabelDisplay="auto" onChange={(_, v) => setCutoff(v)}
                                                     sx={{
                                                         height: 4,
-                                                        width: '100%',
+                                                        width: '90%',
                                                         px: 0.5,
                                                         '& .MuiSlider-thumb': { width: 10, height: 10 },
                                                         '& .MuiSlider-track': { height: 4 },
@@ -1727,7 +1722,7 @@ const MainContent = ({
                                         color: '#FFD95C',
                                         backgroundColor: '#fff',
                                         width: '45px',
-                                        height:'45px',
+                                        height: '45px',
                                         borderRadius: '8px',
                                         ml: 1
                                     }}>
@@ -1736,7 +1731,6 @@ const MainContent = ({
                                 </Box>
 
                             </Paper>
-                        </ClickAwayListener>
                     </Popper>
                     
                     {/* Wrapper for Input + Below Buttons */}
