@@ -142,7 +142,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         p: 2,
                         textAlign: 'center',
                         mb: 1,
-                        bgcolor: '#0088D614',   //later
+                        bgcolor: '#FFD95C1A',   //later
                         boxShadow: '0px 2px 8px #76767640',
                         display: 'flex',
                         flexDirection: 'column',
@@ -150,10 +150,14 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         gap: 1,
                     }}
                     >
-                    <CloudUpload sx={{ fontSize: 40, color: '#0088D6' }} /> 
+                    <CloudUpload sx={{ fontSize: 40, color: '#081A33' }} /> 
                     
-                    <Typography variant="caption" display="block" color="#515151">
+                    <Typography variant="caption" display="block" color="#515151"
+                    sx={{fontFamily: 'Inter', fontWeight: 500, fontSize: '20.82px'}}>
                         Choose a file or enter a URL in the box above.
+                    </Typography>
+                    <Typography variant="caption" display="block" color="#515151"
+                    sx={{fontFamily: 'Inter', fontWeight: 500, fontSize: '18.04px'}}>
                         JPEG, PNG, PDF, and MP4 formats, up to 50MB
                     </Typography>
 
@@ -161,8 +165,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         variant="contained"
                         sx={{
                         borderRadius: 2,
-                        bgcolor: '#0088D6',
-                        color: '#FFFFFF',
+                        bgcolor: '#FFD95C',
+                        color: '#515151',
                         textTransform: 'none',
                         px: 3,
                         py: 0.5,
@@ -174,7 +178,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                 </Box>
 
 
-                <Box sx={{ display: 'flex', justifyContent: 'center', mt: 1.5 }}>
+                {/* <Box sx={{ display: 'flex', justifyContent: 'center', mt: 1.5 }}>
                     <Button
                         variant="filled"
                         sx={{
@@ -189,7 +193,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     >
                         Upload from notes
                     </Button>
-                </Box>
+                </Box> */}
             </Box>
 
             <Box
@@ -243,7 +247,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     }}
                 />
 
-                <Stack direction="row" spacing={0.5} sx={{ mb: 1, flexWrap: 'wrap', gap: 1}}>
+                {/* <Stack direction="row" spacing={0.5} sx={{ mb: 1, flexWrap: 'wrap', gap: 1}}>
                     {categories.map((category) => (
                         <Chip
                             key={category}
@@ -286,21 +290,26 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             },
                         }}
                     />
-                </Stack>
+                </Stack> */}
 
                 <Box
                     sx={{
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
-                        mb: 1,
-                        px: 3.5,
+                        mb: 0.5,
+                        pl: 5.5,
+                        pr: 3,
                     }}
                     >
-                    <Typography variant="subtitle2" sx={{ color: '#515151' }}>
+                    <Typography variant="subtitle2" sx={{ 
+                        fontFamily: 'Gothic A1', color: '#515151',
+                        fontSize: '1rem', fontWeight: 300 }}>
                         Document Name
                     </Typography>
-                    <Typography variant="subtitle2" sx={{ color: '#515151', mr: 4 }}>
+                    <Typography variant="subtitle2" sx={{ 
+                        fontFamily: 'Gothic A1', color: '#515151', 
+                        fontSize: '1rem', fontWeight: 300, mr: 5 }}>
                         Last Modified
                     </Typography>
                 </Box>
@@ -326,7 +335,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 key={index}
                                 disableGutters
                                 sx={{
-                                bgcolor: isSelected ? '#FFD95C' : '#FFFFFF',                                
+                                bgcolor: isSelected ? '#FFD95C' : '#A9C7FF0D',                                
                                 borderRadius: 2,
                                 mb: 1,
                                 px: 2,
@@ -334,7 +343,9 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'space-between',
-                                boxShadow: isSelected ? 'inset 0 0 0 2px #FFD95C' : 'inset 0 0 0 1px #FFD95C',
+                                border: isSelected ? 'border: 0.5px solid rgba(255, 255, 255, 0.75)': '0.5px solid #00000033',
+
+                                //boxShadow: isSelected ? 'inset 0 0 0 2px #FFD95C' : 'inset 0 0 0 1px #FFD95C',
                                 }}
                             >
                                 {/* Left: Radio + Document Name */}
@@ -354,9 +365,10 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 {/* Document Name */}
                                 <Typography
                                     sx={{
+                                    fontFamily: 'Gothic A1',
                                     fontWeight: 600,
-                                    fontSize: '0.9rem',
-                                    color: '#1A1A1A',
+                                    fontSize: '1.1rem',
+                                    color: '#515151',
                                     whiteSpace: 'nowrap',
                                     overflow: 'hidden',
                                     textOverflow: 'ellipsis',
@@ -369,9 +381,11 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 {/* Center: Last Modified */}
                                 <Typography
                                 sx={{
-                                    fontSize: '0.8rem',
+                                    fontFamily: 'Gothic A1',
+                                    fontweight: 300,
+                                    fontSize: '1rem',
                                     color: '#515151',
-                                    mx: 2,
+                                    mx: 3,
                                     whiteSpace: 'nowrap',
                                 }}
                                 >
@@ -380,7 +394,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
 
                                 {/* Right: Delete Icon */}
                                 <IconButton size="small">
-                                <Delete sx={{ fontSize: 16, color: '#515151' }} />
+                                <Delete sx={{ fontSize: 16, color: '#f08a8a' }} />
                                 </IconButton>
                             </ListItem>
                             );
