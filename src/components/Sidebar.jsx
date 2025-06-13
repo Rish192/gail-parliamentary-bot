@@ -292,7 +292,7 @@ const Sidebar = ({
                                     sx={{
                                         '& .MuiListItemText-primary': {
                                         //Darker theme
-                                        color: activeMenu === item.type ? '#fff' : '678092',
+                                        color: activeMenu === item.type ? '#fff' : '#678092',
                                         //Lighter theme
                                         //color: '#081A3366',
                                         },
