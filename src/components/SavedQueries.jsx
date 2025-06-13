@@ -34,6 +34,7 @@ import CloseFullscreenIcon from '@mui/icons-material/CloseFullscreen';
 
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import rehypeRaw from 'rehype-raw';
 import jsPDF from 'jspdf'
 
 const SavedQueries = ({ open, onToggle }) => {
@@ -336,7 +337,7 @@ const SavedQueries = ({ open, onToggle }) => {
                         </Box>
                         <Collapse in={expanded[note.key]} timeout="auto" unmountOnExit>
                             <Box sx={{ ml: 2, mr: 2, mb: 1 }}>
-                                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>
                                     {note.content}
                                 </ReactMarkdown>
                             </Box>

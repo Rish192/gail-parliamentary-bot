@@ -56,6 +56,7 @@ import Linkify from 'react-linkify'
 import axios from 'axios'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import rehypeRaw from 'rehype-raw';
 import jsPDF from 'jspdf'
 import html2canvas from 'html2canvas'
 import { MenuType } from '../constants/menuTypes'
@@ -220,44 +221,32 @@ const MainContent = ({
         }
 
         // Known fields 
-        const knownFields = [
-            'document_name',
-            'question',
-            'question_part',
-            'date',
-            'ministry',
-            'subject',
-            'has_answer',
-            'similarity_score',
-            'answer',
-            'document_link',
-        ]
+        const {
+            document_name,
+            question,
+            question_part,
+            date,
+            subject,
+            has_answer,
+            similarity_score,
+            answer,
+            document_link,
+            document_formattype
+        } = response
 
-        // markdown for known fields
-        let markdown = knownFields
-            .filter(field => response[field] !== undefined)
-            .map(field => {
-                if (field === 'has_answer') {
-                    return `**${field.replace(/_/g, ' ').toUpperCase()}:** ${response[field] ? 'Yes' : 'No'}\n\n\n`
-                }
-                if (field === 'document_link') {
-                    return `**${field.replace(/_/g,' ').toUpperCase()}:** [View Document](${response[field]})\n\n\n`
-                }
-                return `**${field.replace(/_/g, ' ').toUpperCase()}:** ${response[field]}\n\n\n`
-            })
-            .join('')
-
-        // additional fields 
-        const additionalFields = Object.keys(response)
-            .filter(field => !knownFields.includes(field) && field !== 'error')
-            .map(field => `**${field.replace(/_/g, ' ').toUpperCase()}:** ${response[field]}\n\n`)
-            .join('')
-
-        if (additionalFields) {
-            markdown += '' + additionalFields
-        }
-
-        return markdown
+        // Build the lines exactly as requested, in markdown-friendly text
+        return [
+            `**QUESTION: ${question}**`,
+            `<span style="font-size: 0.75rem;">Question Part: ${question_part}&emsp; Date: ${date}&emsp;   Has Answer: ${has_answer ? 'Yes' : 'No'}&emsp;   Similarity Score: ${similarity_score}</span>`,
+            `<span style="font-size: 0.75rem;">Subject: ${subject}</span>`,
+            `<span style="font-size: 0.75rem;">Document Name: ${document_name}</span>`,
+            ``,
+            `**ANSWER:** ${answer}`,
+            ``,
+            `**REFERENCES:**`,
+            document_link ? `<span style="font-size: 0.75rem;">Document Link: [View Document](${document_link})</span>` : '',
+            document_formattype ? `<span style="font-size: 0.75rem;">Document Format Type: ${document_formattype}</span>` : '',
+        ].join('  \n')
     }
 
     const actionButtons = [
@@ -416,21 +405,48 @@ const MainContent = ({
     }
 
     const handleCopy = (answerText, referencePage) => {
-    let textToCopy = `ANSWER: ${answerText}`;
+        let textToCopy = '';
+        if (referencePage) {
+            const {
+            document_name = '',
+            question = '',
+            question_part = '',
+            date = '',
+            has_answer,
+            similarity_score,
+            subject = '',
+            answer = '',
+            } = referencePage;
 
-    if (referencePage) {
-    const sourceMarkdown = formatResponse(referencePage);
-    textToCopy += `\n\nSOURCE:\n${sourceMarkdown.replace(/\*\*/g, '')}`;
-    }
+            const metadataLines = [
+            `DOCUMENT NAME: ${document_name}`,
+            ``,
+            `QUESTION: ${question}`,
+            ``,
+            `QUESTION PART: ${question_part}&emsp;   DATE: ${date}&emsp;    HAS ANSWER: ${has_answer ? 'Yes' : 'No'}&emsp;    SIMILARITY SCORE: ${similarity_score}`,
+            ``,
+            `SUBJECT: ${subject}`,
+            ];
 
-    navigator.clipboard
-    .writeText(textToCopy)
-    .then(() => {
-    })
-    .catch((err) => {
-        console.error('Failed to copy: ', err);
-    });
+            textToCopy = [
+            ...metadataLines,
+            '',
+            `ANSWER: ${answer || answerText || 'No Answer Provided'}`,
+            ].join('\n');
+        } else {
+            textToCopy = `ANSWER: ${answerText || 'No Answer Provided'}`;
+        }
+
+        navigator.clipboard
+            .writeText(textToCopy)
+            .then(() => {
+            console.log('Copied cleanly!');
+            })
+            .catch((err) => {
+            console.error('Failed to copy: ', err);
+            });
     };
+
 
     useEffect(() => {
         let widest = 0
@@ -789,6 +805,7 @@ const MainContent = ({
                                                 <>
                                                 <ReactMarkdown
                                                     remarkPlugins={[remarkGfm]}
+                                                    rehypePlugins={[rehypeRaw]}
                                                     components={{
                                                         a: ({ node, ...props }) => (
                                                         <a
@@ -1479,11 +1496,6 @@ const MainContent = ({
                         ]}
                         sx={{zIndex: 1300}}
                     >
-                        <ClickAwayListener onClickAway={() => {
-                            setShowFilterOptions(false);
-                            setShowCalendarPanel(false);
-                            setShowSimilarityPanel(false);
-                        }}>
                             <Paper sx={{
                                 p: 2,
                                 display: 'flex',
@@ -1676,12 +1688,12 @@ const MainContent = ({
                                     <Box sx={{
                                         flex: 1,
                                         // transition: 'max-height 0.3s ease',
-                                        maxHeight: showSimilarityPanel ? 80 : 0,
+                                        width: '10%',
+                                        maxHeight: showSimilarityPanel ? 50 : 0,
                                         overflow: 'hidden',
                                         visibility: showSimilarityPanel ? 'visible' : 'hidden'
                                     }}>
-                                        <Box sx={{ p: 0.5, backgroundColor: "#fff", borderRadius: '8px',
-                                             
+                                        <Box sx={{ px: 0.5, backgroundColor: "#fff", borderRadius: '8px',
                                             display: 'flex', flexDirection: 'column', gap: 0.5, }}>
                                                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                                                     <Typography sx={{ fontSize: '10px' }} variant="caption">Similarity Score</Typography>
@@ -1700,7 +1712,7 @@ const MainContent = ({
                                                 <Slider value={cutoff} min={0} max={1} step={0.01} valueLabelDisplay="auto" onChange={(_, v) => setCutoff(v)}
                                                     sx={{
                                                         height: 4,
-                                                        width: '100%',
+                                                        width: '90%',
                                                         px: 0.5,
                                                         '& .MuiSlider-thumb': { width: 10, height: 10 },
                                                         '& .MuiSlider-track': { height: 4 },
@@ -1716,7 +1728,7 @@ const MainContent = ({
                                         color: '#FFD95C',
                                         backgroundColor: '#fff',
                                         width: '45px',
-                                        height:'45px',
+                                        height: '45px',
                                         borderRadius: '8px',
                                         ml: 1
                                     }}>
@@ -1725,7 +1737,6 @@ const MainContent = ({
                                 </Box>
 
                             </Paper>
-                        </ClickAwayListener>
                     </Popper>
                     
                     {/* Wrapper for Input + Below Buttons */}

@@ -9,6 +9,10 @@ import CloseFullscreenIcon from '@mui/icons-material/CloseFullscreen'
 import Draggable from 'react-draggable'
 import MarkdownIt from 'markdown-it'
 
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+import rehypeRaw from 'rehype-raw'
+
 const Text = ({
   onSave, onClose, initialTitle = '',
   initialContent = '', defaultEditing = false}) => {
@@ -38,9 +42,9 @@ const Text = ({
 
   const handlePaste = (e) => {
     e.preventDefault()
-    const clipboardText = e.clipboardData.getData('text/plain')
-    const html = mdParser.current.renderInline(clipboardText)
-    document.execCommand('insertHTML', false, html)
+  const clipboardText = e.clipboardData.getData('text/plain')
+  const html = mdParser.current.render(clipboardText)
+  document.execCommand('insertHTML', false, html)
   }
 
   const handleBold = () => {
@@ -97,8 +101,7 @@ const Text = ({
           overflow: 'hidden',
         }}
       >
-        {!isEditing ? (
-          
+        {!isEditing ? ( 
           <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0  }}>
             <Box
               className="drag-handle"
@@ -119,7 +122,6 @@ const Text = ({
                 <EditIcon sx={{ color: 'black' }} />
               </IconButton>
             </Box>
-
             <Box
               sx={{
                 bgcolor: 'white',
@@ -131,9 +133,9 @@ const Text = ({
                 overflowY: 'scroll !important', 
                 whiteSpace: 'pre-wrap',
               }}
-              dangerouslySetInnerHTML={{ __html: text }}
-            />
-
+              >
+               <div dangerouslySetInnerHTML={{ __html: text }} />
+            </Box>
             <Button
               onClick={() => setIsEditing(true)}
               sx={{
@@ -266,9 +268,11 @@ const Text = ({
                   overflowWrap: 'break-word',
                   bgcolor: 'white',
                   cursor: 'text',                    
-                }}
-                dangerouslySetInnerHTML={{ __html: text }}
-              />
+                }}>
+                <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>
+                  {text}
+                </ReactMarkdown>
+                </Box>
 
               <Button
                 onClick={handleSave}
