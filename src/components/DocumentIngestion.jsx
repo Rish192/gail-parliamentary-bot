@@ -142,7 +142,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         p: 2,
                         textAlign: 'center',
                         mb: 1,
-                        bgcolor: '#0088D614',   //later
+                        bgcolor: '#FFD95C1A',   //later
                         boxShadow: '0px 2px 8px #76767640',
                         display: 'flex',
                         flexDirection: 'column',
@@ -152,8 +152,12 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     >
                     <CloudUpload sx={{ fontSize: 40, color: '#0088D6' }} /> 
                     
-                    <Typography variant="caption" display="block" color="#515151">
+                    <Typography variant="caption" display="block" color="#515151"
+                    sx={{fontFamily: 'Inter', fontWeight: 500, fontSize: '20.82px'}}>
                         Choose a file or enter a URL in the box above.
+                    </Typography>
+                    <Typography variant="caption" display="block" color="#515151"
+                    sx={{fontFamily: 'Inter', fontWeight: 500, fontSize: '18.04px'}}>
                         JPEG, PNG, PDF, and MP4 formats, up to 50MB
                     </Typography>
 
@@ -161,8 +165,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         variant="contained"
                         sx={{
                         borderRadius: 2,
-                        bgcolor: '#0088D6',
-                        color: '#FFFFFF',
+                        bgcolor: '#FFD95C',
+                        color: '#515151',
                         textTransform: 'none',
                         px: 3,
                         py: 0.5,
@@ -293,8 +297,9 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
-                        mb: 1,
-                        px: 3.5,
+                        mb: 0.5,
+                        pl: 5.5,
+                        pr: 3,
                     }}
                     >
                     <Typography variant="subtitle2" sx={{ color: '#515151' }}>
@@ -326,7 +331,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 key={index}
                                 disableGutters
                                 sx={{
-                                bgcolor: isSelected ? '#FFD95C' : '#FFFFFF',                                
+                                bgcolor: isSelected ? '#FFD95C' : '#A9C7FF0D',                                
                                 borderRadius: 2,
                                 mb: 1,
                                 px: 2,
@@ -334,7 +339,9 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'space-between',
-                                boxShadow: isSelected ? 'inset 0 0 0 2px #FFD95C' : 'inset 0 0 0 1px #FFD95C',
+                                border: isSelected ? 'border: 0.5px solid rgba(255, 255, 255, 0.75)': '0.5px solid #00000033',
+
+                                //boxShadow: isSelected ? 'inset 0 0 0 2px #FFD95C' : 'inset 0 0 0 1px #FFD95C',
                                 }}
                             >
                                 {/* Left: Radio + Document Name */}
