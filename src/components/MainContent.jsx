@@ -50,6 +50,7 @@ import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import SpeedIcon from '@mui/icons-material/Speed';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 import EditNoteIcon from '@mui/icons-material/EditNote';
+import CloseFullscreenIcon from '@mui/icons-material/CloseFullscreen'
 
 import Linkify from 'react-linkify'
 
@@ -642,27 +643,33 @@ const MainContent = ({
                     )} */}
                     {/* Fullscreen toggle only */}
                 <IconButton
-                    size="small"
-                    onClick={() => {
-                        if (layoutMode === 'fullscreenMain') {
-                            // exit fullscreen back to formulate view
-                            setLayoutMode('expand');
-                            onMenuClick(MenuType.FORMULATE);
-                        } else {
-                            setLayoutMode('fullscreenMain');
-                        }
-                    }}
-                    sx={{
-                        color: '#081A33',
-                        borderRadius: 1,
-                    }}
-                >
-                    <img src={fullscreenIcon} alt="Fullscreen" 
-                        style={{
-                            width: 20,
-                            height: 20,
-                            }} />
-                </IconButton>
+  size="small"
+  onClick={() => {
+    if (layoutMode === 'fullscreenMain') {
+      setLayoutMode('expand')
+      onMenuClick(MenuType.FORMULATE)
+    } else {
+      setLayoutMode('fullscreenMain')
+    }
+  }}
+  sx={{
+    color: '#081A33',
+    borderRadius: 1,
+  }}
+>
+  {layoutMode === 'fullscreenMain' ? (
+    <CloseFullscreenIcon sx={{ width: 20, height: 20 }} />
+  ) : (
+    <img
+      src={fullscreenIcon}
+      alt="Fullscreen"
+      style={{
+        width: 20,
+        height: 20,
+      }}
+    />
+  )}
+</IconButton>
                     {/* <IconButton
                         size="small"
                         onClick={toggleLayoutIcons}
