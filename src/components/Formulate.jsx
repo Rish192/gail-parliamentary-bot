@@ -300,7 +300,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
         sx={{
         width:
         layoutMode === 'fullscreenFormulate'
-            ? (leftOpen ? 1435 : `calc(100vw - 6vw)`)
+            ? (leftOpen ? 1420 : `calc(100vw - 6vw)`)
             : layoutMode === 'fullscreenMain'
                 ? 0
                 : layoutMode === 'collapse'
