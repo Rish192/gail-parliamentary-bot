@@ -522,7 +522,7 @@ const MainContent = ({
                     {(() => {
                     const current = sessions.find(s => s.id === activeSessionID);
                     return (
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600, color: '#3C3C3C' }}>
+                    <Typography variant="subtitle1" sx={{ fontWeight: 600, color: '#081A33' }}>
                         {current ? current.name : ''}
                     </Typography>
                     )
