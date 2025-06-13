@@ -6,8 +6,8 @@ import {
     Slider,
     Typography,
     Popper,
-    Paper,
     ClickAwayListener,
+    Paper,
     ButtonGroup,
     Button,
     Avatar,
@@ -82,7 +82,8 @@ const MainContent = ({
     const [maxWidthPx, setMaxWidthPx] = useState(0)
     const [showFilterOptions, setShowFilterOptions] = useState(false)
     const filterButtonRef = useRef(null)
-    const [activeFilterPanel, setActiveFilterPanel] = useState(null);
+    const [showCalendarPanel, setShowCalendarPanel] = useState(false);
+    const [showSimilarityPanel, setShowSimilarityPanel] = useState(false);
 
     const [fromDay, setFromDay] = useState(1);
     const [fromMonth, setFromMonth] = useState(6);
@@ -1255,15 +1256,20 @@ const MainContent = ({
                     ]}
                     sx={{zIndex: 1300}}
                     >
+                        <ClickAwayListener onClickAway={() => {
+                                setShowFilterOptions(false);
+                                setShowCalendarPanel(false);
+                                setShowSimilarityPanel(false);
+                            }}>
                             <Paper sx={{ p: 2, display: 'flex', gap: 1, borderRadius: 2, width: '320px', 
                                 backgroundColor: 'transparent', boxShadow: 'none', border: 'none'}}>
                                 
                                 {/* Left Side */}
-
-                                 <Box sx={{display: 'flex', flexDirection: 'column', gap: 1.2, }}>
-                                    <Box sx={{ display: 'flex', gap: 1, height: activeFilterPanel === 'calendar' ? 'auto' : 'auto',
-                                         visibility: activeFilterPanel === 'calendar' ? 'visible' : 'hidden', overflow: 'hidden'}}>
-                                    
+                                <Box sx={{display: 'flex', flexDirection: 'column', gap: 1.2, }}>
+                                <Box sx={{ display: 'flex', gap: 1, 
+                                        height: showCalendarPanel ? 'auto' : 0,
+                                        visibility: showCalendarPanel ? 'visible' : 'hidden',
+                                        overflow: 'hidden'}}>
                                         <Box sx={{display: 'flex', flexDirection: 'column', gap: 0.2}}>
                                             <Typography variant="caption" 
                                                 sx={{fontSize: '8px', ml: 0.5}} 
@@ -1315,7 +1321,7 @@ const MainContent = ({
                                                         '& .MuiMenuItem-root': {fontSize: '10px', padding: '4px 8px'}}
                                                     }}} 
                                                     sx={{fontSize: '10px', width: 70, height: '24px',
-                                                     backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
+                                                        backgroundColor: '#f5f5f5', borderRadius: '4px'}}>
                                                     {Array.from({ length: 101 }, (_, i) => 1950 + i).map((year) => (
                                                         <MenuItem key={year} value={year}>{year}</MenuItem>
                                                     ))}
@@ -1326,7 +1332,7 @@ const MainContent = ({
                                         <Box sx={{display: 'flex', flexDirection: 'column', gap: 0.3}}>
                                             <Typography variant="caption" sx={{fontSize: '8px', ml: 0.5}} color="text.primary">To</Typography>
                                             <Box sx={{display: 'flex', justifyContent: 'space-evenly', gap: 1, backgroundColor: '#fff',
-                                                 borderRadius: '8px', px: 0.5, alignItems: 'center', height: '28px'}}>
+                                                    borderRadius: '8px', px: 0.5, alignItems: 'center', height: '28px'}}>
                                                 <Select value={toDay} onChange={(e) => setToDay(e.target.value)} size="small" IconComponent={() => null}
                                                 MenuProps={{
                                                     anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
@@ -1368,8 +1374,9 @@ const MainContent = ({
                                     
                                     <Box sx={{p: 0.5, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.5, mt: '3px',
                                     backgroundColor: "#fff", borderRadius: '8px', width: '150px', marginLeft: 'auto', 
-                                    height: activeFilterPanel === 'similarity' ? '45px' : 0, overflow: 'hidden', 
-                                    visibility: activeFilterPanel === 'similarity' ? 'visible' : 'hidden'}}>
+                                    height: showSimilarityPanel ? '45px' : 0,
+                                    visibility: showSimilarityPanel ? 'visible' : 'hidden',
+                                    overflow: 'hidden',}}>
                                         <Box sx={{display: 'flex', justifyContent: 'space-between', width: '100%', px: 0.5}}>
                                             <Typography sx={{fontSize: '10px'}} variant="caption" color="text.primary">
                                                 Similarity Score 
@@ -1432,17 +1439,18 @@ const MainContent = ({
 
                                 <Box sx={{display: 'flex', flexDirection: 'column', gap: 1.5}}>
                                     <IconButton 
-                                    onClick={() => setActiveFilterPanel(activeFilterPanel === 'calendar' ? null : 'calendar')}
+                                    onClick={() => setShowCalendarPanel(prev => !prev)}
                                     sx={{color: '#FFD95C', backgroundColor: '#fff', width: '45px', height: '45px', borderRadius: '8px'}}>
                                         <CalendarMonthIcon />
                                     </IconButton>
                                     <IconButton 
-                                    onClick={() => setActiveFilterPanel(activeFilterPanel === 'similarity' ? null : 'similarity')}
+                                    onClick={() => setShowSimilarityPanel(prev => !prev)}
                                     sx={{color: '#FFD95C', backgroundColor: '#fff', width: '45px', height: '45px', borderRadius: '8px'}}>
                                         <SpeedIcon />
                                     </IconButton>
                                 </Box>
                             </Paper>
+                        </ClickAwayListener>
                     </Popper>
                     
                     {/* Wrapper for Input + Below Buttons */}
