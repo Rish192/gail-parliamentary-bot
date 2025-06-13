@@ -29,6 +29,9 @@ import {
     AutoFixHigh,
 } from '@mui/icons-material'
 
+import { v4 as uuidv4 } from 'uuid'
+
+
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 
 import { useState, useEffect, useRef  } from 'react'
@@ -61,6 +64,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
     const [showLayoutIcons, setShowLayoutIcons] = useState(false)
     const toggleLayoutIcons = () => setShowLayoutIcons(v => !v)
 
+    const [userId] = useState(() => uuidv4()) 
+
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }, [messages])
@@ -89,6 +94,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
             const resp = await axios.post(`${BASE_URL}/draft-response`, {
                 query,
                 draft_response_bool: true,
+                user_id: userId,
             });
             const draftedText = resp.data?.results || "Couldn't generate a draft.";
             // push the AI draft
@@ -228,6 +234,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
         const resp = await axios.post(`${BASE_URL}/draft-response`, {
             query: originalQuery,
             draft_response_bool: true,
+            user_id: userId,
         });
         const draftedText = resp.data?.results || "Couldn't generate a draft.";
 

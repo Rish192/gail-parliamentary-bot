@@ -62,6 +62,8 @@ import jsPDF from 'jspdf'
 import html2canvas from 'html2canvas'
 import { MenuType } from '../constants/menuTypes'
 
+import { v4 as uuidv4 } from 'uuid'
+
 import fullscreenIcon from '../assets/full.png'
 //import collapseIcon from '../assets/collapse.png'
 //import expandIcon from '../assets/expand.png'
@@ -94,6 +96,8 @@ const MainContent = ({
     const [toDay, setToDay] = useState(2);
     const [toMonth, setToMonth] = useState(6);
     const [toYear, setToYear] = useState(2025);
+    const [userId] = useState(() => uuidv4())
+
 
     const BASE_URL = import.meta.env.VITE_CHAT_API_URL;
 
@@ -300,6 +304,7 @@ const MainContent = ({
         const resp = await axios.post(`${BASE_URL}/draft-response`, {
             query: originalQuery,
             draft_response_bool: true,
+            user_id: userId,
         });
         const draftedText = resp.data?.results || "Couldn't generate a draft.";
 
