@@ -77,7 +77,8 @@ const MainContent = ({
     messages, setMessages, 
     layoutMode, setLayoutMode,
     showNotepad,  onNotepadToggle,
-    dimMainContent 
+    dimMainContent,
+    userId, 
     }) => {
     const messageRefs = useRef({})
     const [message, setMessage] = useState('')
@@ -96,7 +97,6 @@ const MainContent = ({
     const [toDay, setToDay] = useState(2);
     const [toMonth, setToMonth] = useState(6);
     const [toYear, setToYear] = useState(2025);
-    const [userId] = useState(() => uuidv4())
 
 
     const BASE_URL = import.meta.env.VITE_CHAT_API_URL;

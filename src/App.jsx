@@ -26,6 +26,8 @@ import Formulate from './components/Formulate'
 import { MenuType } from './constants/menuTypes'
 import Text from './components/Text'
 
+import { v4 as uuidv4 } from 'uuid'
+
 const darkTheme = createTheme({
   palette: {
     mode: 'dark',
@@ -94,6 +96,8 @@ function App() {
   const [activeRightMenu, setActiveRightMenu] = useState(MenuType.FORMULATE)
 
   const [savedNotes, setSavedNotes] = useState([])
+
+  const [userId] = useState(() => uuidv4())
 
   const handleSaveNote = (newNote) => {
     setSavedNotes((prev) => {
@@ -256,6 +260,7 @@ function App() {
             layoutMode={layoutMode}
             sessionId={activeSessionID}
             setLayoutMode={setLayoutMode}
+            userId={userId}
           />
         )
       default:
@@ -378,6 +383,7 @@ function App() {
             showNotepad={showNotepad}
             onNotepadToggle={() => setShowNotepad(v => !v)}    
             dimMainContent={rightSidebarOpen && activeRightMenu !== MenuType.FORMULATE }
+            userId={userId}
           />
           <Formulate
             leftOpen={leftSidebarOpen}
@@ -389,6 +395,7 @@ function App() {
             sessionId={activeSessionID}
             dimFormulate={rightSidebarOpen }
             setLayoutMode={setLayoutMode}
+            userId={userId}
           />
 
           {renderRightMenu()}

@@ -51,7 +51,7 @@ import expandIcon   from '../assets/expand.png'
 import fullscreenIcon from '../assets/full.png'
 import AspectRatioIcon from '@mui/icons-material/AspectRatio'
 
-const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, dimFormulate, setLayoutMode, originalQuery  }) => {
+const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, dimFormulate, setLayoutMode, originalQuery,userId  }) => {
 
     const [message, setMessage] = useState('')
     const [messages, setMessages] = useState([])
@@ -63,8 +63,6 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
     const [maxWidthPx, setMaxWidthPx] = useState(0)
     const [showLayoutIcons, setShowLayoutIcons] = useState(false)
     const toggleLayoutIcons = () => setShowLayoutIcons(v => !v)
-
-    const [userId] = useState(() => uuidv4()) 
 
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -503,7 +501,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                 px: { xs: 1, sm: 1, md: 1, lg: 1 },
                 py: 1,
                 ml:2,
-                width: '100%',
+                width: '95%',
                 '&::-webkit-scrollbar': {
                     width: '4px',
                 },
