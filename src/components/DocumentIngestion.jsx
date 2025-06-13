@@ -153,11 +153,11 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     <CloudUpload sx={{ fontSize: 40, color: '#081A33' }} /> 
                     
                     <Typography variant="caption" display="block" color="#515151"
-                    sx={{fontFamily: 'Inter', fontWeight: 500, fontSize: '20.82px'}}>
+                    sx={{ fontWeight: 500, fontSize: '20px'}}>
                         Choose a file or enter a URL in the box above.
                     </Typography>
                     <Typography variant="caption" display="block" color="#515151"
-                    sx={{fontFamily: 'Inter', fontWeight: 500, fontSize: '18.04px'}}>
+                    sx={{ fontWeight: 500, fontSize: '18.04px'}}>
                         JPEG, PNG, PDF, and MP4 formats, up to 50MB
                     </Typography>
 
@@ -217,7 +217,6 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             boxShadow: '0px 2px 8px #76767640',
                             borderRadius: 2,
                             color: '#BABABA',
-                            fontFamily:  'Gothic A1',
                             fontSize: '15.61px',
                             fontWeight: 300,
                             '& fieldset': {
@@ -303,12 +302,12 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     }}
                     >
                     <Typography variant="subtitle2" sx={{ 
-                        fontFamily: 'Gothic A1', color: '#515151',
+                        color: '#515151',
                         fontSize: '1rem', fontWeight: 300 }}>
                         Document Name
                     </Typography>
                     <Typography variant="subtitle2" sx={{ 
-                        fontFamily: 'Gothic A1', color: '#515151', 
+                        color: '#515151', 
                         fontSize: '1rem', fontWeight: 300, mr: 5 }}>
                         Last Modified
                     </Typography>
@@ -365,7 +364,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 {/* Document Name */}
                                 <Typography
                                     sx={{
-                                    fontFamily: 'Gothic A1',
+                                    
                                     fontWeight: 600,
                                     fontSize: '1.1rem',
                                     color: '#515151',
@@ -381,7 +380,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 {/* Center: Last Modified */}
                                 <Typography
                                 sx={{
-                                    fontFamily: 'Gothic A1',
+                                    
                                     fontweight: 300,
                                     fontSize: '1rem',
                                     color: '#515151',

@@ -150,8 +150,8 @@ const SavedQueries = ({ open, onToggle }) => {
             }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <Download/> 
-                        <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                        <Download sx={{color: '#081A33'}}/> 
+                        <Typography variant="h6" sx={{ fontWeight: 600, color: '#081A33' }}>
                             Saved Queries
                         </Typography>
                     </Box>
@@ -164,12 +164,12 @@ const SavedQueries = ({ open, onToggle }) => {
                                     '&:hover': { bgcolor: 'action.hover' },
                                 }}
                             >
-                                {isWide ? <CloseFullscreenIcon /> : <AspectRatioIcon />}
+                                {isWide ? <CloseFullscreenIcon sx={{color: '#081A33'}}/> : <AspectRatioIcon sx={{color: '#081A33'}}/>}
                             </IconButton>
                             <IconButton
                                 onClick={onToggle}
                                 sx={{
-                                    color: 'text.primary',
+                                    color: '#081A33',
                                     '&:hover': {
                                         bgcolor: 'action.hover',
                                     },
@@ -191,7 +191,7 @@ const SavedQueries = ({ open, onToggle }) => {
                     sx={{
                         mb: 2,
                         '& .MuiOutlinedInput-root': {
-                            bgcolor: '#c0e1f4',
+                            bgcolor: '#0088D614',   //later
                             borderRadius: 10,
                         }
                     }}
@@ -237,8 +237,9 @@ const SavedQueries = ({ open, onToggle }) => {
                         onClick={() => handleToggle(note.key)}
                         sx={{
                             cursor: 'pointer',
-                            bgcolor: '#FFFFFFCC',
+                            bgcolor: '#FFFFFF',
                             '&:hover': { bgcolor: '#FFFFFFE6' },
+                            boxShadow: '2px 8px 16px #DDEFFF',
                             borderRadius: 3,
                             mb: 1,
                             px: 2,

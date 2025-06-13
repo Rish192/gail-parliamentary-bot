@@ -94,6 +94,7 @@ const MainContent = ({
     const [toMonth, setToMonth] = useState(6);
     const [toYear, setToYear] = useState(2025);
 
+
     const BASE_URL = import.meta.env.VITE_CHAT_API_URL;
 
     //const [showLayoutIcons, setShowLayoutIcons] = useState(false)
@@ -1490,20 +1491,29 @@ const MainContent = ({
                         modifiers={[
                             {name: 'offset',
                                 options: {
-                                    offset: [-162, 10]
+                                    offset: [-162, 15]
                                 },
                             },
                         ]}
                         sx={{zIndex: 1300}}
                     >
-                            <Paper sx={{
+                        {/* <ClickAwayListener onClickAway={() => {
+                            if (!isInteractingWithSelect) {
+                                setShowFilterOptions(false);
+                                setShowCalendarPanel(false);
+                                setShowSimilarityPanel(false);
+                            }
+                        }}> */}
+                            <Paper 
+                            sx={{
                                 p: 2,
                                 display: 'flex',
                                 flexDirection: 'column',
                                 gap: 1.5,
                                 borderRadius: 2,
                                 width: '400px',
-                                backgroundColor: 'transparent',
+                                backgroundColor: 'rgba(250, 250, 250, 0.95',
+                                //backgroundColor: 'transparent',
                                 boxShadow: 'none',
                                 border: 'none'
                             }}>
@@ -1525,6 +1535,7 @@ const MainContent = ({
                                                     {/* Day */}
                                                     <Select value={fromDay} onChange={(e) => setFromDay(e.target.value)} size="small" IconComponent={() => null}
                                                         MenuProps={{ 
+                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
                                                             PaperProps: { 
                                                                 sx:{
                                                                     mt: -1.5,
@@ -1547,6 +1558,7 @@ const MainContent = ({
                                                     {/* Month */}
                                                     <Select value={fromMonth} onChange={(e) => setFromMonth(e.target.value)} size="small" IconComponent={() => null}
                                                         MenuProps={{ 
+                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
                                                             PaperProps: { 
                                                                 sx:{
                                                                     mt: -1.5,
@@ -1569,6 +1581,7 @@ const MainContent = ({
                                                     {/* Year */}
                                                     <Select value={fromYear} onChange={(e) => setFromYear(e.target.value)} size="small" IconComponent={() => null}
                                                         MenuProps={{ 
+                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
                                                             PaperProps: { 
                                                                 sx:{
                                                                     mt: -1.5,
@@ -1598,8 +1611,9 @@ const MainContent = ({
                                                 <Box sx={{ display: 'flex', gap: 0.5, backgroundColor: '#fff', 
                                                 borderRadius: 1, px: 0.5, height: 28, alignItems: 'center' }}>
                                                     {/* Day */}
-                                                    <Select value={toDay} onChange={(e) => setFromDay(e.target.value)} size="small" IconComponent={() => null}
+                                                    <Select value={toDay} onChange={(e) => setToDay(e.target.value)} size="small" IconComponent={() => null}
                                                         MenuProps={{ 
+                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
                                                             PaperProps: { 
                                                                 sx:{
                                                                     mt: -1.5,
@@ -1620,8 +1634,9 @@ const MainContent = ({
                                                         ))}
                                                     </Select>
                                                     {/* Month */}
-                                                    <Select value={toMonth} onChange={(e) => setFromMonth(e.target.value)} size="small" IconComponent={() => null}
+                                                    <Select value={toMonth} onChange={(e) => setToMonth(e.target.value)} size="small" IconComponent={() => null}
                                                         MenuProps={{ 
+                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
                                                             PaperProps: { 
                                                                 sx:{
                                                                     mt: -1.5,
@@ -1641,8 +1656,9 @@ const MainContent = ({
                                                         ))}
                                                     </Select>
                                                     {/* Year */}
-                                                    <Select value={toYear} onChange={(e) => setFromYear(e.target.value)} size="small" IconComponent={() => null}
+                                                    <Select value={toYear} onChange={(e) => setToYear(e.target.value)} size="small" IconComponent={() => null}
                                                         MenuProps={{ 
+                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
                                                             PaperProps: { 
                                                                 sx:{
                                                                     mt: -1.5,
@@ -1737,6 +1753,7 @@ const MainContent = ({
                                 </Box>
 
                             </Paper>
+                            {/* </ClickAwayListener> */}
                     </Popper>
                     
                     {/* Wrapper for Input + Below Buttons */}
