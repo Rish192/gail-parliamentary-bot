@@ -236,15 +236,16 @@ const MainContent = ({
 
         // Build the lines exactly as requested, in markdown-friendly text
         return [
-            `**DOCUMENT NAME: ${document_name}**`,
-            `<span style="font-size: 0.75rem;">QUESTION: ${question}</span>`,
-            `<span style="font-size: 0.75rem;">QUESTION PART: ${question_part}&emsp; DATE: ${date}&emsp;   HAS ANSWER: ${has_answer ? 'Yes' : 'No'}&emsp;   SIMILARITY SCORE: ${similarity_score}</span>`,
-            `<span style="font-size: 0.75rem;">SUBJECT: ${subject}</span>`,
+            `**QUESTION: ${question}**`,
+            `<span style="font-size: 0.75rem;">Question Part: ${question_part}&emsp; Date: ${date}&emsp;   Has Answer: ${has_answer ? 'Yes' : 'No'}&emsp;   Similarity Score: ${similarity_score}</span>`,
+            `<span style="font-size: 0.75rem;">Subject: ${subject}</span>`,
+            `<span style="font-size: 0.75rem;">Document Name: ${document_name}</span>`,
             ``,
             `**ANSWER:** ${answer}`,
             ``,
-            document_link ? `**DOCUMENT LINK:** [View Document](${document_link})` : '',
-            document_formattype ? `**DOCUMENT FORMATTYPE:** ${document_formattype}` : '',
+            `**REFERENCES:**`,
+            document_link ? `<span style="font-size: 0.75rem;">Document Link: [View Document](${document_link})</span>` : '',
+            document_formattype ? `<span style="font-size: 0.75rem;">Document Format Type: ${document_formattype}</span>` : '',
         ].join('  \n')
     }
 
