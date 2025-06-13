@@ -55,6 +55,7 @@ import Linkify from 'react-linkify'
 import axios from 'axios'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import rehypeRaw from 'rehype-raw';
 import jsPDF from 'jspdf'
 import html2canvas from 'html2canvas'
 import { MenuType } from '../constants/menuTypes'
@@ -210,44 +211,26 @@ const MainContent = ({
         }
 
         // Known fields 
-        const knownFields = [
-            'document_name',
-            'question',
-            'question_part',
-            'date',
-            'ministry',
-            'subject',
-            'has_answer',
-            'similarity_score',
-            'answer',
-            'document_link',
-        ]
+        const {
+            document_name,
+            question,
+            question_part,
+            date,
+            subject,
+            has_answer,
+            similarity_score,
+            answer
+        } = response
 
-        // markdown for known fields
-        let markdown = knownFields
-            .filter(field => response[field] !== undefined)
-            .map(field => {
-                if (field === 'has_answer') {
-                    return `**${field.replace(/_/g, ' ').toUpperCase()}:** ${response[field] ? 'Yes' : 'No'}\n\n\n`
-                }
-                if (field === 'document_link') {
-                    return `**${field.replace(/_/g,' ').toUpperCase()}:** [View Document](${response[field]})\n\n\n`
-                }
-                return `**${field.replace(/_/g, ' ').toUpperCase()}:** ${response[field]}\n\n\n`
-            })
-            .join('')
-
-        // additional fields 
-        const additionalFields = Object.keys(response)
-            .filter(field => !knownFields.includes(field) && field !== 'error')
-            .map(field => `**${field.replace(/_/g, ' ').toUpperCase()}:** ${response[field]}\n\n`)
-            .join('')
-
-        if (additionalFields) {
-            markdown += '' + additionalFields
-        }
-
-        return markdown
+        // Build the lines exactly as requested, in markdown-friendly text
+        return [
+            `**DOCUMENT NAME: ${document_name}**`,
+            `<span style="font-size: 0.75rem;">QUESTION: ${question}</span>`,
+            `<span style="font-size: 0.75rem;">QUESTION PART: ${question_part}&emsp; DATE: ${date}&emsp;   HAS ANSWER: ${has_answer ? 'Yes' : 'No'}&emsp;   SIMILARITY SCORE: ${similarity_score}</span>`,
+            `<span style="font-size: 0.75rem;">SUBJECT: ${subject}</span>`,
+            ``,
+            `**ANSWER:** ${answer}`
+        ].join('  \n')
     }
 
     const actionButtons = [
@@ -406,21 +389,48 @@ const MainContent = ({
     }
 
     const handleCopy = (answerText, referencePage) => {
-    let textToCopy = `ANSWER: ${answerText}`;
+        let textToCopy = '';
+        if (referencePage) {
+            const {
+            document_name = '',
+            question = '',
+            question_part = '',
+            date = '',
+            has_answer,
+            similarity_score,
+            subject = '',
+            answer = '',
+            } = referencePage;
 
-    if (referencePage) {
-    const sourceMarkdown = formatResponse(referencePage);
-    textToCopy += `\n\nSOURCE:\n${sourceMarkdown.replace(/\*\*/g, '')}`;
-    }
+            const metadataLines = [
+            `DOCUMENT NAME: ${document_name}`,
+            ``,
+            `QUESTION: ${question}`,
+            ``,
+            `QUESTION PART: ${question_part}&emsp;   DATE: ${date}&emsp;    HAS ANSWER: ${has_answer ? 'Yes' : 'No'}&emsp;    SIMILARITY SCORE: ${similarity_score}`,
+            ``,
+            `SUBJECT: ${subject}`,
+            ];
 
-    navigator.clipboard
-    .writeText(textToCopy)
-    .then(() => {
-    })
-    .catch((err) => {
-        console.error('Failed to copy: ', err);
-    });
+            textToCopy = [
+            ...metadataLines,
+            '',
+            `ANSWER: ${answer || answerText || 'No Answer Provided'}`,
+            ].join('\n');
+        } else {
+            textToCopy = `ANSWER: ${answerText || 'No Answer Provided'}`;
+        }
+
+        navigator.clipboard
+            .writeText(textToCopy)
+            .then(() => {
+            console.log('Copied cleanly!');
+            })
+            .catch((err) => {
+            console.error('Failed to copy: ', err);
+            });
     };
+
 
     useEffect(() => {
         let widest = 0
@@ -779,6 +789,7 @@ const MainContent = ({
                                                 <>
                                                 <ReactMarkdown
                                                     remarkPlugins={[remarkGfm]}
+                                                    rehypePlugins={[rehypeRaw]}
                                                     components={{
                                                         a: ({ node, ...props }) => (
                                                         <a
