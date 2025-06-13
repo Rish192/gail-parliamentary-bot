@@ -209,7 +209,8 @@ const SavedNotes = ({
                     sx={{
                         mb: 2,
                         '& .MuiOutlinedInput-root': {
-                            bgcolor: '#c0e1f4',
+                            //bgcolor: '#c0e1f4', 
+                            bgcolor: '#0088D614', //later
                             borderRadius: 10,
                         }
                     }}
