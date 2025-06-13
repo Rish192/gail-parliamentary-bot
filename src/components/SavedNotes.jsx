@@ -170,8 +170,8 @@ const SavedNotes = ({
             }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <Note /> 
-                        <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                        <Note sx={{color: '#081A33'}}/> 
+                        <Typography variant="h6" sx={{ fontWeight: 600, color: '#081A33' }}>
                             Saved Notes
                         </Typography>
                     </Box>
@@ -184,12 +184,12 @@ const SavedNotes = ({
                                         '&:hover': { bgcolor: 'action.hover' },
                                     }}
                                 >
-                                    {isWide ? <CloseFullscreenIcon /> : <AspectRatioIcon />}
+                                    {isWide ? <CloseFullscreenIcon sx={{color: '#081A33'}}/> : <AspectRatioIcon sx={{color: '#081A33'}}/>}
                                 </IconButton>
                                 <IconButton
                                     onClick={onToggle}
                                     sx={{
-                                        color: 'text.primary',
+                                        color: '#081A33',
                                         '&:hover': {
                                             bgcolor: 'action.hover',
                                         },
@@ -230,7 +230,7 @@ const SavedNotes = ({
                     }}
                 />
 
-                <Stack direction="row" spacing={1} sx={{ mb: -1, flexWrap: 'wrap', gap: 1 }}>
+                <Stack direction="row" spacing={1} sx={{ mr: 2, mb: -1, flexWrap: 'wrap', gap: 1 }}>
                     <Box sx={{ 
                         display: 'flex', flexWrap: 'wrap',
                         gap: 1, flexGrow: 1 }}>
