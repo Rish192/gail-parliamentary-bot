@@ -495,6 +495,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                 overflow: 'auto',
                 px: { xs: 1, sm: 1, md: 1, lg: 1 },
                 py: 1,
+                ml:2,
                 width: '100%',
                 '&::-webkit-scrollbar': {
                     width: '4px',
@@ -537,7 +538,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                             justifyContent: 'flex-start',
                             alignItems: 'flex-start',
                             maxWidth: '1400px',
-                            mx: 'auto',
+                            //mx: 'auto',
                             width: '100%',
                         }}
                     >

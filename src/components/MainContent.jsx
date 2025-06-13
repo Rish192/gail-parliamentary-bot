@@ -17,6 +17,8 @@ import {
     SvgIcon,
     Select,
     MenuItem,
+    FormControl,
+    InputLabel,
 } from '@mui/material'
 import {
     Send,
@@ -478,23 +480,18 @@ const MainContent = ({
         >
             {/* Top Bar */}
             <Toolbar sx={{ minHeight: '64px !important' }}>
-            <Box
-                sx={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                width: '100%',
-                maxWidth: '1400px', //later
-                // mx: 'auto',
-                ml: -1,
-                // px: { xs: 2, sm: 2, md: 2, lg: 2 },
-                py: 1,
-                color: '#081A33',
-                font: 16,
-                }}
-            >
-                {/* Left: Title */}
-                {(() => {
+                <Box
+                    sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    width: '100%',
+                    px: 3,
+                    }}
+                >
+                {/* Left title */}
+                <Box>
+                    {(() => {
                     const current = sessions.find(s => s.id === activeSessionID);
                     return (
                     <Typography variant="subtitle1" sx={{ fontWeight: 600, color: '#3C3C3C' }}>
@@ -502,6 +499,7 @@ const MainContent = ({
                     </Typography>
                     )
                 })()}
+                </Box>
 
                 {/* Center: Search Box */}
                 <Typography
@@ -562,9 +560,10 @@ const MainContent = ({
                         ),
                     }}
                 />
-                {/* Right: Icons */}
-                <Box sx={{ display: 'flex', gap: 1 }}>
-                <IconButton
+
+               {/* Right icons + category dropdown */}
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                    <IconButton
                     sx={{
                         border: '1px solid #081A33',
                         borderRadius: '8px',
@@ -631,7 +630,11 @@ const MainContent = ({
                         borderRadius: 1,
                     }}
                 >
-                    <img src={fullscreenIcon} alt="Fullscreen" style={{ width: 20, height: 20 }} />
+                    <img src={fullscreenIcon} alt="Fullscreen" 
+                        style={{
+                            width: 20,
+                            height: 20,
+                            }} />
                 </IconButton>
                     {/* <IconButton
                         size="small"
@@ -650,7 +653,6 @@ const MainContent = ({
                 </Box>
             </Box>
             </Toolbar>
-
 
             {/* Chat Messages */}
             {messages.length === 0
@@ -678,7 +680,8 @@ const MainContent = ({
                             overflow: 'auto',
                             px: { xs: 1, sm: 1, md: 1, lg: 1 },
                             py: 1,
-                            width: '100%',
+                            width: '95%',
+                            ml: 2,
                             '&::-webkit-scrollbar': {
                                 width: '4px',
                             },
@@ -720,7 +723,7 @@ const MainContent = ({
                                         justifyContent: 'flex-start',
                                         alignItems: 'flex-start',
                                         maxWidth: '1400px',
-                                        mx: 'auto',
+                                        //mx: 'auto',
                                         width: '100%',
                                     }}
                                 >
