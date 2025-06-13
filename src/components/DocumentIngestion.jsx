@@ -69,8 +69,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
 
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <FilePresentIcon />
-                        <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                        <FilePresentIcon sx={{color: '#081A33'}}/>
+                        <Typography variant="h6" sx={{ fontWeight: 600, color: '#081A33' }}>
                             Document Management
                         </Typography>
                     </Box>
@@ -83,12 +83,12 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                     '&:hover': { bgcolor: 'action.hover' },
                                 }}
                             >
-                                {isWide ? <CloseFullscreenIcon /> : <AspectRatioIcon />}
+                                {isWide ? <CloseFullscreenIcon sx={{color: '#081A33'}}/> : <AspectRatioIcon sx={{color: '#081A33'}}/>}
                             </IconButton>
                             <IconButton
                                 onClick={onToggle}
                                 sx={{
-                                    color: 'text.primary',
+                                    color: '#081A33',
                                     '&:hover': {
                                         bgcolor: 'action.hover',
                                     },
@@ -114,7 +114,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         sx={{
                             mb: 1,
                             '& .MuiOutlinedInput-root': {
-                                bgcolor: '#c0e1f4',
+                                bgcolor: '#0088D614',
+                                boxShadow: '0px 2px 8px #76767640',   //later
                                 color: '#515151',
                                 '& fieldset': {
                                     borderColor: 'transparent', 
@@ -141,14 +142,15 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         p: 2,
                         textAlign: 'center',
                         mb: 1,
-                        bgcolor: '#FFD95C1A',
+                        bgcolor: '#0088D614',   //later
+                        boxShadow: '0px 2px 8px #76767640',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
                         gap: 1,
                     }}
                     >
-                    <CloudUpload sx={{ fontSize: 40, color: '#FFD95C' }} /> 
+                    <CloudUpload sx={{ fontSize: 40, color: '#0088D6' }} /> 
                     
                     <Typography variant="caption" display="block" color="#515151">
                         Choose a file or enter a URL in the box above.
@@ -159,8 +161,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         variant="contained"
                         sx={{
                         borderRadius: 2,
-                        bgcolor: '#FFD95C',
-                        color: '#515151',
+                        bgcolor: '#0088D6',
+                        color: '#FFFFFF',
                         textTransform: 'none',
                         px: 3,
                         py: 0.5,
@@ -172,14 +174,14 @@ const DocumentIngestion = ({ open, onToggle }) => {
                 </Box>
 
 
-                <Box sx={{ display: 'flex', justifyContent: 'center', mt: 1 }}>
+                <Box sx={{ display: 'flex', justifyContent: 'center', mt: 1.5 }}>
                     <Button
                         variant="filled"
                         sx={{
                             borderRadius: 2,
                             textTransform: 'none',
-                            bgcolor: '#FFD95C',
-                            color: '#515151',
+                            bgcolor: '#0088D6',
+                            color: '#FFFFFF',
                             px: 2.5,         //custom horizontal padding
                             py: 1,           //custom vertical padding
                             mx: 'auto',     
@@ -193,6 +195,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
             <Box
             sx={{
                 p: 2,
+                mt: -1,
                 flexGrow: 1,
                 display: 'flex',
                 flexDirection: 'column',
@@ -206,9 +209,13 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     sx={{
                         mb: 2,
                         '& .MuiOutlinedInput-root': {
-                            bgcolor: '#FFD95C1A',
+                            bgcolor: '#0088D614',
+                            boxShadow: '0px 2px 8px #76767640',
                             borderRadius: 2,
-                            color: '#515151',
+                            color: '#BABABA',
+                            fontFamily:  'Gothic A1',
+                            fontSize: '15.61px',
+                            fontWeight: 300,
                             '& fieldset': {
                                 borderColor: 'rgba(255, 255, 255, 0.2)', // Default border
                                 },
@@ -223,13 +230,13 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     InputProps={{
                         startAdornment: (
                             <InputAdornment position="start">
-                                <SearchIcon sx={{ color: '#515151' }} />
+                                <SearchIcon sx={{ color: '#67676799' }} />
                             </InputAdornment>
                         ),
                         endAdornment: (
                             <InputAdornment position="end">
                                 <IconButton size="small">
-                                    <FilterIcon sx={{ color: '#515151' }}/>
+                                    <FilterIcon sx={{ color: '#676767' }}/>
                                 </IconButton>
                             </InputAdornment>
                         )
@@ -249,6 +256,10 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 borderRadius: '999px', 
                                 color: '#081A33',
                                 bgcolor: '#FFD95C',
+                                boxShadow: '0px 1.95px 3.9px #4C4C4C40',
+                                fontFamily: 'Inter',
+                                fontSize: '15.61px',
+                                fontWeight: 300,
                                 '&:hover': { backgroundColor: '#FEC636' },
                             }}
                         />
@@ -262,8 +273,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             borderRadius: '50%',
                             width: '25px',
                             height: '25px',
-                            bgcolor: '#FFD95C1A',
-                            border: 'none',
+                            bgcolor: '#FFD95C',
                             // now style the icon slot
                             '& .MuiChip-icon': {
                                 position: 'absolute',            
@@ -271,7 +281,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 left: '50%',
                                 transform: 'translate(-50%, -50%)',
                                 margin: 0,                       
-                                color: '#515151',               
+                                color: '#081A33',               
                                 fontSize: 16,
                             },
                         }}
@@ -316,7 +326,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 key={index}
                                 disableGutters
                                 sx={{
-                                bgcolor: isSelected ? '#FFD95C' : '#FFFFFF',
+                                bgcolor: isSelected ? '#FFD95C' : '#FFFFFF',                                
                                 borderRadius: 2,
                                 mb: 1,
                                 px: 2,
