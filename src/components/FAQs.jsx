@@ -59,7 +59,7 @@ const FAQs = ({ open, onToggle }) => {
                 width: open ? (isWide ? 900 : 500) : 0,
                 height: '93vh',
                 position: 'fixed',
-                right: '2.5vh',
+                right: '3.5vh',
                 top: '3.5vh',
                 bgcolor: 'background.sidebar',
                 display: 'flex',
@@ -148,8 +148,11 @@ const FAQs = ({ open, onToggle }) => {
                             sx={{
                                 px: 0.5,
                                 fontSize: '10px',
-                                bgcolor: '#0087d6',
-                                color: '#fff',
+                                bgcolor: '#FFD95C',
+                                color: '#081A33',
+                                '&:hover': {
+                                    backgroundColor: '#FEC636',
+                                }
                             }}
                         />
                     ))}

@@ -32,7 +32,7 @@ const darkTheme = createTheme({
     background: {
       default: '#F1F8FF', //later
       paper: 'rgba(164, 191, 255, 0.08)',
-      sidebar: '#F6F6F6'
+      sidebar: '#F5FAFF'
     },
     primary: {
       main: '#FFD95C',
