@@ -242,8 +242,9 @@ const MainContent = ({
             `<span style="font-size: 0.75rem;">SUBJECT: ${subject}</span>`,
             ``,
             `**ANSWER:** ${answer}`,
-            document_link ? `<span style="font-size: 0.75rem;">DOCUMENT LINK: [View Document](${document_link})</span>` : '',
-            document_formattype ? `<span style="font-size: 0.75rem;">DOCUMENT FORMATTYPE: ${document_formattype}</span>` : '',
+            ``,
+            document_link ? `**DOCUMENT LINK:** [View Document](${document_link})` : '',
+            document_formattype ? `**DOCUMENT FORMATTYPE:** ${document_formattype}` : '',
         ].join('  \n')
     }
 
