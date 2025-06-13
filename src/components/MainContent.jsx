@@ -243,7 +243,7 @@ const MainContent = ({
             ``,
             `**Answer:** ${answer}`,
             ``,
-            `**REFERENCES:**`,
+            `**References:**`,
             document_link ? `<span style="font-size: 0.75rem;">Document Link: [View Document](${document_link})</span>` : '',
             document_formattype ? `<span style="font-size: 0.75rem;">Document Format Type: ${document_formattype}</span>` : '',
         ].join('  \n')
