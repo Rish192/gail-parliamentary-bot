@@ -229,7 +229,9 @@ const MainContent = ({
             subject,
             has_answer,
             similarity_score,
-            answer
+            answer,
+            document_link,
+            document_formattype
         } = response
 
         // Build the lines exactly as requested, in markdown-friendly text
@@ -239,7 +241,9 @@ const MainContent = ({
             `<span style="font-size: 0.75rem;">QUESTION PART: ${question_part}&emsp; DATE: ${date}&emsp;   HAS ANSWER: ${has_answer ? 'Yes' : 'No'}&emsp;   SIMILARITY SCORE: ${similarity_score}</span>`,
             `<span style="font-size: 0.75rem;">SUBJECT: ${subject}</span>`,
             ``,
-            `**ANSWER:** ${answer}`
+            `**ANSWER:** ${answer}`,
+            document_link ? `<span style="font-size: 0.75rem;">DOCUMENT LINK: [View Document](${document_link})</span>` : '',
+            document_formattype ? `<span style="font-size: 0.75rem;">DOCUMENT FORMATTYPE: ${document_formattype}</span>` : '',
         ].join('  \n')
     }
 
