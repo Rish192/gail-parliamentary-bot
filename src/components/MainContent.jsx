@@ -241,7 +241,7 @@ const MainContent = ({
             `<span style="font-size: 0.75rem;">Subject: ${subject}</span>`,
             `<span style="font-size: 0.75rem;">Document Name: ${document_name}</span>`,
             ``,
-            `**ANSWER:** ${answer}`,
+            `**Answer:** ${answer}`,
             ``,
             `**REFERENCES:**`,
             document_link ? `<span style="font-size: 0.75rem;">Document Link: [View Document](${document_link})</span>` : '',
