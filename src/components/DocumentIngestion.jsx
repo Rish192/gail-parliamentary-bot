@@ -118,7 +118,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                 </Box>
                 <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
 
-                <Box sx={{ mb: 2 }}>
+                <Box sx={{ mb: 2, display: 'none' }}>
                     <Typography variant="subtitle2" sx={{ mb: 1, color: '#C4C4C4' }}>
                         URL
                     </Typography>
@@ -221,7 +221,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                 flexDirection: 'column',
                 minHeight: 0, 
             }}>
-                <Stack direction="row" spacing={1} sx={{ mb: 2, flexWrap: 'wrap', gap:1, rowGap: 1.5, columnGap: 1.5 }}>
+                <Stack direction="row" spacing={0} sx={{ mb: 2, flexWrap: 'wrap', gap:1, rowGap: 1.5, columnGap: 1.5 }}>
                     {categoryOptions.map((cat) => (
                     <Chip
                         key={cat}
