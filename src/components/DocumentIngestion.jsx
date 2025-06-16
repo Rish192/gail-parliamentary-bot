@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+import axios from 'axios'
 import {
     Box,
     Paper,
@@ -13,6 +14,9 @@ import {
     InputAdornment,
     Chip,
     Stack,
+    Accordion,
+    AccordionSummary,
+    AccordionDetails,
 } from '@mui/material'
 import {
     CloudUpload,
@@ -21,6 +25,7 @@ import {
     Search as SearchIcon,
     FilterList as FilterIcon,
     Add as AddIcon,
+    ExpandMore as ExpandMoreIcon,
 } from '@mui/icons-material'
 import FilterListIcon from '@mui/icons-material/FilterList'
 import AspectRatioIcon from '@mui/icons-material/AspectRatio';
@@ -30,13 +35,24 @@ import FilePresentIcon from '@mui/icons-material/FilePresent'
 const DocumentIngestion = ({ open, onToggle }) => {
     
     const [isWide, setIsWide] = useState(false);
+    const [searchTerm, setSearchTerm] = useState('')
+    const [documentList, setDocumentList] = useState({})
+    const categoryOptions = ['All', 'Lok Sabha', 'Rajya Sabha', 'COPU', 'Standing Committee']
+    const [selectedCategory, setSelectedCategory] = useState('All')
 
-    const documents = [
-        { name: 'New Document 1', date: '03-04-2024' },
-        { name: 'New Document 2', date: '03-04-2024' },
-        { name: 'New Document 3', date: '03-04-2024' },
-        { name: 'New Document 4', date: '03-04-2024' },
-    ]
+    useEffect(() => {
+        async function fetchDocuments() {
+            try {
+                const resp = await axios.get(
+                    `${import.meta.env.VITE_CHAT_API_URL}/list-documents`
+                )
+                setDocumentList(resp.data.document_list || {})
+            } catch (err) {
+                console.error('Error loading documents', err)
+            }
+        }
+        fetchDocuments()
+    }, [])
 
     const categories = ['HR', 'Finance', 'Group 1', 'Group 2']
     return (
@@ -205,11 +221,32 @@ const DocumentIngestion = ({ open, onToggle }) => {
                 flexDirection: 'column',
                 minHeight: 0, 
             }}>
+                <Stack direction="row" spacing={1} sx={{ mb: 2, flexWrap: 'wrap', gap:1, rowGap: 1.5, columnGap: 1.5 }}>
+                    {categoryOptions.map((cat) => (
+                    <Chip
+                        key={cat}
+                        label={cat}
+                        onClick={() => setSelectedCategory(cat)}
+                        variant="filled"
+                        size="small"
+                        sx={{
+                        px: 1,
+                        fontWeight: 500,
+                        color: '#081A33',
+                        borderRadius: '16px',
+                        bgcolor: selectedCategory === cat ? '#edcc09' : '#FFD95C',
+                        '&:hover': { backgroundColor: '#FEC636' },
+                        }}
+                    />
+                    ))}
+                </Stack>
                 <TextField
                     fullWidth
                     variant="outlined"
                     placeholder="Search here..."
                     size="small"
+                    value={searchTerm}
+                    onChange={e => setSearchTerm(e.target.value)}
                     sx={{
                         mb: 2,
                         '& .MuiOutlinedInput-root': {
@@ -306,35 +343,46 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         fontSize: '1rem', fontWeight: 300 }}>
                         Document Name
                     </Typography>
-                    <Typography variant="subtitle2" sx={{ 
-                        color: '#515151', 
-                        fontSize: '1rem', fontWeight: 300, mr: 5 }}>
-                        Last Modified
-                    </Typography>
                 </Box>
 
                 <Box
                 sx={{
                     px: 1,
                     flexGrow: 1,
-                    overflowY: 'auto !important', 
+                    overflowY: 'auto !important',
                     '&::-webkit-scrollbar': { width: '6px' },
                     '&::-webkit-scrollbar-track': { background: 'transparent' },
                     '&::-webkit-scrollbar-thumb': {
-                        backgroundColor: 'rgba(0,0,0,0.2)',
-                        borderRadius: '3px',
-                },
+                    backgroundColor: 'rgba(0,0,0,0.2)',
+                    borderRadius: '3px',
+                    },
                 }}
                 >
-                    <List sx={{ px: 0 }}>
-                        {documents.map((doc, index) => {
-                            const isSelected = index < 2;
-                            return (
+                {/* determine which docs to show */}
+                {(() => {
+                    // flatten all docs if 'All', else pick selected category
+                    const key = selectedCategory === 'All'
+                    ? null
+                    : selectedCategory.toLowerCase()
+                    let docs = []
+                    if (key) {
+                    docs = documentList[key] || []
+                    } else {
+                    docs = Object.values(documentList).flat()
+                    }
+                    // filter by search
+                    return (
+                    <List sx={{ px: 0, mb: 1 }}>
+                        {docs
+                        .filter(name =>
+                            name.toLowerCase().includes(searchTerm.toLowerCase())
+                        )
+                        .map(name => (
                             <ListItem
-                                key={index}
-                                disableGutters
-                                sx={{
-                                bgcolor: isSelected ? '#FFD95C' : '#A9C7FF0D',                                
+                            key={name}
+                            disableGutters
+                            sx={{
+                                bgcolor: '#A9C7FF0D',
                                 borderRadius: 2,
                                 mb: 1,
                                 px: 2,
@@ -342,61 +390,28 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'space-between',
-                                border: isSelected ? 'border: 0.5px solid rgba(255, 255, 255, 0.75)': '0.5px solid #00000033',
-
-                                //boxShadow: isSelected ? 'inset 0 0 0 2px #FFD95C' : 'inset 0 0 0 1px #FFD95C',
+                                border: '0.5px solid #00000033',
+                            }}
+                            >
+                            <Typography
+                                sx={{
+                                fontWeight: 600,
+                                color: '#515151',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis',
                                 }}
                             >
-                                {/* Left: Radio + Document Name */}
-                                <Box sx={{ display: 'flex', alignItems: 'center', flex: 1 }}>
-                                {/* Radio */}
-                                <Box sx={{ mr: 1 }}>
-                                    <Box
-                                    sx={{
-                                        width: 14,
-                                        height: 14,
-                                        borderRadius: '50%',
-                                        border: '2px solid #515151',
-                                        backgroundColor: isSelected ? '#515151' : 'transparent',
-                                    }}
-                                    />
-                                </Box>
-                                {/* Document Name */}
-                                <Typography
-                                    sx={{
-                                    
-                                    fontWeight: 600,
-                                    color: '#515151',
-                                    whiteSpace: 'nowrap',
-                                    overflow: 'hidden',
-                                    textOverflow: 'ellipsis',
-                                    }}
-                                >
-                                    {doc.name}
-                                </Typography>
-                                </Box>
-
-                                {/* Center: Last Modified */}
-                                <Typography
-                                sx={{
-                                    
-                                    fontweight: 300,
-                                    color: '#515151',
-                                    mx: 3,
-                                    whiteSpace: 'nowrap',
-                                }}
-                                >
-                                {doc.date}
-                                </Typography>
-
-                                {/* Right: Delete Icon */}
-                                <IconButton size="small">
+                                {name}
+                            </Typography>
+                            <IconButton size="small">
                                 <Delete sx={{ fontSize: 16, color: '#f08a8a' }} />
-                                </IconButton>
+                            </IconButton>
                             </ListItem>
-                            );
-                        })}
+                        ))}
                     </List>
+                    )
+                })()}
                 </Box>
 
             </Box>
