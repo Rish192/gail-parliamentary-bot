@@ -1560,7 +1560,9 @@ const MainContent = ({
                                                                 } } }}
                                                         sx={{
                                                             fontSize: '10px', width: 30, height: '24px',
-                                                            backgroundColor:'#f5f5f5', borderRadius: '4px'
+                                                            backgroundColor:'#f5f5f5', borderRadius: '4px',
+                                                            display: 'flex', justifyContent: 'center',
+                                                            alignItems: 'center',textAlign: 'center',
                                                         }}>
                                                         {[...Array(31)].map((_, i) => (
                                                             <MenuItem key={i + 1} value={i + 1}>{String(i + 1).padStart(2, '0')}</MenuItem>
@@ -1583,7 +1585,9 @@ const MainContent = ({
                                                                 } } }}
                                                         sx={{
                                                             fontSize: '10px', width: 30, height: '24px',
-                                                            backgroundColor:'#f5f5f5', borderRadius: '4px'
+                                                            backgroundColor:'#f5f5f5', borderRadius: '4px',
+                                                            display: 'flex', justifyContent: 'center',
+                                                            alignItems: 'center',textAlign: 'center',
                                                         }}>
                                                         {[...Array(12)].map((_, i) => (
                                                             <MenuItem key={i + 1} value={i + 1}>{String(i + 1).padStart(2, '0')}</MenuItem>
@@ -1606,7 +1610,9 @@ const MainContent = ({
                                                                 } } }}
                                                         sx={{
                                                             fontSize: '10px', width: 70, height: '24px',
-                                                            backgroundColor:'#f5f5f5', borderRadius: '4px'
+                                                            backgroundColor:'#f5f5f5', borderRadius: '4px',
+                                                            display: 'flex', justifyContent: 'center',
+                                                            alignItems: 'center',textAlign: 'center',
                                                         }}>
                                                         {Array.from({ length: 101 }, (_, i) => 1950 + i).map((year) => (
                                                             <MenuItem key={year} value={year}>{year}</MenuItem>
@@ -1638,7 +1644,9 @@ const MainContent = ({
                                                                 } } }}
                                                         sx={{
                                                             fontSize: '10px', width: 30, height: '24px',
-                                                            backgroundColor:'#f5f5f5', borderRadius: '4px'
+                                                            backgroundColor:'#f5f5f5', borderRadius: '4px',
+                                                            display: 'flex', justifyContent: 'center',
+                                                            alignItems: 'center',textAlign: 'center',
                                                         }}>
                                                         {[...Array(31)].map((_, i) => (
                                                             <MenuItem key={i + 1} value={i + 1}>{String(i + 1).padStart(2, '0')}</MenuItem>
@@ -1660,7 +1668,9 @@ const MainContent = ({
                                                                     }
                                                                 } } }}
                                                         sx={{fontSize: '10px', width: 30, height: '24px',
-                                                            backgroundColor:'#f5f5f5', borderRadius: '4px'
+                                                            backgroundColor:'#f5f5f5', borderRadius: '4px',
+                                                            display: 'flex', justifyContent: 'center',
+                                                            alignItems: 'center',textAlign: 'center',
                                                         }}>
                                                         {[...Array(12)].map((_, i) => (
                                                             <MenuItem key={i + 1} value={i + 1}>{String(i + 1).padStart(2, '0')}</MenuItem>
@@ -1678,12 +1688,16 @@ const MainContent = ({
                                                                     fontSize: '10px',
                                                                     '& .MuiMenuItem-root': {
                                                                         fontSize: '10px',
-                                                                        padding: '4px 8px'
+                                                                        padding: '4px 8px',
                                                                     }
                                                                 } } }}
                                                         sx={{fontSize: '10px', width: 70, height: '24px',
                                                             backgroundColor:'#f5f5f5', borderRadius: '4px',
-                                                            
+                                                            display: 'flex', justifyContent: 'center',
+                                                            alignItems: 'center',textAlign: 'center',
+                                                            '& .MuiSelect-icon':{
+                                                                color: 'red',
+                                                            }
                                                         }}>
                                                         {Array.from({ length: 101 }, (_, i) => 1950 + i).map((year) => (
                                                             <MenuItem key={year} value={year}>{year}</MenuItem>

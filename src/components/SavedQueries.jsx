@@ -38,10 +38,11 @@ import rehypeRaw from 'rehype-raw';
 import jsPDF from 'jspdf'
 
 const SavedQueries = ({ open, onToggle }) => {
-    const categories = ['All', 'HR', 'Finance', 'Procurement']
+    const categories = ['All', 'Pinned', 'Date']
     const [notes, setNotes] = useState([]);
     const [expanded, setExpanded] = useState({});
     const [isWide, setIsWide] = useState(false);
+    const [selectedCategory, setSelectedCategory] = useState('All');
 
     const handleToggle = (key) => {
         setExpanded(prev => ({ ...prev, [key]: !prev[key] }));
@@ -210,10 +211,14 @@ const SavedQueries = ({ open, onToggle }) => {
                 />
 
                 <Stack direction="row" spacing={1} sx={{ mb: -1, flexWrap: 'wrap', gap: 1 }}>
-                    {categories.map((category) => (
-                        <Chip
+                    <Box sx={{
+                        display: 'flex', flexWrap: 'wrap',
+                        gap: 1, flexGrow: 1}}>
+                            {categories.map((category) => (
+                            <Chip
                             key={category}
                             label={category}
+                            onClick={() => setSelectedCategory(category)}
                             variant="filled"
                             size="small"
                             sx={{
@@ -221,18 +226,35 @@ const SavedQueries = ({ open, onToggle }) => {
                                 fontWeight: 500,
                                 color: '#081A33',
                                 borderRadius: '16px',
-                                bgcolor: '#FFD95C',
+                                bgcolor: selectedCategory === category ? '#edcc09' : '#FFD95C',
                                 '&:hover': {
-                                backgroundColor: '#FEC636',
+                                    backgroundColor: '#FEC636',
                                 }
                             }}
-                        />
-                    ))}
+                            />
+                        ))}
+                    </Box>
                 </Stack>
             </Box>
 
             <List sx={{ flexGrow: 1, overflow: 'auto', px: 2, py: 1 }}>
-                {notes.map((note) => (
+                {notes
+                .filter(note => {
+                    if (selectedCategory === 'All') return true;
+                    if (selectedCategory === 'Pinned') return note.pinned;
+                    return true;
+                })
+                .sort((a,b) => {
+                    if (selectedCategory === 'Date') {
+                        const parseDate = (d) => {
+                            const [day, month, year] = d.split('/').map(Number);
+                            return new Date(year, month-1, day);
+                        };
+                        return parseDate(b.date) - parseDate(a.date);
+                    }
+                    return 0;
+                })
+                .map((note) => (
                     <ListItem key={note.key}
                         onClick={() => handleToggle(note.key)}
                         sx={{

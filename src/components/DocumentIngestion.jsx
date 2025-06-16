@@ -153,11 +153,11 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     <CloudUpload sx={{ fontSize: 40, color: '#081A33' }} /> 
                     
                     <Typography variant="caption" display="block" color="#515151"
-                    sx={{ fontWeight: 500, fontSize: '20px'}}>
+                    sx={{ fontWeight: 500, fontSize: 16}}>
                         Choose a file or enter a URL in the box above.
                     </Typography>
                     <Typography variant="caption" display="block" color="#515151"
-                    sx={{ fontWeight: 500, fontSize: '18.04px'}}>
+                    sx={{ fontWeight: 500, fontSize: 16}}>
                         JPEG, PNG, PDF, and MP4 formats, up to 50MB
                     </Typography>
 
@@ -366,7 +366,6 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                     sx={{
                                     
                                     fontWeight: 600,
-                                    fontSize: '1.1rem',
                                     color: '#515151',
                                     whiteSpace: 'nowrap',
                                     overflow: 'hidden',
@@ -382,7 +381,6 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 sx={{
                                     
                                     fontweight: 300,
-                                    fontSize: '1rem',
                                     color: '#515151',
                                     mx: 3,
                                     whiteSpace: 'nowrap',
