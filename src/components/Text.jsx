@@ -15,7 +15,7 @@ import rehypeRaw from 'rehype-raw'
 
 const Text = ({
   onSave, onClose, initialTitle = '',
-  initialContent = '', defaultEditing = false}) => {
+  initialContent = '', placeholder = '', defaultEditing = false}) => {
   const [title, setTitle] = useState(initialTitle)
   const [text, setText] = useState(initialContent)
   const [fontSize, setFontSize] = useState(16)
@@ -270,7 +270,13 @@ const Text = ({
                   scrollbarColor: '#0088d7 transparent',
                   overflowWrap: 'break-word',
                   bgcolor: 'white',
-                  cursor: 'text',                    
+                  cursor: 'text',
+                  '&:empty::before': {
+                    content: `"${placeholder}"`,
+                    color: '#888',
+                    pointerEvents: 'none',
+                    fontStyle: 'italic',
+                  },                    
                 }}>
                 <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>
                   {text}
