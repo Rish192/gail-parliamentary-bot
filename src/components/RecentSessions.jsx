@@ -130,6 +130,7 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                         Reset
                     </MenuItem>
                     <MenuItem
+                        disabled
                         onClick={() => {
                         alert('Export clicked!');
                         handleMenuClose();
@@ -148,12 +149,13 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                         Rename
                     </MenuItem>
                     <MenuItem 
+                        sx={{color: 'red'}}
                         onClick={() => {
                             setDialogSessionId(session.id);
                             setOpenDeleteDialog(true);
                             handleMenuClose();
                         }}>
-                        <Delete sx={{ fontSize: 20, mr: 1 }} />
+                        <Delete sx={{ fontSize: 20, mr: 1}} />
                         Delete
                     </MenuItem>
                     </Menu>
@@ -171,15 +173,70 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
             onClose={() => setOpenResetDialog(false)}
             container={() => document.body}
             BackdropProps={{ sx: { backdropFilter: 'grayscale(0.5) brightness(0.5)' } }}
+            PaperProps={{
+                sx: {
+                borderRadius: 4,
+                width: 500,
+                px: 2,
+                pt: 1,
+                pb: 2,
+                bgcolor: '#F5F7FA',        
+                boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
+                }
+            }}  
         >
-            <DialogTitle>Reset Session</DialogTitle>
-            <DialogContent>
+            <DialogTitle
+                sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 1,
+                textAlign: 'center',
+                justifyContent: 'center',
+                gap: 2,
+                mb: 1,
+                color: '#687382',
+                }}>
+                <History/>Reset Session?
+            </DialogTitle>
+            <DialogContent
+            sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                textAlign: 'center',
+                justifyContent: 'center',
+                color: '#687382',
+                }}>
                 <Typography>Are you sure you want to reset this session?</Typography>
             </DialogContent>
-            <DialogActions>
-                <Button onClick={() => setOpenResetDialog(false)}>Cancel</Button>
+            <DialogActions 
+            sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                textAlign: 'center',
+                justifyContent: 'center',
+                }}>
+                <Button 
+                sx={{
+                    color: '#687382',
+                    width: 200,
+                    borderRadius: 999,
+                }}
+                onClick={() => setOpenResetDialog(false)}>Cancel</Button>
                 <Button
                 variant="contained"
+                sx={{
+                    backgroundColor: '#0088d7',
+                    py: 1,
+                    width: 200,
+                    borderRadius: 999,
+                    color: '#fff',
+                    '&:hover': {
+                    backgroundColor: '#0072b1',
+                    }
+                }}
                 onClick={() => {
                     onReset(dialogSessionId);
                     setOpenResetDialog(false);
@@ -196,20 +253,70 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
             onClose={() => setOpenDeleteDialog(false)}
             container={() => document.body}
             BackdropProps={{ sx: { backdropFilter: 'grayscale(0.5) brightness(0.5)' } }}
+            PaperProps={{
+                sx: {
+                borderRadius: 2,
+                width: 500,
+                px: 2,
+                pt: 1,
+                pb: 2,
+                bgcolor: '#F5F7FA',        // or whatever light grey
+                boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
+                }
+            }}  
             >
             <DialogTitle
-            sx= {{
-                color: '',
+            sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 1,
+                textAlign: 'center',
+                justifyContent: 'center',
+                gap: 2,
+                pb: 1,
+                mb: 1,
+                color: '#687382',
             }}>
-                Delete Session</DialogTitle>
-            <DialogContent>
+                <Delete/> Delete Session?</DialogTitle>
+            <DialogContent
+            sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                textAlign: 'center',
+                justifyContent: 'center',
+                color: '#687382',
+                }}>
                 <Typography>Are you sure you want to delete this session?</Typography>
             </DialogContent>
-            <DialogActions>
-                <Button onClick={() => setOpenDeleteDialog(false)}>Cancel</Button>
+            <DialogActions
+            sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                textAlign: 'center',
+                justifyContent: 'center',
+                }}>
+                <Button 
+                    sx={{
+                    color: '#687382',
+                    width: 200,
+                    borderRadius: 999,
+                    }}
+                    onClick={() => setOpenDeleteDialog(false)}>Cancel</Button>
                 <Button
                 variant="contained"
-                color="error"
+                sx={{
+                    backgroundColor: '#0088d7',
+                    py: 1,
+                    width: 200,
+                    borderRadius: 999,
+                    color: '#fff',
+                    '&:hover': {
+                    backgroundColor: '#0072b1',
+                    }
+                }}
                 onClick={() => {
                     onDelete(dialogSessionId);
                     setOpenDeleteDialog(false);
@@ -226,8 +333,33 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
             onClose={() => setOpenRenameDialog(false)}
             container={() => document.body}
             BackdropProps={{ sx: { backdropFilter: 'grayscale(0.5) brightness(0.5)' } }}
+            PaperProps={{
+                sx: {
+                borderRadius: 2,
+                width: 500,
+                px: 2,
+                pt: 1,
+                pb: 2,
+                bgcolor: '#F5F7FA',        // or whatever light grey
+                boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
+                }
+            }}  
             >
-            <DialogTitle>Rename Session</DialogTitle>
+            <DialogTitle
+            sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 1,
+                textAlign: 'center',
+                justifyContent: 'center',
+                gap: 2,
+                pb: 1,
+                mb: 1,
+                color: '#687382',
+                }}>
+                <Edit/>Rename Session?
+            </DialogTitle>
             <DialogContent>
                 <TextField
                 autoFocus
@@ -236,12 +368,45 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                 fullWidth
                 value={renameValue}
                 onChange={e => setRenameValue(e.target.value)}
+                InputLabelProps={{
+                    sx: {
+                    color: '#0088d7',        // your desired color
+                    fontWeight: 500,
+                    fontSize: '0.95rem',
+                    '&.Mui-focused': {
+                        color: '#0072b1',     // color when label is focused
+                    }
+                    }
+                }}
                 />
             </DialogContent>
-            <DialogActions>
-                <Button onClick={() => setOpenRenameDialog(false)}>Cancel</Button>
+            <DialogActions
+            sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                textAlign: 'center',
+                justifyContent: 'center',
+                }}>
+                <Button 
+                sx={{
+                    color: '#687382',
+                    width: 200,
+                    borderRadius: 999,
+                }}
+                onClick={() => setOpenRenameDialog(false)}>Cancel</Button>
                 <Button
                 variant="contained"
+                sx={{
+                    backgroundColor: '#0088d7',
+                    color: '#fff',
+                    py: 1,
+                    width: 200,
+                    borderRadius: 999,
+                    '&:hover': {
+                    backgroundColor: '#0072b1',
+                    }
+                }}
                 onClick={() => {
                     onRename(dialogSessionId, renameValue);
                     setOpenRenameDialog(false);
