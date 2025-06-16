@@ -29,6 +29,9 @@ import {
     AutoFixHigh,
 } from '@mui/icons-material'
 
+import { v4 as uuidv4 } from 'uuid'
+
+
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 
 import { useState, useEffect, useRef  } from 'react'
@@ -48,7 +51,7 @@ import expandIcon   from '../assets/expand.png'
 import fullscreenIcon from '../assets/full.png'
 import AspectRatioIcon from '@mui/icons-material/AspectRatio'
 
-const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, dimFormulate, setLayoutMode, originalQuery  }) => {
+const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, dimFormulate, setLayoutMode, originalQuery,userId  }) => {
 
     const [message, setMessage] = useState('')
     const [messages, setMessages] = useState([])
@@ -89,6 +92,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
             const resp = await axios.post(`${BASE_URL}/draft-response`, {
                 query,
                 draft_response_bool: true,
+                user_id: userId,
             });
             const draftedText = resp.data?.results || "Couldn't generate a draft.";
             // push the AI draft
@@ -228,6 +232,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
         const resp = await axios.post(`${BASE_URL}/draft-response`, {
             query: originalQuery,
             draft_response_bool: true,
+            user_id: userId,
         });
         const draftedText = resp.data?.results || "Couldn't generate a draft.";
 
@@ -300,7 +305,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
         sx={{
         width:
         layoutMode === 'fullscreenFormulate'
-            ? (leftOpen ? 1435 : `calc(100vw - 6vw)`)
+            ? (leftOpen ? 1420 : `calc(100vw - 6vw)`)
             : layoutMode === 'fullscreenMain'
                 ? 0
                 : layoutMode === 'collapse'
@@ -496,7 +501,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                 px: { xs: 1, sm: 1, md: 1, lg: 1 },
                 py: 1,
                 ml:2,
-                width: '100%',
+                width: '95%',
                 '&::-webkit-scrollbar': {
                     width: '4px',
                 },

@@ -50,6 +50,7 @@ import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import SpeedIcon from '@mui/icons-material/Speed';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 import EditNoteIcon from '@mui/icons-material/EditNote';
+import CloseFullscreenIcon from '@mui/icons-material/CloseFullscreen'
 
 import Linkify from 'react-linkify'
 
@@ -60,6 +61,8 @@ import rehypeRaw from 'rehype-raw';
 import jsPDF from 'jspdf'
 import html2canvas from 'html2canvas'
 import { MenuType } from '../constants/menuTypes'
+
+import { v4 as uuidv4 } from 'uuid'
 
 import fullscreenIcon from '../assets/full.png'
 //import collapseIcon from '../assets/collapse.png'
@@ -74,7 +77,8 @@ const MainContent = ({
     messages, setMessages, 
     layoutMode, setLayoutMode,
     showNotepad,  onNotepadToggle,
-    dimMainContent 
+    dimMainContent,
+    userId, 
     }) => {
     const messageRefs = useRef({})
     const [message, setMessage] = useState('')
@@ -242,9 +246,9 @@ const MainContent = ({
             `<span style="font-size: 0.75rem;">Subject: ${subject}</span>`,
             `<span style="font-size: 0.75rem;">Document Name: ${document_name}</span>`,
             ``,
-            `**ANSWER:** ${answer}`,
+            `**Answer:** ${answer}`,
             ``,
-            `**REFERENCES:**`,
+            `**References:**`,
             document_link ? `<span style="font-size: 0.75rem;">Document Link: [View Document](${document_link})</span>` : '',
             document_formattype ? `<span style="font-size: 0.75rem;">Document Format Type: ${document_formattype}</span>` : '',
         ].join('  \n')
@@ -300,6 +304,7 @@ const MainContent = ({
         const resp = await axios.post(`${BASE_URL}/draft-response`, {
             query: originalQuery,
             draft_response_bool: true,
+            user_id: userId,
         });
         const draftedText = resp.data?.results || "Couldn't generate a draft.";
 
@@ -643,27 +648,33 @@ const MainContent = ({
                     )} */}
                     {/* Fullscreen toggle only */}
                 <IconButton
-                    size="small"
-                    onClick={() => {
-                        if (layoutMode === 'fullscreenMain') {
-                            // exit fullscreen back to formulate view
-                            setLayoutMode('expand');
-                            onMenuClick(MenuType.FORMULATE);
-                        } else {
-                            setLayoutMode('fullscreenMain');
-                        }
-                    }}
-                    sx={{
-                        color: '#081A33',
-                        borderRadius: 1,
-                    }}
-                >
-                    <img src={fullscreenIcon} alt="Fullscreen" 
-                        style={{
-                            width: 20,
-                            height: 20,
-                            }} />
-                </IconButton>
+  size="small"
+  onClick={() => {
+    if (layoutMode === 'fullscreenMain') {
+      setLayoutMode('expand')
+      onMenuClick(MenuType.FORMULATE)
+    } else {
+      setLayoutMode('fullscreenMain')
+    }
+  }}
+  sx={{
+    color: '#081A33',
+    borderRadius: 1,
+  }}
+>
+  {layoutMode === 'fullscreenMain' ? (
+    <CloseFullscreenIcon sx={{ width: 20, height: 20 }} />
+  ) : (
+    <img
+      src={fullscreenIcon}
+      alt="Fullscreen"
+      style={{
+        width: 20,
+        height: 20,
+      }}
+    />
+  )}
+</IconButton>
                     {/* <IconButton
                         size="small"
                         onClick={toggleLayoutIcons}
