@@ -42,7 +42,7 @@ const menuItems = [
     { text: 'New Session', icon: <DifferenceIcon />, type: 'NEW_SESSION' },
     { text: 'Saved Notes', icon: <Note />, type: MenuType.SAVED_NOTES, disabled: '' },
     { text: 'Doc Management', icon: <FilePresentIcon />, type: MenuType.DOCUMENT_INGESTION, disabled: '' },
-    { text: 'FAQs', icon: <QuestionAnswer />, type: MenuType.FAQS, disabled: true },
+    { text: 'FAQs', icon: <QuestionAnswer />, type: MenuType.FAQS, disabled: '' },
     { text: 'Saved Queries', icon: <GetApp />, type: MenuType.SAVED_QUERIES, disabled: '' },
 ]
 
