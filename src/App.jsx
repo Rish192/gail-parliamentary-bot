@@ -1,4 +1,4 @@
-import { useState} from 'react'
+import { useEffect, useState } from 'react'
 import {
   Box,
   CssBaseline,
@@ -25,7 +25,7 @@ import SessionLog from './components/SessionLog'
 import Formulate from './components/Formulate'
 import { MenuType } from './constants/menuTypes'
 import Text from './components/Text'
-
+import LoadingScreen from './components/LoadingScreen'
 import { v4 as uuidv4 } from 'uuid'
 
 const darkTheme = createTheme({
@@ -283,6 +283,15 @@ function App() {
     setRightSidebarOpen(true)
   }
 
+  const [appLoading, setAppLoading] = useState(true);
+  useEffect(() => {
+    const timer = setTimeout(() => setAppLoading(false), 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (appLoading) {
+    return <LoadingScreen />;
+  }
 
   return (
     <ThemeProvider theme={darkTheme}>
@@ -291,7 +300,8 @@ function App() {
       {/*Notepad* */}
       {showNotepad && (<Text
       initialTitle={selectedNote?.title || 'Note'}
-      initialContent={selectedNote?.content || 'Type content here'}
+      initialContent={selectedNote?.content || ''}
+      placeholder="Type content here"
       defaultEditing = {false}
       onSave={handleSaveNote}
       onClose={() => {
