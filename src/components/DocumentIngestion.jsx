@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect,  useRef } from 'react'
 import axios from 'axios'
 import {
     Box,
@@ -17,6 +17,7 @@ import {
     Accordion,
     AccordionSummary,
     AccordionDetails,
+    MenuItem,
 } from '@mui/material'
 import {
     CloudUpload,
@@ -39,6 +40,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
     const [documentList, setDocumentList] = useState({})
     const categoryOptions = ['All', 'Lok Sabha', 'Rajya Sabha', 'COPU', 'Standing Committee']
     const [selectedCategory, setSelectedCategory] = useState('All')
+    const [uploadSource,   setUploadSource]   = useState('Lok Sabha')
+    const fileInputRef = useRef(null)
 
     useEffect(() => {
         async function fetchDocuments() {
@@ -53,6 +56,51 @@ const DocumentIngestion = ({ open, onToggle }) => {
         }
         fetchDocuments()
     }, [])
+
+    const handleDeleteDoc = async (docName) => {
+    try {
+        await axios.post(
+        `${import.meta.env.VITE_CHAT_API_URL}/deactivate-documents`,
+        { document_names: [docName] }
+        );
+        // reload the list after successful “deactivation”
+        fetchDocuments();
+    } catch (error) {
+        console.error('Error deactivating document', error);
+    }
+    };
+
+    const fetchDocuments = async () => {
+    try {
+        const { data } = await axios.get(`${import.meta.env.VITE_CHAT_API_URL}/list-documents`)
+        setDocumentList(data.document_list || {})
+    } catch (err) {
+            console.error('Error loading documents', err)
+        }
+    }
+
+    useEffect(() => {
+        fetchDocuments()
+    }, [])
+
+    const handleUploadFiles = async (e) => {
+        const files = Array.from(e.target.files)
+        const formData = new FormData()
+        files.forEach(f => formData.append('files', f))
+        formData.append('source', uploadSource)
+        try {
+        await axios.post(
+            `${import.meta.env.VITE_CHAT_API_URL}/upload-docs`,
+            formData,
+            { headers: { 'Content-Type': 'multipart/form-data' } }
+        )
+        fetchDocuments()
+        } catch (err) {
+        console.error('Error uploading files', err)
+        } finally {
+        e.target.value = null
+        }
+    }
 
     const categories = ['HR', 'Finance', 'Group 1', 'Group 2']
     return (
@@ -118,38 +166,6 @@ const DocumentIngestion = ({ open, onToggle }) => {
                 </Box>
                 <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
 
-                <Box sx={{ mb: 2 }}>
-                    <Typography variant="subtitle2" sx={{ mb: 1, color: '#C4C4C4' }}>
-                        URL
-                    </Typography>
-                    <TextField
-                        fullWidth
-                        variant="outlined"
-                        placeholder=""
-                        size="small"
-                        sx={{
-                            mb: 1,
-                            '& .MuiOutlinedInput-root': {
-                                bgcolor: '#0088D614',
-                                boxShadow: '0px 2px 8px #76767640',   //later
-                                color: '#515151',
-                                '& fieldset': {
-                                    borderColor: 'transparent', 
-                                },
-                                '&:hover fieldset': {
-                                    borderColor: 'transparent', 
-                                },
-                                '&.Mui-focused fieldset': {
-                                    borderColor: '#515151', 
-                                },
-                            },
-                        }}
-                    />
-                    <Typography variant="body2" sx={{ textAlign: 'center', color: '#C4C4C4', my: 0.5, mb: -1 }}>
-                        OR
-                    </Typography>
-                </Box>
-
                 <Box
                     sx={{
                         border: 'none',
@@ -166,19 +182,90 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         gap: 1,
                     }}
                     >
+                    {/* --- CATEGORY DROPDOWN FOR UPLOAD --- */}
+                    <TextField
+                    select
+                    label="Source"
+                    value={uploadSource}
+                    onChange={e => setUploadSource(e.target.value)}
+                    size="small"
+                    sx={{
+                        mb: 1,
+                        width: 200,
+                        '& label': {
+                        color: '#081A33', // Label color
+                        fontWeight: 500,
+                        },
+                        '& label.Mui-focused': {
+                        color: '#081A33', // Focused label color
+                        },
+                        '& .MuiOutlinedInput-root': {
+                        bgcolor: '#fff', // Background of dropdown
+                        borderRadius: 2,
+                        '& fieldset': {
+                            borderColor: '#FFD95C', // Default border
+                        },
+                        '&:hover fieldset': {
+                            borderColor: '#FEC636', // Hover border
+                        },
+                        '&.Mui-focused fieldset': {
+                            borderColor: '#EDCC09', // Focus border
+                        },
+                        '& .MuiSelect-icon': {
+                            color: '#081A33', // your desired icon color
+                        },
+                        },
+                    }}
+                    SelectProps={{
+                        MenuProps: {
+                        PaperProps: {
+                            sx: {
+                            bgcolor: '#FFFBEF', // Dropdown menu background
+                            color: '#081A33',   // Text color
+                            '& .MuiMenuItem-root:hover': {
+                                bgcolor: '#FFD95C', // Hover effect on items
+                            },
+                            '& .Mui-selected': {
+                                bgcolor: '#FFD95C !important', // Selected item background
+                                fontWeight: 600,
+                            },
+                            }
+                        }
+                        }
+                    }}
+                    >
+                    {categoryOptions.slice(1).map(cat => (
+                        <MenuItem
+                        key={cat}
+                        value={cat.toLowerCase().replace(/ /g,'_')}
+                        >
+                        {cat}
+                        </MenuItem>
+                    ))}
+                    </TextField>
+                    {/* hidden file input + upload handler */}
+                    <input
+                    type="file"
+                    multiple
+                    hidden
+                    ref={fileInputRef}
+                    onChange={handleUploadFiles}
+                    />
+
                     <CloudUpload sx={{ fontSize: 40, color: '#081A33' }} /> 
                     
                     <Typography variant="caption" display="block" color="#515151"
                     sx={{ fontWeight: 500, fontSize: 16}}>
-                        Choose a file or enter a URL in the box above.
+                        Choose a file
                     </Typography>
                     <Typography variant="caption" display="block" color="#515151"
                     sx={{ fontWeight: 500, fontSize: 16}}>
-                        JPEG, PNG, PDF, and MP4 formats, up to 50MB
+                        DOCX format, up to 50MB
                     </Typography>
-
+                    
                     <Button
                         variant="contained"
+                        onClick={() => fileInputRef.current.click()}
                         sx={{
                         borderRadius: 2,
                         bgcolor: '#FFD95C',
@@ -404,7 +491,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             >
                                 {name}
                             </Typography>
-                            <IconButton size="small">
+                            <IconButton size="small"
+                            onClick={() => handleDeleteDoc(name)}>
                                 <Delete sx={{ fontSize: 16, color: '#f08a8a' }} />
                             </IconButton>
                             </ListItem>
