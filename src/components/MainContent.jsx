@@ -524,18 +524,27 @@ const MainContent = ({
                 >
                 {/* Left title */}
                 <Box>
+                    <Typography variant="subtitle1" 
+                    sx={{ fontWeight: 600, fontSize: 16, color: '#081A33'}}>
+                        Parliamentary Queries
+                    </Typography>
+                </Box>
+
+                {/* Center: Search Box */}
+                <Box>
                     {(() => {
                     const current = sessions.find(s => s.id === activeSessionID);
                     return (
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600, color: '#081A33' }}>
+                    <Typography variant="subtitle1" 
+                    sx={{ fontWeight: 600, color: '#081A33',
+                        mx: 3, textAlign: 'center', flex: 1
+                     }}>
                         {current ? current.name : ''}
                     </Typography>
                     )
                 })()}
                 </Box>
-
-                {/* Center: Search Box */}
-                <Typography
+                {/* <Typography
                     variant="subtitle2"
                     sx={{
                         fontWeight: 600,
@@ -547,7 +556,7 @@ const MainContent = ({
                     }}
                     >
                     Parliamentary Queries
-                </Typography>
+                </Typography> */}
                 <TextField
                     placeholder="Search here..."
                     variant="outlined"
@@ -648,33 +657,33 @@ const MainContent = ({
                     )} */}
                     {/* Fullscreen toggle only */}
                 <IconButton
-  size="small"
-  onClick={() => {
-    if (layoutMode === 'fullscreenMain') {
-      setLayoutMode('expand')
-      onMenuClick(MenuType.FORMULATE)
-    } else {
-      setLayoutMode('fullscreenMain')
-    }
-  }}
-  sx={{
-    color: '#081A33',
-    borderRadius: 1,
-  }}
->
-  {layoutMode === 'fullscreenMain' ? (
-    <CloseFullscreenIcon sx={{ width: 20, height: 20 }} />
-  ) : (
-    <img
-      src={fullscreenIcon}
-      alt="Fullscreen"
-      style={{
-        width: 20,
-        height: 20,
-      }}
-    />
-  )}
-</IconButton>
+                size="small"
+                onClick={() => {
+                    if (layoutMode === 'fullscreenMain') {
+                    setLayoutMode('expand')
+                    onMenuClick(MenuType.FORMULATE)
+                    } else {
+                    setLayoutMode('fullscreenMain')
+                    }
+                }}
+                sx={{
+                    color: '#081A33',
+                    borderRadius: 1,
+                }}
+                >
+                {layoutMode === 'fullscreenMain' ? (
+                    <CloseFullscreenIcon sx={{ width: 20, height: 20 }} />
+                ) : (
+                    <img
+                    src={fullscreenIcon}
+                    alt="Fullscreen"
+                    style={{
+                        width: 20,
+                        height: 20,
+                    }}
+                    />
+                )}
+                </IconButton>
                     {/* <IconButton
                         size="small"
                         onClick={toggleLayoutIcons}
