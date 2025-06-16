@@ -121,6 +121,9 @@ const Text = ({
               <IconButton onClick={() => setIsEditing(true)} sx={{ ml: 'auto' }}>
                 <EditIcon sx={{ color: 'black' }} />
               </IconButton>
+              <IconButton onClick={onClose}>
+                <CancelIcon sx={{ color: 'black' }} />
+              </IconButton>
             </Box>
             <Box
               sx={{

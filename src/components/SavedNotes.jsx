@@ -252,7 +252,7 @@ const SavedNotes = ({
                             />
                         ))}
                     </Box>
-                    <Tooltip title="Add Note" arrow>
+                    {/* <Tooltip title="Add Note" arrow>
                         <IconButton
                         size="small"
                         onClick={onNotepadToggle}
@@ -272,7 +272,7 @@ const SavedNotes = ({
                         <EditNoteIcon
                         sx={{ fontSize: 18 }} />
                         </IconButton>
-                    </Tooltip>
+                    </Tooltip> */}
                 </Stack>
 
             </Box>
@@ -310,7 +310,8 @@ const SavedNotes = ({
                                 <PushPinIcon 
                                 sx={{ fontSize: '1rem', stroke: '#000',
                                     fill: note.pinned ? '#000' : 'none',
-                                    strokeWidth: 1.5,}} />
+                                    strokeWidth: 1.5,
+                                    transition: 'all 0.2s ease'}} />
                             </IconButton>
                         </Box>
                         <Box sx={{ position: 'absolute', top: 8, right: 16 }}>
