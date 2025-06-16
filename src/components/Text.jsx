@@ -118,10 +118,11 @@ const Text = ({
               <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
                 {title || 'GAIL Notepad'}
               </Typography>
-              <IconButton onClick={() => setIsEditing(true)} sx={{ ml: 'auto' }}>
+              {/* <IconButton onClick={() => setIsEditing(true)} sx={{ ml: 'auto' }}>
                 <EditIcon sx={{ color: 'black' }} />
-              </IconButton>
-              <IconButton onClick={onClose}>
+              </IconButton> */}
+              <IconButton sx={{ml: 'auto'}}
+              onClick={onClose}>
                 <CancelIcon sx={{ color: 'black' }} />
               </IconButton>
             </Box>
@@ -183,10 +184,11 @@ const Text = ({
                 }}
                 sx={{ width: 200 }}
               />
-              <IconButton sx={{ ml: 'auto', mr: 1 }} disabled>
+              {/* <IconButton sx={{ ml: 'auto', mr: 1 }} disabled>
                 <EditIcon sx={{ color: 'gray' }} />
-              </IconButton>
-              <IconButton onClick={() => setIsMaximized(m => !m)}>
+              </IconButton> */}
+              <IconButton sx={{ml: 'auto'}}
+              onClick={() => setIsMaximized(m => !m)}>
                 {isMaximized
                   ? <CloseFullscreenIcon sx={{ color: 'black' }} />
                   : <AspectRatioIcon sx={{ color: 'black' }} />}
