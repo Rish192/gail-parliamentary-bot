@@ -177,6 +177,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     onChange={e => setUploadSource(e.target.value)}
                     size="small"
                     sx={{
+                        mt: 2,
                         mb: 2,
                         width: '100%',
                         '& label': {
@@ -306,13 +307,13 @@ const DocumentIngestion = ({ open, onToggle }) => {
             <Box
             sx={{
                 p: 2,
-                mt: -1,
+                mt: -2,
                 flexGrow: 1,
                 display: 'flex',
                 flexDirection: 'column',
                 minHeight: 0, 
             }}>
-                <Stack direction="row" spacing={0} sx={{ mb: 2, flexWrap: 'wrap', gap:1, rowGap: 1.5, columnGap: 1.5 }}>
+                <Stack direction="row" spacing={0} sx={{ mb: 2, flexWrap: 'wrap', gap:1, rowGap: 1.5, columnGap: 0.5 }}>
                     {categoryOptions.map((cat) => (
                     <Chip
                         key={cat}
@@ -321,7 +322,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         variant="filled"
                         size="small"
                         sx={{
-                        px: 1,
+                        px: 0.5,
                         fontWeight: 500,
                         color: '#081A33',
                         borderRadius: '16px',
