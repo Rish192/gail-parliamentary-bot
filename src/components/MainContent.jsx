@@ -1008,7 +1008,15 @@ const MainContent = ({
                                                             key={i}
                                                             sx={{ fontSize: '0.875rem', color: '#303366' }}
                                                             >
-                                                            {src.document} (page {src.page})
+                                                            <a
+                                                                href={src.url || src.document_link}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                style={{ color: '#003366', textDecoration: 'underline' }}
+                                                                >
+                                                                View Document {i + 1}
+                                                            </a>
+                                                            {src.page != null && ` (page ${src.page})`}
                                                             </Box>
                                                         ))}
                                                         </Box>
