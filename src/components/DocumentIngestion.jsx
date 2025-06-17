@@ -159,24 +159,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
 
                 </Box>
                 <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
-
-                <Box
-                    sx={{
-                        border: 'none',
-                        borderColor: 'primary.main',
-                        borderRadius: 2,
-                        p: 2,
-                        textAlign: 'center',
-                        mb: 1,
-                        bgcolor: '#FFD95C1A',   //later
-                        boxShadow: '0px 2px 8px #76767640',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        gap: 1,
-                    }}
-                    >
-                    {/* --- CATEGORY DROPDOWN FOR UPLOAD --- */}
+                
+                                    {/* --- CATEGORY DROPDOWN FOR UPLOAD --- */}
                     <TextField
                     select
                     label="Source"
@@ -184,8 +168,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     onChange={e => setUploadSource(e.target.value)}
                     size="small"
                     sx={{
-                        mb: 1,
-                        width: 200,
+                        mb: 2,
+                        width: '100%',
                         '& label': {
                         color: '#081A33', // Label color
                         fontWeight: 500,
@@ -237,6 +221,23 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         </MenuItem>
                     ))}
                     </TextField>
+
+                <Box
+                    sx={{
+                        border: 'none',
+                        borderColor: 'primary.main',
+                        borderRadius: 2,
+                        p: 2,
+                        textAlign: 'center',
+                        mb: 1,
+                        bgcolor: '#FFD95C1A',   //later
+                        boxShadow: '0px 2px 8px #76767640',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        gap: 1,
+                    }}
+                    >
                     {/* hidden file input + upload handler */}
                     <input
                     type="file"
