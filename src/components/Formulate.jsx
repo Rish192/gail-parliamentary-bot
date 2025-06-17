@@ -768,40 +768,36 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                         {formatResponse(content)}
                                     </ReactMarkdown>
                                     {msg.content.sources?.length > 0 && (
-                                        <Box sx={{ mt: 1 }}>
-                                            <Typography
-                                                variant="caption"
-                                                sx={{ fontWeight: 500, color: '#515151' }}
-                                            >
-                                                Sources:
-                                            </Typography>
-                                            <Box
-                                                component="ul"
-                                                sx={{ pl: 2, mt: 0.5, mb: 1, '& li': { mb: 0.25 } }}
-                                            >
-                                                
-{msg.content.sources?.length > 0 && (
-  <Box sx={{ mt: 2, pl: 2 }}>
-    {msg.content.sources.map((src, i) => (
-        <Typography component="div" key={i} sx={{ fontSize: '0.9rem', mb: 0.5 }}>
-    <a
-     href={src.document}
-      target="_blank"
-      rel="noopener noreferrer"
-      style={{ color: '#003366', textDecoration: 'underline' }}
-    >
-      {`View Document ${i + 1}`}
-    </a>
-    {src.page != null && ` (Page ${src.page})`}
-  </Typography>
-    ))}
+  <Box sx={{ mt: 1 }}>
+    <Typography variant="caption" sx={{ fontWeight: 500, color: '#515151' }}>
+      Sources:
+    </Typography>
+    <Box component="ul" sx={{ pl: 2, mt: 0.5, mb: 1, '& li': { mb: 0.5, fontSize: '0.9rem' } }}>
+      {msg.content.sources.map((src, i) => {
+        // build a link that jumps to the given page if available
+        const href = src.page != null
+          ? `${src.document}#page=${src.page}`
+          : src.document;
+
+        return (
+          <li key={i}>
+            <Link
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              underline="hover"
+              sx={{ color: '#003366' }}
+            >
+              {`View Document ${i + 1}`}
+              {src.page != null && ` (Page ${src.page})`}
+            </Link>
+          </li>
+        )
+      })}
+    </Box>
   </Box>
 )}
 
-
-                                            </Box>
-                                        </Box>
-                                    )}
                                     {msg.needsDraft && (
                                         <Box sx={{ mt: 1, display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
                                             <Button
