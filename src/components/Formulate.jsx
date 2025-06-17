@@ -818,6 +818,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                             <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                                             {/* Left: Flag & Volume */}
                                             <Box sx={{ display: 'flex', gap: 1 }}>
+                                                <Tooltip title="Copy" arrow>
                                                 <IconButton
                                                     size="small"
                                                     onClick={() => handleCopy(answerText, referencePage)}
@@ -825,6 +826,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                 >
                                                     <ContentCopy sx={{ fontSize: 16 }} />
                                                 </IconButton>
+                                                </Tooltip>
+                                                <Tooltip title="Download" arrow>
                                                 <IconButton
                                                     size="small"
                                                     sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}
@@ -847,17 +850,22 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                 >
                                                     <Download sx={{ fontSize: 16 }} />
                                                 </IconButton>
+                                                </Tooltip>
                                             </Box>
                                             {/* Right Icons*/}
                                             <Box sx={{ display: 'flex', gap: 1 }}>
+                                                <Tooltip title="Bookmark" arrow>
                                                 <IconButton size="small" 
                                                 sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}
                                                 >
                                                     <BookmarkBorderIcon sx={{ fontSize: 16 }} />
                                                 </IconButton>
+                                                </Tooltip>
+                                                <Tooltip title="Speaker" arrow>
                                                 <IconButton size="small" sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}>
                                                     <VolumeUp sx={{ fontSize: 16 }} />
                                                 </IconButton>
+                                                </Tooltip>
                                             </Box>
                                         </Box>
                                         ))}
