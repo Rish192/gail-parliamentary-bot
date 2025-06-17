@@ -20,6 +20,7 @@ import {
     FormControl,
     InputLabel,
     Tooltip,
+    Link,
 } from '@mui/material'
 import {
     Send,
@@ -1002,15 +1003,21 @@ const MainContent = ({
                                                         Sources:
                                                         </Typography>
                                                         <Box component="ul" sx={{ pl: 2, mt: 0.5, mb: 1, '& li': { mb: 0.25 } }}>
-                                                        {content.sources.map((src, i) => (
-                                                            <Box
-                                                            component="li"
-                                                            key={i}
-                                                            sx={{ fontSize: '0.875rem', color: '#303366' }}
-                                                            >
-                                                            {src.document} (page {src.page})
+                                                            {referencePage?.document && (
+                                                            <Box sx={{ mt: 2, pl: 2 }}>
+                                                                <Typography component="div" sx={{ fontSize: '0.9rem', mb: 1 }}>
+                                                                <a
+                                                                    href={referencePage.document}
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    style={{ color: '#003366', textDecoration: 'underline' }}
+                                                                >
+                                                                    {referencePage.document}
+                                                                </a>
+                                                                {referencePage.page != null && ` (page ${referencePage.page})`}
+                                                                </Typography>
                                                             </Box>
-                                                        ))}
+                                                            )}
                                                         </Box>
                                                     </Box>
                                                     )}
