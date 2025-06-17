@@ -1003,25 +1003,21 @@ const MainContent = ({
                                                         Sources:
                                                         </Typography>
                                                         <Box component="ul" sx={{ pl: 2, mt: 0.5, mb: 1, '& li': { mb: 0.25 } }}>
-                                                        {referencePage?.document_link && (
-  <Box sx={{ mt: 1, pl: 2 }}>
-    <Link
-      href={referencePage.document_link}
-      target="_blank"
-      rel="noopener noreferrer"
-      underline="hover"
-      sx={{
-        fontSize: '0.875rem',
-        color: '#003366',
-        cursor: 'pointer'
-      }}
-    >
-      View Document {index + 1}
-    </Link>
-    {referencePage.page != null && ` (page ${referencePage.page})`}
- </Box>
-)}
-
+                                                            {referencePage?.document && (
+                                                            <Box sx={{ mt: 2, pl: 2 }}>
+                                                                <Typography component="div" sx={{ fontSize: '0.9rem', mb: 1 }}>
+                                                                <a
+                                                                    href={referencePage.document}
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    style={{ color: '#003366', textDecoration: 'underline' }}
+                                                                >
+                                                                    {referencePage.document}
+                                                                </a>
+                                                                {referencePage.page != null && ` (page ${referencePage.page})`}
+                                                                </Typography>
+                                                            </Box>
+                                                            )}
                                                         </Box>
                                                     </Box>
                                                     )}
