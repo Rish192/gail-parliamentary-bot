@@ -772,17 +772,26 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
     <Typography variant="caption" sx={{ fontWeight: 500, color: '#515151' }}>
       Sources:
     </Typography>
-    <Box component="ul" sx={{ pl: 2, mt: 0.5, mb: 1, '& li': { mb: 0.5, fontSize: '0.9rem' } }}>
+    <Box
+      component="ul"
+      sx={{
+        pl: 2,
+        mt: 0.5,
+        mb: 1,
+        '& li': { mb: 0.5, fontSize: '0.9rem' }
+     }}
+    >
       {msg.content.sources.map((src, i) => {
-        // build a link that jumps to the given page if available
+        // strip query params, then append #page= if available
+        const base = src.document.split('?')[0];
         const href = src.page != null
-          ? `${src.document}#page=${src.page}`
-          : src.document;
+          ? `${base}#page=${src.page}`
+          : base;
 
         return (
           <li key={i}>
             <Link
-              href={href}
+            href={href}
               target="_blank"
               rel="noopener noreferrer"
               underline="hover"
@@ -792,12 +801,11 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
               {src.page != null && ` (Page ${src.page})`}
             </Link>
           </li>
-        )
+        );
       })}
     </Box>
   </Box>
 )}
-
                                     {msg.needsDraft && (
                                         <Box sx={{ mt: 1, display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
                                             <Button
