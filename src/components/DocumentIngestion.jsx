@@ -42,20 +42,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
     const [selectedCategory, setSelectedCategory] = useState('All')
     const [uploadSource,   setUploadSource]   = useState('Lok Sabha')
     const fileInputRef = useRef(null)
-
-    useEffect(() => {
-        async function fetchDocuments() {
-            try {
-                const resp = await axios.get(
-                    `${import.meta.env.VITE_CHAT_API_URL}/list-documents`
-                )
-                setDocumentList(resp.data.document_list || {})
-            } catch (err) {
-                console.error('Error loading documents', err)
-            }
-        }
-        fetchDocuments()
-    }, [])
+    
 
     const handleDeleteDoc = async (docName) => {
     try {
@@ -63,18 +50,19 @@ const DocumentIngestion = ({ open, onToggle }) => {
         `${import.meta.env.VITE_CHAT_API_URL}/deactivate-documents`,
         { document_names: [docName] }
         );
-        // reload the list after successful “deactivation”
-        fetchDocuments();
+        await fetchDocuments();
     } catch (error) {
         console.error('Error deactivating document', error);
     }
     };
 
     const fetchDocuments = async () => {
-    try {
-        const { data } = await axios.get(`${import.meta.env.VITE_CHAT_API_URL}/list-documents`)
-        setDocumentList(data.document_list || {})
-    } catch (err) {
+        try {
+            const { data } = await axios.get(
+                `${import.meta.env.VITE_CHAT_API_URL}/list-documents`
+            )
+            setDocumentList(data.document_list || {})
+        } catch (err) {
             console.error('Error loading documents', err)
         }
     }
@@ -85,6 +73,12 @@ const DocumentIngestion = ({ open, onToggle }) => {
 
     const handleUploadFiles = async (e) => {
         const files = Array.from(e.target.files)
+        const tooBig = files.filter(f => f.size > 10 * 1024 * 1024)
+        if (tooBig.length) {
+            alert(`These file(s) exceed 10 MB and won’t be uploaded:\n${tooBig.map(f=>f.name).join('\n')}`)
+            e.target.value = null
+            return
+        }
         const formData = new FormData()
         files.forEach(f => formData.append('files', f))
         formData.append('source', uploadSource)
@@ -94,7 +88,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
             formData,
             { headers: { 'Content-Type': 'multipart/form-data' } }
         )
-        fetchDocuments()
+        await fetchDocuments()
         } catch (err) {
         console.error('Error uploading files', err)
         } finally {
@@ -260,7 +254,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     </Typography>
                     <Typography variant="caption" display="block" color="#515151"
                     sx={{ fontWeight: 500, fontSize: 16}}>
-                        DOCX format, up to 50MB
+                        DOCX format, up to 10MB
                     </Typography>
                     
                     <Button

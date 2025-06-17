@@ -306,8 +306,9 @@ const MainContent = ({
             draft_response_bool: true,
             user_id: userId,
         });
-        const draftedText = resp.data?.results || "Couldn't generate a draft.";
-
+        const draftedText = resp.data?.answer || "Couldn't generate a draft.";
+        const sources     = resp.data?.sources || [];
+    
         //const aiDraftedMessage = {
           //  type: 'ai',
             //content: { error: false, answers: draftedText },
@@ -994,6 +995,24 @@ const MainContent = ({
                                                 >
                                                     {formatResponse(content)}
                                                 </ReactMarkdown>
+                                                {content.sources?.length > 0 && (
+                                                    <Box sx={{ mt: 1 }}>
+                                                        <Typography variant="caption" sx={{ fontWeight: 500, color: '#515151' }}>
+                                                        Sources:
+                                                        </Typography>
+                                                        <Box component="ul" sx={{ pl: 2, mt: 0.5, mb: 1, '& li': { mb: 0.25 } }}>
+                                                        {content.sources.map((src, i) => (
+                                                            <Box
+                                                            component="li"
+                                                            key={i}
+                                                            sx={{ fontSize: '0.875rem', color: '#303366' }}
+                                                            >
+                                                            {src.document} (page {src.page})
+                                                            </Box>
+                                                        ))}
+                                                        </Box>
+                                                    </Box>
+                                                    )}
                                                 {msg.needsDraft && (
                                                     <Box sx={{ mt: 1, display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
                                                         <Button
