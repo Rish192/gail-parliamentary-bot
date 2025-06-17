@@ -227,7 +227,14 @@ const Sidebar = ({
                 />
                 ) : (
                     <Box sx={{display: 'flex', justifyContent: 'center', py: 1}}>
+                        <Tooltip 
+                        PopperProps={{modifiers: [{
+                            name: 'offset',
+                            options: { offset: [0, 14]}
+                        }]}}
+                        title="Recent Sessions" placement="right" arrow>
                         < AccessTimeIcon sx={{color: '#999'}}/>
+                        </Tooltip>
                     </Box>
                 )}
             </Box>

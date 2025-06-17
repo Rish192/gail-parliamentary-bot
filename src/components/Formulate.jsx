@@ -9,6 +9,7 @@ import {
     Slider,
     Avatar,
     Divider,
+    Tooltip,
     ButtonGroup,
 } from '@mui/material'
 import {
@@ -1039,21 +1040,23 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                 >
                     {/* Top Row: Mic + Input + Send */}
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <IconButton
-                            sx={{
-                                bgcolor: '#FFD95C',
-                                width: '36px',
-                                height: '36px',
-                                borderRadius: '8px',
-                                color: '#515151',
-                                '&:hover': {
-                                    bgcolor: '#FFCB42',
-                                },
-                            }}
-                            onClick={() => {/* Handle Mic */}}
-                        >
-                            <Mic sx={{ fontSize: 18 }} />
-                        </IconButton>
+                        <Tooltip title="Dictate" placement="top" arrow>
+                            <IconButton
+                                sx={{
+                                    bgcolor: '#FFD95C',
+                                    width: '36px',
+                                    height: '36px',
+                                    borderRadius: '8px',
+                                    color: '#515151',
+                                    '&:hover': {
+                                        bgcolor: '#FFCB42',
+                                    },
+                                }}
+                                onClick={() => {/* Handle Mic */}}
+                                >
+                                <Mic sx={{ fontSize: 18 }} />
+                            </IconButton>
+                        </Tooltip>
 
                         <TextField
                             fullWidth
@@ -1121,21 +1124,23 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                                     sx={{mt:0.5}}
                                 />
                             </Box>  */}
-                        <IconButton
-                            sx={{
-                                bgcolor: '#FFD95C',
-                                width: '36px',
-                                height: '36px',
-                                borderRadius: '8px',
-                                color: '#515151',
-                                '&:hover': {
-                                    bgcolor: '#FFCB42',
-                                },
-                            }}
-                            onClick={handleSend}
-                            >
-                            <Send sx={{ fontSize: 18 }} />
-                        </IconButton>
+                        <Tooltip title="Send" placement="top" arrow>
+                            <IconButton
+                                sx={{
+                                    bgcolor: '#FFD95C',
+                                    width: '36px',
+                                    height: '36px',
+                                    borderRadius: '8px',
+                                    color: '#515151',
+                                    '&:hover': {
+                                        bgcolor: '#FFCB42',
+                                    },
+                                }}
+                                onClick={handleSend}
+                                >
+                                <Send sx={{ fontSize: 18 }} />
+                            </IconButton>
+                        </Tooltip>
                     </Box>
                     </Box>
 

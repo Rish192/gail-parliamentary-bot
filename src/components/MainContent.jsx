@@ -19,6 +19,7 @@ import {
     MenuItem,
     FormControl,
     InputLabel,
+    Tooltip,
 } from '@mui/material'
 import {
     Send,
@@ -242,9 +243,9 @@ const MainContent = ({
         // Build the lines exactly as requested, in markdown-friendly text
         return [
             `**QUESTION: ${question}**`,
-            `<span style="font-size: 0.75rem;">Question Part: ${question_part}&emsp; Date: ${date}&emsp;   Has Answer: ${has_answer ? 'Yes' : 'No'}&emsp;   Similarity Score: ${similarity_score}</span>`,
-            `<span style="font-size: 0.75rem;">Subject: ${subject}</span>`,
-            `<span style="font-size: 0.75rem;">Document Name: ${document_name}</span>`,
+            `<span style="font-size: 0.85rem;">Question Part: ${question_part}&emsp; Date: ${date}&emsp;   Has Answer: ${has_answer ? 'Yes' : 'No'}&emsp;   Similarity Score: ${similarity_score}</span>`,
+            `<span style="font-size: 0.85rem;">Subject: ${subject}</span>`,
+            `<span style="font-size: 0.85rem;">Document Name: ${document_name}</span>`,
             ``,
             `**Answer:** ${answer}`,
             ``,
@@ -520,7 +521,7 @@ const MainContent = ({
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     width: '100%',
-                    px: 3,
+                    
                     }}
                 >
                 {/* Left title */}
@@ -538,7 +539,7 @@ const MainContent = ({
                     return (
                     <Typography variant="subtitle1" 
                     sx={{ fontWeight: 600, color: '#081A33',
-                        mx: 3, textAlign: 'center', flex: 1
+                        ml: -10 ,textAlign: 'center', flex: 1
                      }}>
                         {current ? current.name : ''}
                     </Typography>
@@ -1041,50 +1042,62 @@ const MainContent = ({
                                                         <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                                                         {/* Left: Flag & Volume */}
                                                         <Box sx={{ display: 'flex', gap: 1 }}>
-                                                            <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
-                                                                <Source sx={{ fontSize: 16 }} />
-                                                            </IconButton>
-                                                            <IconButton
-                                                                size="small"
-                                                                onClick={() => handleCopy(answerText, referencePage)}
-                                                                sx={{ p: '2px', color: '#003366' }}
-                                                            >
-                                                                <ContentCopy sx={{ fontSize: 16 }} />
-                                                            </IconButton>
-                                                            <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
-                                                                <IosShare sx={{ fontSize: 16 }} />
-                                                            </IconButton>
+                                                            <Tooltip title="Source" arrow>
+                                                                <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
+                                                                    <Source sx={{ fontSize: 16 }} />
+                                                                </IconButton>
+                                                            </Tooltip>
+                                                            <Tooltip title="Copy" arrow>
+                                                                <IconButton
+                                                                    size="small"
+                                                                    onClick={() => handleCopy(answerText, referencePage)}
+                                                                    sx={{ p: '2px', color: '#003366' }}
+                                                                >
+                                                                    <ContentCopy sx={{ fontSize: 16 }} />
+                                                                </IconButton>
+                                                            </Tooltip> 
+                                                            <Tooltip title="Share" arrow>
+                                                                <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
+                                                                    <IosShare sx={{ fontSize: 16 }} />
+                                                                </IconButton>
+                                                            </Tooltip> 
                                                         </Box>
                                                         {/* Right: Source, Copy, Share, Download */}
                                                         <Box sx={{ display: 'flex', gap: 1 }}>
-                                                            <IconButton
-                                                                size="small"
-                                                                sx={{ p: '2px', color: '#003366' }}
-                                                            >
-                                                                <BookmarkBorderIcon sx={{ fontSize: 16 }} />
-                                                            </IconButton>                                                    
-                                                            <IconButton
-                                                                size="small"
-                                                                onClick={() => {
-                                                                    // Grab the immediately preceding user message as the title
-                                                                    const prev = messages[index - 2];
-                                                                    const title = `${prev?.content || 'Saved Query'} Response ${msg.currentPage + 1}/${msg.pages.length}`;
-                                                                    const note = {
-                                                                        title,
-                                                                        content: formatResponse(content),
-                                                                        date: new Date().toLocaleDateString("en-GB"),
-                                                                    };
-                                                                    const key = `savedQuery_${Date.now()}`;
-                                                                    localStorage.setItem(key, JSON.stringify(note));
-                                                                    window.dispatchEvent(new Event('saved-query'));
-                                                                }}
-                                                                sx={{ p: '2px', color: '#003366' }}
-                                                            >
-                                                                <Download sx={{ fontSize: 16 }} />
+                                                            <Tooltip title="Bookmark" arrow>
+                                                                <IconButton
+                                                                    size="small"
+                                                                    sx={{ p: '2px', color: '#003366' }}
+                                                                >
+                                                                    <BookmarkBorderIcon sx={{ fontSize: 16 }} />
+                                                                </IconButton>
+                                                            </Tooltip> 
+                                                            <Tooltip title="Save" arrow>                                                   
+                                                                <IconButton
+                                                                    size="small"
+                                                                    onClick={() => {
+                                                                        // Grab the immediately preceding user message as the title
+                                                                        const prev = messages[index - 2];
+                                                                        const title = `${prev?.content || 'Saved Query'} Response ${msg.currentPage + 1}/${msg.pages.length}`;
+                                                                        const note = {
+                                                                            title,
+                                                                            content: formatResponse(content),
+                                                                            date: new Date().toLocaleDateString("en-GB"),
+                                                                        };
+                                                                        const key = `savedQuery_${Date.now()}`;
+                                                                        localStorage.setItem(key, JSON.stringify(note));
+                                                                        window.dispatchEvent(new Event('saved-query'));
+                                                                    }}
+                                                                    sx={{ p: '2px', color: '#003366' }}
+                                                                >
+                                                                    <Download sx={{ fontSize: 16 }} />
                                                             </IconButton>
-                                                            <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
-                                                                <VolumeUp sx={{ fontSize: 16 }} />
-                                                            </IconButton>
+                                                            </Tooltip> 
+                                                            <Tooltip title="Volume" arrow>
+                                                                <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
+                                                                    <VolumeUp sx={{ fontSize: 16 }} />
+                                                                </IconButton>
+                                                            </Tooltip>
                                                         </Box>
                                                     </Box>
                                                     ))}
@@ -1533,6 +1546,7 @@ const MainContent = ({
                                     </Box>
                                     
                                     {/* Calendar Icon */}
+                                    <Tooltip title="Date Filter" placement="right" arrow>
                                     <IconButton
                                     onClick={() => setShowCalendarPanel(prev => !prev)}
                                     sx={{
@@ -1545,6 +1559,7 @@ const MainContent = ({
                                     }}>
                                         <CalendarMonthIcon />
                                     </IconButton>
+                                    </Tooltip>
                                 </Box>
 
                                 {/* Bottom Row: Similarity */}
@@ -1587,6 +1602,7 @@ const MainContent = ({
                                         </Box>
                                     </Box>
                                     {/* Similarity Icon */}
+                                    <Tooltip title="Similarity Score" placement="right" arrow>
                                     <IconButton
                                     onClick={() => setShowSimilarityPanel(prev => !prev)}
                                     sx={{
@@ -1599,6 +1615,7 @@ const MainContent = ({
                                     }}>
                                         <SpeedIcon />
                                     </IconButton>
+                                    </Tooltip>
                                 </Box>
 
                             </Paper>
@@ -1614,7 +1631,9 @@ const MainContent = ({
                         }}
                     >
                         {/* Top Row: Mic + Input + Send */}
+
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <Tooltip title="Dictate" placement="top" arrow>
                             <IconButton
                                 sx={{
                                     bgcolor: '#FFD95C',
@@ -1630,6 +1649,7 @@ const MainContent = ({
                             >
                                 <Mic sx={{ fontSize: 18 }} />
                             </IconButton>
+                        </Tooltip>
 
                             <TextField
                                 fullWidth
@@ -1660,55 +1680,59 @@ const MainContent = ({
                                     },
                                 }}
                             />
-                            
-                            <IconButton
-                                ref={filterButtonRef}
-                                onClick={handleFilterIconClick}
-                                sx={{
-                                    width: '36px',
-                                    height: '36px',
-                                    borderRadius: '8px',
-                                    color: '#FFD95C',                                    
-                                    bgcolor: '#fff',
-                                    '&:hover': {
-                                        bgcolor: '#ddd',
-                                    },
-                                }}
-                                >
-                                <FilterAltIcon sx={{ fontSize: 18 }} />
-                            </IconButton>
+                            <Tooltip title="Filter Options" placement="top" arrow>
+                                <IconButton
+                                    ref={filterButtonRef}
+                                    onClick={handleFilterIconClick}
+                                    sx={{
+                                        width: '36px',
+                                        height: '36px',
+                                        borderRadius: '8px',
+                                        color: '#FFD95C',                                    
+                                        bgcolor: '#fff',
+                                        '&:hover': {
+                                            bgcolor: '#ddd',
+                                        },
+                                    }}
+                                    >
+                                    <FilterAltIcon sx={{ fontSize: 18 }} />
+                                </IconButton>
+                            </Tooltip>
                             <Box sx={{ position: 'relative', display: 'inline-block' }}>
+
                             <IconButton
                                 onClick={onNotepadToggle}
                                 sx={{
-                                position: 'absolute',
-                                top: -68,
-                                left: '50%',
-                                transform: 'translateX(-50%)',
-                                p: 1,
-                                color: '#515151',
-                                bgcolor: '#ffd24e',
-                                '&:hover': { bgcolor: '#ffd24e' },
-                                display: 'none'
+                                    position: 'absolute',
+                                    top: -68,
+                                    left: '50%',
+                                    transform: 'translateX(-50%)',
+                                    p: 1,
+                                    color: '#515151',
+                                    bgcolor: '#ffd24e',
+                                    '&:hover': { bgcolor: '#ffd24e' },
+                                    display: 'none'
                                 }}
-                            >
+                                >
                                 <EditNoteIcon sx={{ fontSize: 18 }}  />
                             </IconButton>
 
                             {/* your existing Send button */}
-                            <IconButton
-                                sx={{
-                                bgcolor: '#FFD95C',
-                                width: '36px',
-                                height: '36px',
-                                borderRadius: '8px',
-                                color: '#515151',
-                                '&:hover': { bgcolor: '#FFCB42' },
-                                }}
-                                onClick={handleSend}
-                            >
-                                <Send sx={{ fontSize: 18 }} />
-                            </IconButton>
+                            <Tooltip title="Send" placement="top" arrow>
+                                <IconButton
+                                    sx={{
+                                        bgcolor: '#FFD95C',
+                                        width: '36px',
+                                        height: '36px',
+                                        borderRadius: '8px',
+                                        color: '#515151',
+                                        '&:hover': { bgcolor: '#FFCB42' },
+                                    }}
+                                    onClick={handleSend}
+                                    >
+                                    <Send sx={{ fontSize: 18 }} />
+                                </IconButton>
+                            </Tooltip>
                             </Box>
                         </Box>
                         </Box>
