@@ -11,6 +11,7 @@ import {
     Divider,
     Tooltip,
     ButtonGroup,
+    Link
 } from '@mui/material'
 import {
     Mic,
@@ -778,23 +779,30 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                 component="ul"
                                                 sx={{ pl: 2, mt: 0.5, mb: 1, '& li': { mb: 0.25 } }}
                                             >
-                                                {msg.content.sources.map((src, i) => (
-                                                    <Box
-                                                        component="li"
-                                                        key={i}
-                                                        sx={{ fontSize: '0.875rem', color: '#303366' }}
-                                                    >
-                                                        <a
-                                                            href={src.url || src.document_link}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            style={{ color: '#003366', textDecoration: 'underline' }}
-                                                            >
-                                                            View Document {i + 1}
-                                                        </a>
-                                                        {src.page != null && ` (page ${src.page})`}
-                                                    </Box>
-                                                ))}
+                                                
+                                                     {content.sources?.length > 0 && (
+  <Box sx={{ mt: 1, pl: 2 }}>
+    {content.sources.map((src, i) => (
+      <Link
+        key={i}
+        href={src.url || src.document_link}
+        target="_blank"
+        rel="noopener noreferrer"
+        underline="hover"
+        sx={{
+          display: 'block',
+          fontSize: '0.875rem',
+          color: '#003366',
+          cursor: 'pointer',
+          mb: 0.5
+        }}
+      >
+        View Document {i + 1}{src.page != null ? ` (page ${src.page})` : ''}
+      </Link>
+    ))}
+  </Box>
+)}
+
                                             </Box>
                                         </Box>
                                     )}
