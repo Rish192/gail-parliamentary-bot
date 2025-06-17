@@ -317,7 +317,7 @@ const MainContent = ({
         //};
         //setMessages(prev => [...prev, aiDraftedMessage]);
         if (typeof onDraftGenerated === 'function') {
-                onDraftGenerated(draftedText, originalQuery);
+                onDraftGenerated(draftedText, originalQuery, sources);
         }
         if (layoutMode === 'fullscreen') {
             setLayoutMode('expand');                  
