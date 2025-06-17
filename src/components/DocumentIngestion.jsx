@@ -20,7 +20,7 @@ import {
     MenuItem,
     Tooltip,
     Dialog, DialogTitle, DialogContent, DialogActions,
-    Snackbar, Fade,
+    Snackbar, Fade, SnackbarContent, LinearProgress
 } from '@mui/material'
 import {
     CloudUpload,
@@ -35,6 +35,10 @@ import FilterListIcon from '@mui/icons-material/FilterList'
 import AspectRatioIcon from '@mui/icons-material/AspectRatio';
 import CloseFullscreenIcon from '@mui/icons-material/CloseFullscreen';
 import FilePresentIcon from '@mui/icons-material/FilePresent'
+import HistoryIcon from '@mui/icons-material/History';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle'
+import ErrorIcon from '@mui/icons-material/Error'
+import CloseIcon from '@mui/icons-material/Close'
 
 const DocumentIngestion = ({ open, onToggle }) => {
     
@@ -47,7 +51,12 @@ const DocumentIngestion = ({ open, onToggle }) => {
     const fileInputRef = useRef(null)
     const [openDeleteDialog, setOpenDeleteDialog]     = useState(false);
     const [dialogDocName,    setDialogDocName]        = useState(null);
+
     const [uploadSnackOpen,  setUploadSnackOpen]      = useState(false);
+    const [uploadStatus, setUploadStatus] = useState('idle')
+    const [uploadProgressKey, setUploadProgressKey] = useState(0)
+    const [stats, setStats] = useState(null);
+
 
     const handleDeleteDoc = async (docName) => {
     try {
@@ -81,8 +90,20 @@ const DocumentIngestion = ({ open, onToggle }) => {
         }
     }
 
+    const collectStats = async () => {
+    try {
+        const { data } = await axios.get(
+        `${import.meta.env.VITE_CHAT_API_URL}/collection_stats`
+        );
+        setStats(data);
+    } catch (error) {
+        console.error('Error fetching stats', error);
+    }
+    };
+
     useEffect(() => {
-        fetchDocuments()
+        fetchDocuments();
+        collectStats();
     }, [])
 
     const handleUploadFiles = async (e) => {
@@ -97,23 +118,33 @@ const DocumentIngestion = ({ open, onToggle }) => {
         files.forEach(f => formData.append('files', f))
         formData.append('source', uploadSource)
         try {
-        await axios.post(
-            `${import.meta.env.VITE_CHAT_API_URL}/upload-docs`,
-            formData,
-            { headers: { 'Content-Type': 'multipart/form-data' } }
-        )
-        await fetchDocuments()
-        setUploadSnackOpen(true)
+            setUploadStatus('loading')
+            setUploadSnackOpen(true)
+            setUploadProgressKey(prev => prev + 1) // reset progress bar animation
+
+            await axios.post(
+                `${import.meta.env.VITE_CHAT_API_URL}/upload-docs`,
+                formData,
+                { headers: { 'Content-Type': 'multipart/form-data' } }
+            )
+            await fetchDocuments()
+            setUploadStatus('success')
+            setTimeout(() => setUploadSnackOpen(false), 4000)
         } catch (err) {
-        console.error('Error uploading files', err)
+            console.error('Error uploading files', err)
+            setUploadStatus('error')
+            setTimeout(() => setUploadSnackOpen(false), 4000)
         } finally {
         e.target.value = null
         }
     }
 
+    const panelRef = useRef<HTMLDivElement>(null);
+
     const categories = ['HR', 'Finance', 'Group 1', 'Group 2']
     return (
         <Paper
+            ref={panelRef}
             sx={{
                 width: open ? (isWide ? 900 : 500) : 0,
                 height: '93vh',
@@ -121,6 +152,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                 right: '3.5vh',
                 top: '3.5vh',
                 bgcolor: 'background.sidebar',
+                transform: 'translateZ(0)',
                 display: 'flex',
                 flexDirection: 'column',
                 transition: 'width 0.3s ease',
@@ -186,7 +218,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                     {/* --- CATEGORY DROPDOWN FOR UPLOAD --- */}
                     <TextField
                     select
-                    label="Source"
+                    label="Select the Category"
                     value={uploadSource}
                     onChange={e => setUploadSource(e.target.value)}
                     size="small"
@@ -317,6 +349,45 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     </Button>
                 </Box> */}
             </Box>
+            
+            {stats && (
+            <Box
+                sx={{
+                p: 2,
+                m: 2,
+                bgcolor: '#FFFBEF',
+                borderRadius: 2,
+                boxShadow: '0px 2px 4px rgba(0,0,0,0.1)',
+                }}
+            >
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                    Last Updated File
+                </Typography>
+                <HistoryIcon sx={{ color: '#081A33' }} />
+                </Box>
+                <Box
+                sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    mt: 1,
+                }}
+                >
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                    <Typography sx={{ fontWeight: 500 }}>
+                    {stats.latest_document.document_name} 
+                    </Typography>
+                    <Typography variant="caption" sx={{ color: '#687382' }}>
+                    {stats.latest_document.document_type}
+                    </Typography>
+                </Box>
+                <Typography variant="caption" sx={{ color: '#515151' }}>
+                    {stats.latest_document.date}
+                </Typography>
+                </Box>
+            </Box>
+            )}
 
             <Box
             sx={{
@@ -380,7 +451,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             </InputAdornment>
                         ),
                         endAdornment: (
-                            <InputAdornment position="end">
+                            <InputAdornment position="end" sx={{display: 'none'}}>
                                 <IconButton size="small">
                                     <FilterIcon sx={{ color: '#676767' }}/>
                                 </IconButton>
@@ -514,28 +585,39 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 textOverflow: 'ellipsis',
                                 }}
                             >
-                                {name}
+                                {isWide
+                                ? name
+                                : (() => {
+                                    const dotIdx = name.lastIndexOf('.');
+                                    const ext    = dotIdx >= 0 ? name.slice(dotIdx) : '';
+                                    const base   = dotIdx >= 0 ? name.slice(0, dotIdx) : name;
+                                    return base.length > 20
+                                    ? `${base.slice(0,20)}...${ext}`
+                                    : name;
+                                })()
+                            }
                             </Typography>
                             {/* --- Delete Confirmation Dialog --- */}
                         <Dialog
                             open={openDeleteDialog}
                             onClose={() => setOpenDeleteDialog(false)}
-                            container={() => document.body}
-                             BackdropProps={{
-                                invisible: true,      // no built-in overlay color
-                                sx: {
-                                    backdropFilter: 'grayscale(0.5) brightness(0.5)'
-                                }
-                            }}
+                            container={() => panelRef.current}
+                            disablePortal
+                            BackdropProps={{ sx: { backgroundColor: 'rgba(0, 0, 0, 0.2)' ,
+                                position: 'absolute',
+                                inset: 0,
+                            } }}
                             PaperProps={{
                                 sx: {
-                                borderRadius: 2,
-                                width: 500,
-                                px: 2,
-                                pt: 1,
-                                pb: 2,
-                                bgcolor: '#F5F7FA',        // or whatever light grey
-                                boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
+                                    m: 'auto',
+                                    borderRadius: 2,
+                                    width: '80%',
+                                    maxWidth: 400,
+                                    px: 2,
+                                    pt: 1,
+                                    pb: 2,
+                                    bgcolor: '#F5F7FA',        // or whatever light grey
+                                    boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
                                 }
                             }}  
                             >
@@ -618,13 +700,85 @@ const DocumentIngestion = ({ open, onToggle }) => {
             </Box>
             {/* upload notification */}
             <Snackbar
-                open={uploadSnackOpen}
-                onClose={() => setUploadSnackOpen(false)}
-                message="Document uploaded successfully"
-                autoHideDuration={3000}
-                anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-                TransitionComponent={Fade}
+            open={uploadSnackOpen}
+            anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+            TransitionComponent={Fade}
+            key={uploadProgressKey}
+            >
+            <SnackbarContent
+                sx={{
+                    mr: 1,
+                    mt: 1,
+                backgroundColor:
+                    uploadStatus === 'success'
+                    ? '#e6f4ea'
+                    : uploadStatus === 'error'
+                    ? '#fce8e6'
+                    : '#f0f0f0',
+                color: '#081A33',
+                border: `1px solid ${
+                    uploadStatus === 'success'
+                    ? '#137333'
+                    : uploadStatus === 'error'
+                    ? '#d93025'
+                    : '#999'
+                }`,
+                borderRadius: 2,
+                boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
+                width: 360,
+                px: 2,
+                pt: 1,
+                pb: 0.5,
+                fontFamily: 'Inter, sans-serif',
+                }}
+                message={
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                    {uploadStatus === 'success' && (
+                        <CheckCircleIcon sx={{ color: '#137333', fontSize: 20 }} />
+                    )}
+                    {uploadStatus === 'error' && (
+                        <ErrorIcon sx={{ color: '#d93025', fontSize: 20 }} />
+                    )}
+                    <Typography fontWeight={600} fontSize={14} sx={{ color: '#081A33' }}>
+                        {uploadStatus === 'success' && 'Upload successful'}
+                        {uploadStatus === 'error' && 'Upload failed'}
+                        {uploadStatus === 'loading' && 'Uploading document...'}
+                    </Typography>
+                    </Box>
+
+                    {uploadStatus === 'loading' && (
+                    <LinearProgress
+                        variant="indeterminate"
+                        sx={{
+                        height: 3,
+                        borderRadius: 2,
+                        bgcolor: '#e0e0e0',
+                        '& .MuiLinearProgress-bar': {
+                            backgroundColor: '#0088D6',
+                        },
+                        }}
+                    />
+                    )}
+
+                    {uploadStatus !== 'loading' && (
+                    <Typography variant="caption" sx={{ color: '#081A33' }}>
+                        This message will close in 4 seconds.
+                    </Typography>
+                    )}
+                </Box>
+                }
+                action={
+                <IconButton
+                    size="small"
+                    onClick={() => setUploadSnackOpen(false)}
+                    sx={{ color: '#081A33' }}
+                >
+                    <CloseIcon sx={{ fontSize: 16 }} />
+                </IconButton>
+                }
             />
+            </Snackbar>
         </Paper>
     )
 }
