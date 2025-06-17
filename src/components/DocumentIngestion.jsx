@@ -39,6 +39,8 @@ import HistoryIcon from '@mui/icons-material/History';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import ErrorIcon from '@mui/icons-material/Error'
 import CloseIcon from '@mui/icons-material/Close'
+import FolderCopyIcon from '@mui/icons-material/FolderCopy';
+import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
 
 const DocumentIngestion = ({ open, onToggle }) => {
     
@@ -57,6 +59,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
     const [uploadProgressKey, setUploadProgressKey] = useState(0)
     const [stats, setStats] = useState(null);
 
+    const sentenceCase = str =>
+    str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 
     const handleDeleteDoc = async (docName) => {
     try {
@@ -74,7 +78,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
 };
 
     const confirmDeleteDoc = () => {
-      if (dialogDocName) {
+    if (dialogDocName) {
         handleDeleteDoc(dialogDocName);
         }
     };
@@ -215,7 +219,16 @@ const DocumentIngestion = ({ open, onToggle }) => {
                 </Box>
                 <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
                 
-                                    {/* --- CATEGORY DROPDOWN FOR UPLOAD --- */}
+                
+                <Box
+                sx={{
+                    mt: 2,
+                    p: 2,
+                    border: '1px solid #008cff',
+                    borderRadius: 2,
+                    boxShadow: '0px 2px 4px rgba(0,0,0,0.1)',
+                }}>
+                    {/* --- CATEGORY DROPDOWN FOR UPLOAD --- */}
                     <TextField
                     select
                     label="Select the Category"
@@ -223,8 +236,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     onChange={e => setUploadSource(e.target.value)}
                     size="small"
                     sx={{
-                        mt: 2,
-                        mb: 2,
+                        mb: 1,
                         width: '100%',
                         '& label': {
                         color: '#081A33', // Label color
@@ -277,109 +289,100 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         </MenuItem>
                     ))}
                     </TextField>
-
-                <Box
-                    sx={{
-                        border: 'none',
-                        borderColor: 'primary.main',
-                        borderRadius: 2,
-                        p: 2,
-                        textAlign: 'center',
-                        
-                        bgcolor: '#FFD95C1A',   //later
-                        boxShadow: '0px 2px 8px #76767640',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        gap: 1,
-                    }}
-                    >
-                    {/* hidden file input + upload handler */}
-                    <input
-                    type="file"
-                    multiple
-                    hidden
-                    ref={fileInputRef}
-                    onChange={handleUploadFiles}
-                    />
-
-                    <CloudUpload sx={{ fontSize: 40, color: '#081A33' }} /> 
-                    
-                    <Typography variant="caption" display="block" color="#515151"
-                    sx={{ fontWeight: 500, fontSize: 16}}>
-                        Choose a file
-                    </Typography>
-                    <Typography variant="caption" display="block" color="#515151"
-                    sx={{ fontWeight: 500, fontSize: 16}}>
-                        DOCX format, up to 10MB
-                    </Typography>
-                    
-                    <Button
-                        variant="contained"
-                        onClick={() => fileInputRef.current.click()}
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+                        <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                            Upload a file
+                        </Typography>
+                        <InsertDriveFileIcon sx={{ color: '#081A33', fontWeight: 600, fontSize: 16  }} />
+                    </Box>
+                    <Box
                         sx={{
-                        borderRadius: 2,
-                        bgcolor: '#FFD95C',
-                        color: '#515151',
-                        textTransform: 'none',
-                        px: 3,
-                        py: 0.5,
-                        fontWeight: 500,
+                            border: 'none',
+                            borderColor: 'primary.main',
+                            borderRadius: 2,
+                            p: 1,
+                            textAlign: 'center',
+                            bgcolor: '#FFD95C1A',   //later
+                            boxShadow: '0px 2px 8px #76767640',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            gap: 0.5,
                         }}
-                    >
-                        Browse File
-                    </Button>
+                        >
+                        {/* hidden file input + upload handler */}
+                        <input
+                        type="file"
+                        multiple
+                        hidden
+                        ref={fileInputRef}
+                        onChange={handleUploadFiles}
+                        />
+
+                        <CloudUpload sx={{ fontSize: 40, color: '#081A33' }} /> 
+                        
+                        <Typography variant="caption" display="block" color="#515151"
+                        sx={{ fontWeight: 500, fontSize: 16}}>
+                            Choose a file
+                        </Typography>
+                        <Typography variant="caption" display="block" color="#515151"
+                        sx={{ fontWeight: 500, fontSize: 16}}>
+                            DOCX format, up to 10MB
+                        </Typography>
+                        
+                        <Button
+                            variant="contained"
+                            onClick={() => fileInputRef.current.click()}
+                            sx={{
+                            borderRadius: 2,
+                            bgcolor: '#FFD95C',
+                            color: '#515151',
+                            textTransform: 'none',
+                            px: 3,
+                            py: 0.5,
+                            fontWeight: 500,
+                            mb:1,
+                            }}
+                        >
+                            Browse File
+                        </Button>
+                    </Box>
                 </Box>
 
-
-                {/* <Box sx={{ display: 'flex', justifyContent: 'center', mt: 1.5 }}>
-                    <Button
-                        variant="filled"
-                        sx={{
-                            borderRadius: 2,
-                            textTransform: 'none',
-                            bgcolor: '#0088D6',
-                            color: '#FFFFFF',
-                            px: 2.5,         //custom horizontal padding
-                            py: 1,           //custom vertical padding
-                            mx: 'auto',     
-                        }}
-                    >
-                        Upload from notes
-                    </Button>
-                </Box> */}
-            </Box>
-            
+            </Box>     
             {stats && (
             <Box
                 sx={{
-                p: 2,
-                m: 2,
-                bgcolor: '#FFFBEF',
+                px: 2,
+                py:1,
+                ml: 3,
+                mr: 3,
+                mb: 2,
+                background: 'linear-gradient(to right, rgba(230, 240, 250, 1), rgba(204, 229, 255, 1))',
                 borderRadius: 2,
+                border: '1px solid #008cff',
                 boxShadow: '0px 2px 4px rgba(0,0,0,0.1)',
                 }}
             >
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
-                    Last Updated File
-                </Typography>
-                <HistoryIcon sx={{ color: '#081A33' }} />
+                    <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                        Last Updated File
+                    </Typography>
+                    <HistoryIcon sx={{ color: '#081A33', fontWeight: 600, fontSize: 16  }} />
                 </Box>
                 <Box
                 sx={{
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    mt: 1,
                 }}
                 >
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                     <Typography sx={{ fontWeight: 500 }}>
                     {stats.latest_document.document_name} 
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#687382' }}>
-                    {stats.latest_document.document_type}
+                    <Typography variant="caption" sx={{ fontWeight: 500 }}>
+                    • {sentenceCase(stats.latest_document.document_type)}
                     </Typography>
                 </Box>
                 <Typography variant="caption" sx={{ color: '#515151' }}>
@@ -390,15 +393,18 @@ const DocumentIngestion = ({ open, onToggle }) => {
             )}
 
             <Box
-            sx={{
-                p: 2,
-                mt: -3,
-                flexGrow: 1,
-                display: 'flex',
-                flexDirection: 'column',
-                minHeight: 0, 
-            }}>
-                <Stack direction="row" spacing={0} sx={{ mb: 2, flexWrap: 'wrap', gap:1, rowGap: 1.5, columnGap: 0.5 }}>
+                sx={{
+                p: 1,
+                ml: 3,
+                mr: 3,
+                mb: 2,
+                bgcolor: '#FFFBEF',
+                borderRadius: 2,
+                border: '1px solid #008cff',
+                boxShadow: '0px 2px 4px rgba(0,0,0,0.1)',
+                }}
+            >
+                <Stack direction="row" spacing={0} sx={{  flexWrap: 'wrap', gap:1, rowGap: 0.5, columnGap: 0.5 }}>
                     {categoryOptions.map((cat) => (
                     <Chip
                         key={cat}
@@ -407,7 +413,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         variant="filled"
                         size="small"
                         sx={{
-                        px: 0.5,
+                        px: 0.25,
                         fontWeight: 500,
                         color: '#081A33',
                         borderRadius: '16px',
@@ -417,6 +423,26 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     />
                     ))}
                 </Stack>
+            </Box>
+            
+            <Box
+            sx={{
+                p: 2,
+                ml:3, mr:3,
+                mb:2,
+                borderRadius: 2,
+                flexGrow: 1,
+                display: 'flex',
+                flexDirection: 'column',
+                minHeight: 0, 
+                border: '1px solid #008cff',
+            }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1, }}>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                        Document Repository
+                    </Typography>
+                    <FolderCopyIcon sx={{ color: '#081A33', fontWeight: 600, fontSize: 16 }} />
+                </Box>
                 <TextField
                     fullWidth
                     variant="outlined"
@@ -425,7 +451,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     value={searchTerm}
                     onChange={e => setSearchTerm(e.target.value)}
                     sx={{
-                        mb: 2,
+                        mb: 1,
                         '& .MuiOutlinedInput-root': {
                             bgcolor: '#0088D614',
                             boxShadow: '0px 2px 8px #76767640',
@@ -459,68 +485,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         )
                     }}
                 />
-
-                {/* <Stack direction="row" spacing={0.5} sx={{ mb: 1, flexWrap: 'wrap', gap: 1}}>
-                    {categories.map((category) => (
-                        <Chip
-                            key={category}
-                            label={category}
-                            variant="outlined"
-                            size="small"
-                            sx={{
-                                p:1,
-                                cursor: 'pointer',
-                                borderRadius: '999px', 
-                                color: '#081A33',
-                                bgcolor: '#FFD95C',
-                                boxShadow: '0px 1.95px 3.9px #4C4C4C40',
-                                fontFamily: 'Inter',
-                                fontSize: '15.61px',
-                                fontWeight: 300,
-                                '&:hover': { backgroundColor: '#FEC636' },
-                            }}
-                        />
-                    ))}
-                    <Chip
-                        icon={<AddIcon/>}
-                        size="small"
-                        variant="outlined"
-                        sx={{
-                            position: 'relative',
-                            borderRadius: '50%',
-                            width: '25px',
-                            height: '25px',
-                            bgcolor: '#FFD95C',
-                            // now style the icon slot
-                            '& .MuiChip-icon': {
-                                position: 'absolute',            
-                                top: '50%',                      
-                                left: '50%',
-                                transform: 'translate(-50%, -50%)',
-                                margin: 0,                       
-                                color: '#081A33',               
-                                fontSize: 16,
-                            },
-                        }}
-                    />
-                </Stack> */}
-
-                <Box
-                    sx={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        mb: 0.5,
-                        pl: 3
-                    }}
-                    >
-                    <Typography variant="subtitle2" sx={{ 
-                        color: '#515151',
-                        fontSize: '1rem', fontWeight: 300 }}>
-                        Document Name
-                    </Typography>
-                </Box>
-
+                
                 <Box
                 sx={{
                     px: 1,
