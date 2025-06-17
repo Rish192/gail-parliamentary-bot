@@ -130,7 +130,7 @@ const FAQs = ({ open, onToggle }) => {
                     sx={{
                         mb: 2,
                         '& .MuiOutlinedInput-root': {
-                            bgcolor: '#c0e1f4',
+                            bgcolor: '#0088D614',
                             borderRadius: 10,
                         },
                     }}
@@ -153,7 +153,7 @@ const FAQs = ({ open, onToggle }) => {
                         <Chip
                             key={category}
                             label={category}
-                            variant={category === 'All' ? 'filled' : 'outlined'}
+                            variant='filled'
                             sx={{
                                 px: 0.5,
                                 fontSize: '10px',

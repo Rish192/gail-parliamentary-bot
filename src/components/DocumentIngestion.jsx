@@ -239,7 +239,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         borderRadius: 2,
                         p: 2,
                         textAlign: 'center',
-                        mb: 1,
+                        
                         bgcolor: '#FFD95C1A',   //later
                         boxShadow: '0px 2px 8px #76767640',
                         display: 'flex',
@@ -307,7 +307,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
             <Box
             sx={{
                 p: 2,
-                mt: -2,
+                mt: -3,
                 flexGrow: 1,
                 display: 'flex',
                 flexDirection: 'column',
