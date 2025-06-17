@@ -1040,7 +1040,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
                 >
                     {/* Top Row: Mic + Input + Send */}
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <Tooltip title="Dictate" placement="top" arrow>
+                        <Tooltip title="Mic" placement="top" arrow>
                             <IconButton
                                 sx={{
                                     bgcolor: '#FFD95C',
