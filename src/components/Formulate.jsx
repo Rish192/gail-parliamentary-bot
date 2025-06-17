@@ -1055,6 +1055,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                     width: '36px',
                                     height: '36px',
                                     borderRadius: '8px',
+                                    boxShadow: '2px 2px 8px #9A9A9A40',
                                     color: '#515151',
                                     '&:hover': {
                                         bgcolor: '#FFCB42',
@@ -1140,6 +1141,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                     height: '36px',
                                     borderRadius: '8px',
                                     color: '#515151',
+                                    boxShadow: '2px 2px 8px #9A9A9A40',
                                     '&:hover': {
                                         bgcolor: '#FFCB42',
                                     },

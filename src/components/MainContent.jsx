@@ -1118,6 +1118,7 @@ const MainContent = ({
                                                         {msg.currentPage > 0 ? (
                                                         <Button
                                                         size="large"
+                                                        variant="contained"
                                                         onClick={() => goToPage(index, -1)}
                                                         startIcon={<NavigateBefore />}
                                                         sx={{
@@ -1156,6 +1157,7 @@ const MainContent = ({
                                                         {msg.currentPage < msg.pages.length - 1 ? (
                                                         <Button
                                                         size="large"
+                                                        variant="contained"
                                                         onClick={() => goToPage(index, 1)}
                                                         endIcon={<NavigateNext />}
                                                         sx={{
@@ -1640,6 +1642,7 @@ const MainContent = ({
                                     width: '36px',
                                     height: '36px',
                                     borderRadius: '8px',
+                                    boxShadow: '2px 2px 8px #9A9A9A40',
                                     color: '#515151',
                                     '&:hover': {
                                         bgcolor: '#FFCB42',
@@ -1688,7 +1691,8 @@ const MainContent = ({
                                         width: '36px',
                                         height: '36px',
                                         borderRadius: '8px',
-                                        color: '#FFD95C',                                    
+                                        color: '#FFD95C',  
+                                        boxShadow: '2px 2px 8px #9A9A9A40',                                  
                                         bgcolor: '#fff',
                                         '&:hover': {
                                             bgcolor: '#ddd',
@@ -1725,6 +1729,7 @@ const MainContent = ({
                                         width: '36px',
                                         height: '36px',
                                         borderRadius: '8px',
+                                        boxShadow: '2px 2px 8px #9A9A9A40',
                                         color: '#515151',
                                         '&:hover': { bgcolor: '#FFCB42' },
                                     }}
