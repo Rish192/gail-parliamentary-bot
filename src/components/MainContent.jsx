@@ -497,9 +497,9 @@ const MainContent = ({
                     xs: '90%',
                     sm: '94.5%',
                     md: layoutMode === 'fullscreenMain'
-                    ? '97%'
+                    ? 'calc(97% - 36px)'
                     : layoutMode === 'fullscreenFormulate'
-                    ? '0'
+                    ? 36
                         : layoutMode === 'expand'
                         ? 'calc(100% - 538px)'
                         : layoutMode === 'collapse'

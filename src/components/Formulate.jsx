@@ -312,9 +312,9 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         sx={{
         width:
         layoutMode === 'fullscreenFormulate'
-            ? (leftOpen ? 1420 : `calc(100vw - 6vw)`)
+            ? (leftOpen ? 1420 : `calc(100vw - 6vw - 36px)`)
             : layoutMode === 'fullscreenMain'
-                ? 0
+                ? 36
                 : layoutMode === 'collapse'
                     ? 900
                     : layoutMode === 'expand'
