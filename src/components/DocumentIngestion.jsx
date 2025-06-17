@@ -20,6 +20,7 @@ import {
     MenuItem,
     Tooltip,
     Dialog, DialogTitle, DialogContent, DialogActions,
+    Snackbar, Fade,
 } from '@mui/material'
 import {
     CloudUpload,
@@ -46,7 +47,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
     const fileInputRef = useRef(null)
     const [openDeleteDialog, setOpenDeleteDialog]     = useState(false);
     const [dialogDocName,    setDialogDocName]        = useState(null);
-    
+    const [uploadSnackOpen,  setUploadSnackOpen]      = useState(false);
 
     const handleDeleteDoc = async (docName) => {
     try {
@@ -102,6 +103,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
             { headers: { 'Content-Type': 'multipart/form-data' } }
         )
         await fetchDocuments()
+        setUploadSnackOpen(true)
         } catch (err) {
         console.error('Error uploading files', err)
         } finally {
@@ -519,7 +521,12 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             open={openDeleteDialog}
                             onClose={() => setOpenDeleteDialog(false)}
                             container={() => document.body}
-                            BackdropProps={{ sx: { backdropFilter: 'grayscale(0.5) brightness(0.5)' } }}
+                             BackdropProps={{
+                                invisible: true,      // no built-in overlay color
+                                sx: {
+                                    backdropFilter: 'grayscale(0.5) brightness(0.5)'
+                                }
+                            }}
                             PaperProps={{
                                 sx: {
                                 borderRadius: 2,
@@ -609,6 +616,15 @@ const DocumentIngestion = ({ open, onToggle }) => {
                 </Box>
 
             </Box>
+            {/* upload notification */}
+            <Snackbar
+                open={uploadSnackOpen}
+                onClose={() => setUploadSnackOpen(false)}
+                message="Document uploaded successfully"
+                autoHideDuration={3000}
+                anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+                TransitionComponent={Fade}
+            />
         </Paper>
     )
 }
