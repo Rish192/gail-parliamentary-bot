@@ -159,10 +159,10 @@ const SavedNotes = ({
             ref={panelRef}
             sx={{
                 width: open ? (isWide ? 900 : 500) : 0,
-                height: '93vh',
+                height: '86vh',
                 position: 'fixed',
                 right: '2.5vh',
-                top: '3.5vh',
+                top: '10.5vh',
                 bgcolor: 'background.sidebar',
                 transform: 'translateZ(0)',
                 display: 'flex',
