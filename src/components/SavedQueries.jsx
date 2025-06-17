@@ -13,7 +13,8 @@ import {
     Stack,
     Button,
     Divider,
-    Collapse
+    Collapse,
+    Tooltip
 } from '@mui/material'
 import {
     ChevronRight,
@@ -165,7 +166,13 @@ const SavedQueries = ({ open, onToggle }) => {
                                     '&:hover': { bgcolor: 'action.hover' },
                                 }}
                             >
-                                {isWide ? <CloseFullscreenIcon sx={{color: '#081A33'}}/> : <AspectRatioIcon sx={{color: '#081A33'}}/>}
+                                {isWide ?
+                                <Tooltip title="Collapse" placement="left" arrow> 
+                                <CloseFullscreenIcon sx={{color: '#081A33'}}/> 
+                                </Tooltip>: 
+                                <Tooltip title="Expand" placement="left" arrow>
+                                <AspectRatioIcon sx={{color: '#081A33'}}/>
+                                </Tooltip>}
                             </IconButton>
                             <IconButton
                                 onClick={onToggle}
@@ -176,7 +183,9 @@ const SavedQueries = ({ open, onToggle }) => {
                                     },
                                 }}
                             >
+                                <Tooltip title="Close" placement="bottom" arrow>
                                 <ChevronRight />
+                                </Tooltip>
                             </IconButton>
                         </Box>
                     )}
@@ -259,7 +268,7 @@ const SavedQueries = ({ open, onToggle }) => {
                         onClick={() => handleToggle(note.key)}
                         sx={{
                             cursor: 'pointer',
-                            bgcolor: '#FFFFFF',
+                            bgcolor: '#FFFFFFCC',
                             '&:hover': { bgcolor: '#FFFFFFE6' },
                             boxShadow: '2px 8px 16px #DDEFFF',
                             borderRadius: 3,
@@ -279,6 +288,7 @@ const SavedQueries = ({ open, onToggle }) => {
                                         e.stopPropagation();
                                         handlePin(note.key)}}
                             >
+                                <Tooltip title="Pin" placement='right' arrow>
                                 <PushPinIcon
                                     sx={{
                                         fontSize: '1rem',
@@ -288,10 +298,12 @@ const SavedQueries = ({ open, onToggle }) => {
                                         transition: 'all 0.2s ease',
                                     }}
                                 />
+                                </Tooltip>
                             </IconButton>
                         </Box> 
                         <Box sx={{ position: 'absolute', top: 8, right: 20 }}>
                             <Stack direction="row" spacing={1}>
+                                <Tooltip title="Copy" placement="top" arrow>
                                 <IconButton
                                     size="small"
                                     onClick={(e) => {
@@ -305,6 +317,8 @@ const SavedQueries = ({ open, onToggle }) => {
                                     }}>
                                     <ContentCopy sx={{ fontSize: '0.8rem', color: '#000000' }} />
                                 </IconButton>
+                                </Tooltip>
+                                <Tooltip title="Download" placement="top" arrow>
                                 <IconButton
                                     size="small"
                                     onClick={(e) => {
@@ -317,6 +331,7 @@ const SavedQueries = ({ open, onToggle }) => {
                                     }}>
                                     <Download sx={{ fontSize: '0.8rem', color: '#000000' }} />
                                 </IconButton>
+                                </Tooltip>
                             </Stack>
                         </Box>
                         <Box sx={{
@@ -355,7 +370,9 @@ const SavedQueries = ({ open, onToggle }) => {
                                     handleDelete(note.key);
                                 }}
                             >
+                                <Tooltip title="Delete" placement="bottom" arrow>
                                 <Delete sx={{ fontSize: '1rem', color: '#f08a8a' }} />
+                                </Tooltip>
                             </IconButton>
                         </Box>
                         <Collapse in={expanded[note.key]} timeout="auto" unmountOnExit>

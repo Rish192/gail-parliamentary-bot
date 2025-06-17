@@ -17,6 +17,7 @@ import {
     Accordion,
     AccordionSummary,
     AccordionDetails,
+    Tooltip
 } from '@mui/material'
 import {
     CloudUpload,
@@ -99,7 +100,13 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                     '&:hover': { bgcolor: 'action.hover' },
                                 }}
                             >
-                                {isWide ? <CloseFullscreenIcon sx={{color: '#081A33'}}/> : <AspectRatioIcon sx={{color: '#081A33'}}/>}
+                                {isWide ?
+                                <Tooltip title="Collapse" placement="left" arrow> 
+                                <CloseFullscreenIcon sx={{color: '#081A33'}}/> 
+                                </Tooltip>: 
+                                <Tooltip title="Expand" placement="left" arrow>
+                                <AspectRatioIcon sx={{color: '#081A33'}}/>
+                                </Tooltip>}
                             </IconButton>
                             <IconButton
                                 onClick={onToggle}
@@ -110,7 +117,9 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                     },
                                 }}
                             >
+                                <Tooltip title="Close" placement="bottom" arrow>
                                 <ChevronRight />
+                                </Tooltip>
                             </IconButton>
                         </Box>
                     )}
@@ -334,8 +343,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         justifyContent: 'space-between',
                         alignItems: 'center',
                         mb: 0.5,
-                        pl: 5.5,
-                        pr: 3,
+                        pl: 3
                     }}
                     >
                     <Typography variant="subtitle2" sx={{ 
@@ -350,14 +358,21 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     px: 1,
                     flexGrow: 1,
                     overflowY: 'auto !important',
-                    '&::-webkit-scrollbar': { width: '6px' },
-                    '&::-webkit-scrollbar-track': { background: 'transparent' },
-                    '&::-webkit-scrollbar-thumb': {
-                    backgroundColor: 'rgba(0,0,0,0.2)',
-                    borderRadius: '3px',
+                    overflowX: 'hidden',
+                    '&::-webkit-scrollbar': { 
+                        width: '4px' 
                     },
-                }}
-                >
+                    '&::-webkit-scrollbar-track': { 
+                        background: 'transparent'
+                    },
+                    '&::-webkit-scrollbar-thumb': {
+                        backgroundColor: '#0088d7',
+                        borderRadius: '3px',
+                    },
+                    scrollbarWidth: 'thin',
+                    scrollbarColor: '#0088d7 transparent'
+                }}>
+                
                 {/* determine which docs to show */}
                 {(() => {
                     // flatten all docs if 'All', else pick selected category
@@ -405,7 +420,9 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 {name}
                             </Typography>
                             <IconButton size="small">
+                                <Tooltip title='Delete' placement='bottom' arrow>
                                 <Delete sx={{ fontSize: 16, color: '#f08a8a' }} />
+                                </Tooltip>
                             </IconButton>
                             </ListItem>
                         ))}

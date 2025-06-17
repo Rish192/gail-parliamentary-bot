@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react'
-import { Box, Typography, Button, IconButton, TextField } from '@mui/material'
+import { Box, Typography, Button, IconButton, TextField, Tooltip } from '@mui/material'
 import FormatBoldIcon from '@mui/icons-material/FormatBold'
 import FormatItalicIcon from '@mui/icons-material/FormatItalic'
 import EditIcon from '@mui/icons-material/Edit'
@@ -205,8 +205,15 @@ const Text = ({
               <IconButton sx={{ml: 'auto'}}
               onClick={() => setIsMaximized(m => !m)}>
                 {isMaximized
-                  ? <CloseFullscreenIcon sx={{ color: 'black' }} />
-                  : <AspectRatioIcon sx={{ color: 'black' }} />}
+                  ? 
+                  <Tooltip title="Collapse" placement="left" arrow> 
+                  <CloseFullscreenIcon sx={{ color: 'black' }} />
+                  </Tooltip>
+                  : 
+                  <Tooltip title="Expand" placement="left" arrow>
+                  <AspectRatioIcon sx={{ color: 'black' }} />
+                  </Tooltip>
+                }
               </IconButton>
             </Box>
 
@@ -239,7 +246,7 @@ const Text = ({
                 onClick={() => document.execCommand('bold')} 
                 sx={{ //borderRight: '0.5px solid rgba(0,0,0,0.23)', 
                       borderRadius: 4,
-                      background: boldActive ? '#e0e0e0' : 'transparent',
+                      background: boldActive ? 'rgba(177, 197, 221, 0.6)' : 'transparent',
                       mx: 0.5,
                       px: 0.5
                        }}>
@@ -251,7 +258,7 @@ const Text = ({
                 onClick={() => document.execCommand('italic')} 
                 sx={{ //borderRight: '0.5px solid rgba(0,0,0,0.23)',
                       borderRadius: 4,
-                      background: italicActive ? '#e0e0e0' : 'transparent',
+                      background: italicActive ? 'rgba(177, 197, 221, 0.6)' : 'transparent',
                       mx: 0.5,
                       px: 0.5
                         }}>

@@ -1527,6 +1527,7 @@ const MainContent = ({
                                     </Box>
                                     
                                     {/* Calendar Icon */}
+                                    <Tooltip title="Date Filter" placement="right" arrow>
                                     <IconButton
                                     onClick={() => setShowCalendarPanel(prev => !prev)}
                                     sx={{
@@ -1539,6 +1540,7 @@ const MainContent = ({
                                     }}>
                                         <CalendarMonthIcon />
                                     </IconButton>
+                                    </Tooltip>
                                 </Box>
 
                                 {/* Bottom Row: Similarity */}
@@ -1581,6 +1583,7 @@ const MainContent = ({
                                         </Box>
                                     </Box>
                                     {/* Similarity Icon */}
+                                    <Tooltip title="Similarity Score" placement="right" arrow>
                                     <IconButton
                                     onClick={() => setShowSimilarityPanel(prev => !prev)}
                                     sx={{
@@ -1593,6 +1596,7 @@ const MainContent = ({
                                     }}>
                                         <SpeedIcon />
                                     </IconButton>
+                                    </Tooltip>
                                 </Box>
 
                             </Paper>
@@ -1610,7 +1614,7 @@ const MainContent = ({
                         {/* Top Row: Mic + Input + Send */}
 
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <Tooltip title="Record" placement="top" arrow>
+                        <Tooltip title="Dictate" placement="top" arrow>
                             <IconButton
                                 sx={{
                                     bgcolor: '#FFD95C',

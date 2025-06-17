@@ -182,7 +182,13 @@ const SavedNotes = ({
                                         '&:hover': { bgcolor: 'action.hover' },
                                     }}
                                 >
-                                    {isWide ? <CloseFullscreenIcon sx={{color: '#081A33'}}/> : <AspectRatioIcon sx={{color: '#081A33'}}/>}
+                                    {isWide ?
+                                    <Tooltip title="Collapse" placement="left" arrow> 
+                                    <CloseFullscreenIcon sx={{color: '#081A33'}}/> 
+                                    </Tooltip>: 
+                                    <Tooltip title="Expand" placement="left" arrow>
+                                    <AspectRatioIcon sx={{color: '#081A33'}}/>
+                                    </Tooltip>}
                                 </IconButton>
                                 <IconButton
                                     onClick={onToggle}
@@ -193,7 +199,9 @@ const SavedNotes = ({
                                         },
                                     }}
                                 >
+                                    <Tooltip title="Close" placement="bottom" arrow>
                                     <ChevronRight />
+                                    </Tooltip>
                                 </IconButton>
                             </Box>
                         )}
@@ -305,15 +313,18 @@ const SavedNotes = ({
                         <Box sx={{ position: 'absolute', top: 8, left: 8 }}>
                             <IconButton size="small"
                             onClick={() => {handlePinToggle(index)}} >
+                                <Tooltip title="Pin" placement="right" arrow>
                                 <PushPinIcon 
                                 sx={{ fontSize: '1rem', stroke: '#000',
                                     fill: note.pinned ? '#000' : 'none',
                                     strokeWidth: 1.5,
                                     transition: 'all 0.2s ease'}} />
+                                </Tooltip>
                             </IconButton>
                         </Box>
                         <Box sx={{ position: 'absolute', top: 8, right: 16 }}>
                             <Stack direction="row" spacing={1}>
+                                <Tooltip title="Edit" placement="top" arrow>
                                 <IconButton size="small" 
                                 onClick={() => {
                                     setSelectedNote({ ...note, index});
@@ -329,6 +340,8 @@ const SavedNotes = ({
                                     }}>
                                     <EditIcon sx={{ fontSize: '0.8rem', color: '#000000' }} />
                                 </IconButton>
+                                </Tooltip>
+                                <Tooltip title="Download" placement="top" arrow>
                                 <IconButton size="small"
                                     sx={{ height: 24,
                                         width: 24, 
@@ -337,10 +350,12 @@ const SavedNotes = ({
                                         '&:hover': {
                                             bgcolor: '#FEC636', 
                                         }, }}>
+                                        
                                     <Download 
                                     onClick={() => handleDownload(index)}
                                     sx={{ fontSize: '0.8rem', color: '#000000' }} />
                                 </IconButton>
+                                </Tooltip>
                             </Stack>
                         </Box>
                         {/* Note title & content */}
@@ -366,7 +381,9 @@ const SavedNotes = ({
                             <IconButton size="small" 
                                 onClick={() => handleDelete(index)}
                                 sx={{ py: 0.5, px: 0.5 }}>
+                                <Tooltip title="Delete" placement="bottom" arrow>
                                 <Delete sx={{ fontSize: '0.8rem', color: '#f08a8a' }} />
+                                </Tooltip>
                             </IconButton>
                         </Box>
                     </ListItem>
