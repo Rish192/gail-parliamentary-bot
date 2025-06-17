@@ -14,7 +14,8 @@ import {
     Stack,
     Button,
     Tooltip,
-    Divider
+    Divider,
+    Dialog, DialogTitle, DialogContent, DialogActions
 } from '@mui/material'
 import {
     ChevronRight,
@@ -50,6 +51,9 @@ const SavedNotes = ({
     const [isWide, setIsWide] = useState(false);
     const [selectedCategory, setSelectedCategory] = useState('All');
 
+    const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+    const [noteToDeleteIndex, setNoteToDeleteIndex] = useState(null);
+
     //useEffect(() => {setNotes(savedNotes);}, [savedNotes]);
     useEffect(() => {
         const withIndex = savedNotes.map((note, i) => ({
@@ -60,10 +64,10 @@ const SavedNotes = ({
     }, [savedNotes]);
 
 
-    const handleDelete = (index) => {
-        if (onDeleteNote) onDeleteNote(notes[index].originalIndex);
-        setNotes(prev => prev.filter((_, i) => i !== index));
-    };
+    // const handleDelete = (index) => {
+    //     if (onDeleteNote) onDeleteNote(notes[index].originalIndex);
+    //     setNotes(prev => prev.filter((_, i) => i !== index));
+    // };
 
 
     const messageRefs = useRef([]);
@@ -139,6 +143,15 @@ const SavedNotes = ({
         }
     };
 
+    const confirmDelete = () => {
+        if (noteToDeleteIndex === null) return;
+
+        if (onDeleteNote) onDeleteNote(notes[noteToDeleteIndex].originalIndex);
+
+        setNotes((prev) => prev.filter((_, i) => i !== noteToDeleteIndex));
+        setDeleteDialogOpen(false);
+        setNoteToDeleteIndex(null);
+    };
 
     return (
         <Paper
@@ -373,6 +386,83 @@ const SavedNotes = ({
                                 {note.content}
                             </ReactMarkdown>
                         </Box>
+                        
+                        {/* --- Delete Confirmation Dialog --- */}
+                            <Dialog
+                                open={deleteDialogOpen}
+                                onClose={() => setDeleteDialogOpen(false)}
+                                container={() => document.body}
+                                BackdropProps={{ sx: { backdropFilter: 'grayscale(0.5) brightness(0.5)' } }}
+                                PaperProps={{
+                                    sx: {
+                                    borderRadius: 2,
+                                    width: 500,
+                                    px: 2,
+                                    pt: 1,
+                                    pb: 2,
+                                    bgcolor: '#F5F7FA',        // or whatever light grey
+                                    boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
+                                    }
+                                }}  
+                                >
+                                <DialogTitle
+                                sx={{
+                                    display: 'flex',
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    gap: 1,
+                                    textAlign: 'center',
+                                    justifyContent: 'center',
+                                    gap: 2,
+                                    pb: 1,
+                                    mb: 1,
+                                    color: '#687382',
+                                }}>
+                                    <Delete/> Delete Note?</DialogTitle>
+                                <DialogContent
+                                sx={{
+                                    display: 'flex',
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    textAlign: 'center',
+                                    justifyContent: 'center',
+                                    color: '#687382',
+                                    }}>
+                                    <Typography>Are you sure you want to delete this note?</Typography>
+                                </DialogContent>
+                                <DialogActions
+                                sx={{
+                                    display: 'flex',
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    textAlign: 'center',
+                                    justifyContent: 'center',
+                                    }}>
+                                    <Button 
+                                        sx={{
+                                        color: '#687382',
+                                        width: 200,
+                                        borderRadius: 999,
+                                        }}
+                                        onClick={() => setDeleteDialogOpen(false)}>Cancel</Button>
+                                    <Button
+                                    variant="contained"
+                                    sx={{
+                                        backgroundColor: '#0088d7',
+                                        py: 1,
+                                        width: 200,
+                                        borderRadius: 999,
+                                        color: '#fff',
+                                        '&:hover': {
+                                        backgroundColor: '#0072b1',
+                                        }
+                                    }}
+                                    onClick={confirmDelete}
+                                    >
+                                    Delete
+                                    </Button>
+                                </DialogActions>
+                            </Dialog>
                         {/* Bottom Bar: Delete Icon */}
                         <Box sx={{
                             display: 'flex',
@@ -380,7 +470,10 @@ const SavedNotes = ({
                             mr: -0.5
                         }}>
                             <IconButton size="small" 
-                                onClick={() => handleDelete(index)}
+                                onClick={() => {
+                                    setNoteToDeleteIndex(index);
+                                    setDeleteDialogOpen(true);
+                                }}
                                 sx={{ py: 0.5 }}>
                                 <Tooltip title="Delete" placement="bottom" arrow>
                                 <Delete sx={{ fontSize: '1rem', color: '#f08a8a' }} />
@@ -406,7 +499,6 @@ const SavedNotes = ({
                     Save and update
                 </Button>
             </Box>
-            {/* Notepad Popup */}
         </Paper>
     )
 }
