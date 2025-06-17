@@ -768,44 +768,44 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                         {formatResponse(content)}
                                     </ReactMarkdown>
                                     {msg.content.sources?.length > 0 && (
-  <Box sx={{ mt: 1 }}>
-    <Typography variant="caption" sx={{ fontWeight: 500, color: '#515151' }}>
-      Sources:
-    </Typography>
-    <Box
-      component="ul"
-      sx={{
-        pl: 2,
-        mt: 0.5,
-        mb: 1,
-        '& li': { mb: 0.5, fontSize: '0.9rem' }
-     }}
-    >
-      {msg.content.sources.map((src, i) => {
-        // strip query params, then append #page= if available
-        const base = src.document.split('?')[0];
-        const href = src.page != null
-          ? `${base}#page=${src.page}`
-          : base;
+                                    <Box sx={{ mt: 1 }}>
+                                        <Typography variant="caption" sx={{ fontWeight: 500, color: '#515151' }}>
+                                        Sources:
+                                        </Typography>
+                                        <Box
+                                        component="ul"
+                                        sx={{
+                                            pl: 2,
+                                            mt: 0.5,
+                                            mb: 1,
+                                            '& li': { mb: 0.5, fontSize: '0.9rem' }
+                                        }}
+                                        >
+                                        {msg.content.sources.map((src, i) => {
+                                            // strip query params, then append #page= if available
+                                            const base = src.document.split('?')[0];
+                                            const href = src.page != null
+                                            ? `${base}#page=${src.page}`
+                                            : base;
 
-        return (
-          <li key={i}>
-            <Link
-            href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              underline="hover"
-              sx={{ color: '#003366' }}
-            >
-              {`View Document ${i + 1}`}
-              {src.page != null && ` (Page ${src.page})`}
-            </Link>
-          </li>
-        );
-      })}
-    </Box>
-  </Box>
-)}
+                                            return (
+                                            <li key={i}>
+                                                <Link
+                                                href={href}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                underline="hover"
+                                                sx={{ color: '#003366' }}
+                                                >
+                                                {`View Document ${i + 1}`}
+                                                {src.page != null && ` (Page ${src.page})`}
+                                                </Link>
+                                            </li>
+                                            );
+                                        })}
+                                        </Box>
+                                    </Box>
+                                    )}
                                     {msg.needsDraft && (
                                         <Box sx={{ mt: 1, display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
                                             <Button
