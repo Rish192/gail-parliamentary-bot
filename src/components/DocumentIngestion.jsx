@@ -151,10 +151,10 @@ const DocumentIngestion = ({ open, onToggle }) => {
             ref={panelRef}
             sx={{
                 width: open ? (isWide ? 900 : 500) : 0,
-                height: '93vh',
+                height: '86vh',
                 position: 'fixed',
-                right: '3.5vh',
-                top: '3.5vh',
+                right: '2.5vh',
+                top: '10.5vh',
                 bgcolor: 'background.sidebar',
                 transform: 'translateZ(0)',
                 display: 'flex',
@@ -169,7 +169,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
         >
 
             <Box sx={{
-                p: 3,
+                p: 1,
                 position: 'relative',
                 bgcolor: 'background.sidebar',
                 borderBottom: '1px solid',
@@ -217,13 +217,15 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     )}
 
                 </Box>
-                <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
-                
-                
-                <Box
+                <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} /> 
+
+            </Box>    
+            <Box
                 sx={{
-                    mt: 2,
                     p: 2,
+                    mb: 1,
+                    ml: 3,
+                    mr: 3,
                     border: '1px solid #008cff',
                     borderRadius: 2,
                     boxShadow: '0px 2px 4px rgba(0,0,0,0.1)',
@@ -289,7 +291,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         </MenuItem>
                     ))}
                     </TextField>
-                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 0.5 }}>
                         <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
                             Upload a file
                         </Typography>
@@ -322,11 +324,11 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         <CloudUpload sx={{ fontSize: 40, color: '#081A33' }} /> 
                         
                         <Typography variant="caption" display="block" color="#515151"
-                        sx={{ fontWeight: 500, fontSize: 16}}>
+                        sx={{ fontWeight: 500, fontSize: 12}}>
                             Choose a file
                         </Typography>
                         <Typography variant="caption" display="block" color="#515151"
-                        sx={{ fontWeight: 500, fontSize: 16}}>
+                        sx={{ fontWeight: 500, fontSize: 12}}>
                             DOCX format, up to 10MB
                         </Typography>
                         
@@ -347,17 +349,15 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             Browse File
                         </Button>
                     </Box>
-                </Box>
-
-            </Box>     
+                </Box> 
             {stats && (
             <Box
                 sx={{
                 px: 2,
-                py:1,
+                py:0.5,
                 ml: 3,
                 mr: 3,
-                mb: 2,
+                mb: 1,
                 background: 'linear-gradient(to right, rgba(230, 240, 250, 1), rgba(204, 229, 255, 1))',
                 borderRadius: 2,
                 border: '1px solid #008cff',
@@ -378,7 +378,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                 }}
                 >
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                    <Typography sx={{ fontWeight: 500 }}>
+                    <Typography sx={{ fontSize: 12,fontWeight: 500 }}>
                     {stats.latest_document.document_name} 
                     </Typography>
                     <Typography variant="caption" sx={{ fontWeight: 500 }}>
@@ -397,7 +397,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                 p: 1,
                 ml: 3,
                 mr: 3,
-                mb: 2,
+                mb: 1,
                 bgcolor: '#FFFBEF',
                 borderRadius: 2,
                 border: '1px solid #008cff',
@@ -427,7 +427,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
             
             <Box
             sx={{
-                p: 2,
+                px: 2,
+                py: 0.5,
                 ml:3, mr:3,
                 mb:2,
                 borderRadius: 2,
@@ -451,7 +452,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     value={searchTerm}
                     onChange={e => setSearchTerm(e.target.value)}
                     sx={{
-                        mb: 1,
+                        mb: 0.5,
                         '& .MuiOutlinedInput-root': {
                             bgcolor: '#0088D614',
                             boxShadow: '0px 2px 8px #76767640',
@@ -532,9 +533,9 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             sx={{
                                 bgcolor: '#A9C7FF0D',
                                 borderRadius: 2,
-                                mb: 1,
+                                mb: 0.5,
                                 px: 2,
-                                py: 1,
+                                py: 0.5,
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'space-between',
