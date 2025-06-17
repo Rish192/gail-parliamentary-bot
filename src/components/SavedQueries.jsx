@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
     Box,
     Paper,
@@ -140,8 +140,11 @@ const SavedQueries = ({ open, onToggle }) => {
         window.dispatchEvent(new Event('saved-query'));
     };
 
+    const panelRef = useRef<HTMLDivElement>(null);
+
     return (
         <Paper
+            ref={panelRef}
             sx={{
                 width: open ? (isWide ? 900 : 500) : 0,
                 height: '93vh',
@@ -149,6 +152,7 @@ const SavedQueries = ({ open, onToggle }) => {
                 right: '2.5vh',
                 top: '3.5vh',
                 bgcolor: 'background.sidebar',
+                transform: 'translateZ(0)',
                 display: 'flex',
                 flexDirection: 'column',
                 transition: 'width 0.3s ease',
@@ -373,12 +377,20 @@ const SavedQueries = ({ open, onToggle }) => {
                         <Dialog
                             open={openDeleteDialog}
                             onClose={() => setOpenDeleteDialog(false)}
-                            container={() => document.body}
-                            BackdropProps={{ sx: { backdropFilter: 'grayscale(0.5) brightness(0.5)' } }}
+                            container={() => panelRef.current}
+                            disablePortal
+                            BackdropProps={{ sx: { 
+                                backgroundColor: 'transparent',
+                                backdropFilter: 'grayscale(0.5) brightness(0.5)' ,
+                                position: 'absolute',
+                                inset: 0,
+                            } }}
                             PaperProps={{
                                 sx: {
+                                m: 'auto',
                                 borderRadius: 2,
-                                width: 500,
+                                width: '80%',
+                                maxWidth: 400,
                                 px: 2,
                                 pt: 1,
                                 pb: 2,

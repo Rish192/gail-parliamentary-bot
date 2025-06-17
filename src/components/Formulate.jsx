@@ -207,12 +207,17 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         useEffect(() => {
             if (!content || content === lastInjectedContent) return
     setLastInjectedContent(content)
+    const userMsg = {
+        type: 'user',
+        content: originalQuery,
+        timestamp: new Date().toISOString(),
+    }
     const aiDraft = {
         type: 'ai',
         content: { error: false, answers: content,sources },
         timestamp: new Date().toISOString(),
     }
-    setMessages(prev => [...prev, aiDraft])
+    setMessages(prev => [...prev, userMsg, aiDraft])
     }, [content, lastInjectedContent, sources])
 
     const handleDraftClick = async (msgIndex) => {
