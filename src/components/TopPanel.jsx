@@ -15,12 +15,12 @@ const TopPanel = ({ layoutMode, leftSidebarOpen, setLayoutMode}) => {
 
     const [showLayoutIcons, setShowLayoutIcons] = useState(false)
     const toggleLayoutIcons = () => setShowLayoutIcons(v => !v)
-  return (
+return (
     <Box
             sx={{
                 position: 'fixed',
                 //border: '1px solid black',
-                top: '2vh',
+                top: '2.5vh',
                 marginLeft: '1vh',
                 right: '1vh',
                 width: leftSidebarOpen ? '84vw' : '95vw',
