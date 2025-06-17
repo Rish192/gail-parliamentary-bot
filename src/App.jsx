@@ -86,6 +86,7 @@ function App() {
   const [sessionDrafts, setSessionDrafts] = useState({
       [ initial.id ]: ''
   })
+  const [draftedSources,   setDraftedSources]   = useState([])
   const [sessionDraftQueries, setSessionDraftQueries] = useState({ [ initial.id ]: '' })
   const [sessionMessages, setSessionMessages] = useState({
     [initial.id]: []
@@ -261,6 +262,7 @@ function App() {
             sessionId={activeSessionID}
             setLayoutMode={setLayoutMode}
             userId={userId}
+            sources={draftedSources} 
           />
         )
       default:
@@ -268,7 +270,7 @@ function App() {
     }
   }
 
-  const handleDraftGenerated = (draftText, draftQuery) => {
+  const handleDraftGenerated = (draftText, draftQuery, sources) => {
     // save into this session’s draft
     setSessionDrafts(prev => ({
       ...prev,
@@ -278,6 +280,7 @@ function App() {
     ...prev,
     [activeSessionID]: draftQuery || ''
   }))
+    setDraftedSources(sources || [])
     // open Formulate
     setActiveRightMenu(MenuType.FORMULATE)
     setRightSidebarOpen(true)
@@ -406,6 +409,7 @@ function App() {
             dimFormulate={rightSidebarOpen }
             setLayoutMode={setLayoutMode}
             userId={userId}
+            sources={draftedSources} 
           />
 
           {renderRightMenu()}

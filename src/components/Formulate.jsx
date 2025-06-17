@@ -52,7 +52,7 @@ import expandIcon   from '../assets/expand.png'
 import fullscreenIcon from '../assets/full.png'
 import AspectRatioIcon from '@mui/icons-material/AspectRatio'
 
-const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, dimFormulate, setLayoutMode, originalQuery,userId  }) => {
+const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode, sessionId, dimFormulate, setLayoutMode, originalQuery,userId  }) => {
 
     const [message, setMessage] = useState('')
     const [messages, setMessages] = useState([])
@@ -208,11 +208,11 @@ const Formulate = ({ leftOpen ,open, onToggle, content, layoutMode, sessionId, d
     setLastInjectedContent(content)
     const aiDraft = {
         type: 'ai',
-        content: { error: false, answers: content },
+        content: { error: false, answers: content,sources },
         timestamp: new Date().toISOString(),
     }
     setMessages(prev => [...prev, aiDraft])
-    }, [content, lastInjectedContent])
+    }, [content, lastInjectedContent, sources])
 
     const handleDraftClick = async (msgIndex) => {
         const aiMsg = messages[msgIndex];
