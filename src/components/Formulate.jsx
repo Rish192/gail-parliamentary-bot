@@ -315,10 +315,10 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                     : layoutMode === 'expand'
                         ? 500
                         : 700,
-        height: '95vh',
+        height: '87.5vh',
         position: 'fixed',
         right: '1.5vh',
-        top: '2.5vh',
+        top: '10vh',
         //bgcolor: 'background.sidebar',
         bgcolor: '#FFFFFF',
         display: 'flex',
@@ -355,7 +355,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 <img src={formulateIcon} alt="Collapse" style={{ width: 24, height: 24, color: "#081A33"  }} />
                 <Typography variant="h6" sx={{ fontWeight: 600, fontSize: 16, color: "#081A33" }}>
-                    Formulate Response
+                    Generate Response
                 </Typography>
             </Box>
             {/* ─── Layout Controls (mirror MainContent but reversed) ─── */}

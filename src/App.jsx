@@ -26,6 +26,7 @@ import Formulate from './components/Formulate'
 import { MenuType } from './constants/menuTypes'
 import Text from './components/Text'
 import LoadingScreen from './components/LoadingScreen'
+import TopPanel from './components/TopPanel'
 import { v4 as uuidv4 } from 'uuid'
 
 const darkTheme = createTheme({
@@ -380,6 +381,13 @@ function App() {
             </IconButton>
           )}
 
+          <TopPanel
+            layoutMode={layoutMode}
+            leftSidebarOpen={leftSidebarOpen}
+            rightSidebarOpen={rightSidebarOpen}
+            activeRightMenu={activeRightMenu}
+            setLayoutMode={setLayoutMode}
+          />
           <MainContent
             sessions={sessions}
             key={activeSessionID}

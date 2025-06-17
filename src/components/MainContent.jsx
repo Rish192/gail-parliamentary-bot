@@ -478,8 +478,8 @@ const MainContent = ({
     return (
         <Box
             sx={{
-                marginTop: '2.5vh',
-                height: '95vh',
+                marginTop: '10vh',
+                height: '87.5vh',
                 marginLeft: '1.5vh',
                 boxShadow: '2px 0px 8px #50505040',
                 bgcolor:'#FFFFFF',
@@ -529,7 +529,7 @@ const MainContent = ({
                 <Box>
                     <Typography variant="subtitle1" 
                     sx={{ fontWeight: 600, fontSize: 16, color: '#081A33'}}>
-                        Parliamentary Queries
+                        Retrieve Response
                     </Typography>
                 </Box>
 
@@ -1339,7 +1339,7 @@ const MainContent = ({
                         modifiers={[
                             {name: 'offset',
                                 options: {
-                                    offset: [-162, 15]
+                                    offset: [-160, 20]
                                 },
                             },
                         ]}
@@ -1357,9 +1357,10 @@ const MainContent = ({
                                 p: 2,
                                 display: 'flex',
                                 flexDirection: 'column',
+                                alignItems: 'center',
                                 gap: 1.5,
                                 borderRadius: 2,
-                                width: '400px',
+                                width: '350px',
                                 backgroundColor: 'rgba(250, 250, 250, 0.95',
                                 //backgroundColor: 'transparent',
                                 boxShadow: 'none',
@@ -1367,14 +1368,12 @@ const MainContent = ({
                             }}>
 
                                 {/* Top Row: Calendar */}
-                                <Box sx={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                                {/* <Box sx={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}> */}
                                     {/* Calendar Selector */}
-                                    <Box sx={{
+                                    {/* <Box sx={{
                                         flex: 1,
-                                        maxHeight: showCalendarPanel ? 100 : 0,
                                         overflow: 'hidden',
-                                        visibility: showCalendarPanel ? 'visible' : 'hidden'
-                                    }}>
+                                    }}> */}
                                         <Box sx={{display: 'flex', gap: 1}}>
                                             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
                                                 <Typography variant="caption" sx={{ fontSize: '8px', ml: 0.5 }}>From</Typography>
@@ -1464,7 +1463,7 @@ const MainContent = ({
                                                 </Box>
                                             </Box>
 
-                                            <Typography sx={{ marginTop: '15px' }}>:</Typography>
+                                            <Typography sx={{ marginTop: 2.3 }}>:</Typography>
 
                                             <Box sx={{display: 'flex', flexDirection:'column',gap: 0.5}}>
                                                 <Typography variant='caption' sx={{ fontSize: '8px', ml: 0.5 }}>To</Typography>
@@ -1552,10 +1551,10 @@ const MainContent = ({
                                                 </Box>
                                             </Box>
                                         </Box>
-                                    </Box>
+                                    {/* </Box> */}
                                     
                                     {/* Calendar Icon */}
-                                    <Tooltip title="Date Filter" placement="right" arrow>
+                                     {/* <Tooltip title="Date Filter" placement="right" arrow>
                                     <IconButton
                                     onClick={() => setShowCalendarPanel(prev => !prev)}
                                     sx={{
@@ -1568,64 +1567,11 @@ const MainContent = ({
                                     }}>
                                         <CalendarMonthIcon />
                                     </IconButton>
-                                    </Tooltip>
-                                </Box>
+                                    </Tooltip>  */}
+                                {/* </Box> */}
 
                                 {/* Bottom Row: Similarity */}
-                                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                    {/* Similarity Panel */}
-                                    <Box sx={{
-                                        flex: 1,
-                                        // transition: 'max-height 0.3s ease',
-                                        width: '10%',
-                                        maxHeight: showSimilarityPanel ? 50 : 0,
-                                        overflow: 'hidden',
-                                        visibility: showSimilarityPanel ? 'visible' : 'hidden'
-                                    }}>
-                                        <Box sx={{ px: 0.5, backgroundColor: "#fff", borderRadius: '8px',
-                                            display: 'flex', flexDirection: 'column', gap: 0.5, }}>
-                                                <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                                                    <Typography sx={{ fontSize: '10px' }} variant="caption">Similarity Score</Typography>
-                                                    <TextField type="number" value={cutoff.toFixed(2)} onChange={(e) => {
-                                                        let value = parseFloat(e.target.value)
-                                                        if (!isNaN(value)) {
-                                                            value= Math.min(Math.max(value, 0), 1)
-                                                            setCutoff(value)
-                                                        }
-                                                    }}
-                                                        inputProps={{ step: 0.01, min: 0, max: 1, style: { padding: '1px', width: '40px', fontSize: '10px' } }}
-                                                        InputProps={{ sx: { fontSize: '10px' } }}
-                                                        size="small"
-                                                    />
-                                                </Box>
-                                                <Slider value={cutoff} min={0} max={1} step={0.01} valueLabelDisplay="auto" onChange={(_, v) => setCutoff(v)}
-                                                    sx={{
-                                                        height: 4,
-                                                        width: '90%',
-                                                        px: 0.5,
-                                                        '& .MuiSlider-thumb': { width: 10, height: 10 },
-                                                        '& .MuiSlider-track': { height: 4 },
-                                                        '& .MuiSlider-rail': { height: 4 }
-                                                    }}
-                                                />
-                                        </Box>
-                                    </Box>
-                                    {/* Similarity Icon */}
-                                    <Tooltip title="Similarity Score" placement="right" arrow>
-                                    <IconButton
-                                    onClick={() => setShowSimilarityPanel(prev => !prev)}
-                                    sx={{
-                                        color: '#FFD95C',
-                                        backgroundColor: '#fff',
-                                        width: '45px',
-                                        height: '45px',
-                                        borderRadius: '8px',
-                                        ml: 1
-                                    }}>
-                                        <SpeedIcon />
-                                    </IconButton>
-                                    </Tooltip>
-                                </Box>
+                                
 
                             </Paper>
                             {/* </ClickAwayListener> */}
@@ -1642,24 +1588,24 @@ const MainContent = ({
                         {/* Top Row: Mic + Input + Send */}
 
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <Tooltip title="Mic" placement="top" arrow>
-                            <IconButton
-                                sx={{
-                                    bgcolor: '#FFD95C',
-                                    width: '36px',
-                                    height: '36px',
-                                    borderRadius: '8px',
-                                    boxShadow: '2px 2px 8px #9A9A9A40',
-                                    color: '#515151',
-                                    '&:hover': {
-                                        bgcolor: '#FFCB42',
-                                    },
-                                }}
-                                onClick={() => {/* Handle Mic */}}
-                            >
-                                <Mic sx={{ fontSize: 18 }} />
-                            </IconButton>
-                        </Tooltip>
+                            <Tooltip title="Mic" placement="top" arrow>
+                                <IconButton
+                                    sx={{
+                                        bgcolor: '#FFD95C',
+                                        width: '36px',
+                                        height: '36px',
+                                        borderRadius: '8px',
+                                        boxShadow: '2px 2px 8px #9A9A9A40',
+                                        color: '#515151',
+                                        '&:hover': {
+                                            bgcolor: '#FFCB42',
+                                        },
+                                    }}
+                                    onClick={() => {/* Handle Mic */}}
+                                >
+                                    <Mic sx={{ fontSize: 18 }} />
+                                </IconButton>
+                            </Tooltip>
 
                             <TextField
                                 fullWidth
@@ -1690,7 +1636,52 @@ const MainContent = ({
                                     },
                                 }}
                             />
-                            <Tooltip title="Filter Options" placement="top" arrow>
+                            
+                            {/* Similarity Panel */}
+                            <Box sx={{
+                                minWidth: 250,
+                                height: '36px',
+                                px: 0.5,
+                                
+                                backgroundColor: '#fff',
+                                borderRadius: '8px',
+                                boxShadow: '2px 2px 8px #9A9A9A40',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                // flex: 1,
+                                // width: '10%',
+                                // maxHeight: showSimilarityPanel ? 50 : 0,
+                                // overflow: 'hidden',
+                                // visibility: showSimilarityPanel ? 'visible' : 'hidden'
+                            }}>
+                                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                    <Typography sx={{ fontSize: '10px' }} variant="caption">Similarity Score</Typography>
+                                    <TextField type="number" value={cutoff.toFixed(2)} 
+                                        onChange={(e) => {
+                                        let value = parseFloat(e.target.value)
+                                        if (!isNaN(value)) {
+                                            value= Math.min(Math.max(value, 0), 1)
+                                            setCutoff(value)
+                                        }
+                                    }}
+                                        inputProps={{ step: 0.01, min: 0, max: 1, style: { padding: '1px', width: '40px', fontSize: '10px' } }}
+                                        InputProps={{ sx: { fontSize: '10px' } }}
+                                        size="small"
+                                    />
+                                </Box>
+                                <Slider value={cutoff} min={0} max={1} step={0.01} valueLabelDisplay="auto" onChange={(_, v) => setCutoff(v)}
+                                    sx={{
+                                        height: 4,
+                                        width: '90%',
+                                        px: 0.5,
+                                        '& .MuiSlider-thumb': { width: 10, height: 10 },
+                                        '& .MuiSlider-track': { height: 4 },
+                                        '& .MuiSlider-rail': { height: 4 }
+                                    }}
+                                />
+                            </Box>
+                            
+                            <Tooltip title="Date Filter" placement="top" arrow>
                                 <IconButton
                                     ref={filterButtonRef}
                                     onClick={handleFilterIconClick}
@@ -1706,48 +1697,48 @@ const MainContent = ({
                                         },
                                     }}
                                     >
-                                    <FilterAltIcon sx={{ fontSize: 18 }} />
+                                    <CalendarMonthIcon sx={{ fontSize: 18 }} />
                                 </IconButton>
                             </Tooltip>
                             <Box sx={{ position: 'relative', display: 'inline-block' }}>
 
-                            <IconButton
-                                onClick={onNotepadToggle}
-                                sx={{
-                                    position: 'absolute',
-                                    top: -68,
-                                    left: '50%',
-                                    transform: 'translateX(-50%)',
-                                    p: 1,
-                                    color: '#515151',
-                                    bgcolor: '#ffd24e',
-                                    '&:hover': { bgcolor: '#ffd24e' },
-                                    display: 'none'
-                                }}
-                                >
-                                <EditNoteIcon sx={{ fontSize: 18 }}  />
-                            </IconButton>
-
-                            {/* your existing Send button */}
-                            <Tooltip title="Send" placement="top" arrow>
                                 <IconButton
+                                    onClick={onNotepadToggle}
                                     sx={{
-                                        bgcolor: '#FFD95C',
-                                        width: '36px',
-                                        height: '36px',
-                                        borderRadius: '8px',
-                                        boxShadow: '2px 2px 8px #9A9A9A40',
+                                        position: 'absolute',
+                                        top: -68,
+                                        left: '50%',
+                                        transform: 'translateX(-50%)',
+                                        p: 1,
                                         color: '#515151',
-                                        '&:hover': { bgcolor: '#FFCB42' },
+                                        bgcolor: '#ffd24e',
+                                        '&:hover': { bgcolor: '#ffd24e' },
+                                        display: 'none'
                                     }}
-                                    onClick={handleSend}
                                     >
-                                    <Send sx={{ fontSize: 18 }} />
+                                    <EditNoteIcon sx={{ fontSize: 18 }}  />
                                 </IconButton>
-                            </Tooltip>
+
+                                {/* your existing Send button */}
+                                <Tooltip title="Send" placement="top" arrow>
+                                    <IconButton
+                                        sx={{
+                                            bgcolor: '#FFD95C',
+                                            width: '36px',
+                                            height: '36px',
+                                            borderRadius: '8px',
+                                            boxShadow: '2px 2px 8px #9A9A9A40',
+                                            color: '#515151',
+                                            '&:hover': { bgcolor: '#FFCB42' },
+                                        }}
+                                        onClick={handleSend}
+                                        >
+                                        <Send sx={{ fontSize: 18 }} />
+                                    </IconButton>
+                                </Tooltip>
                             </Box>
                         </Box>
-                        </Box>
+                    </Box>
 
                         {/* Bottom Row: 2 Left buttons + 1 Right button */}
                         {/* */}
