@@ -512,15 +512,15 @@ const MainContent = ({
     return (
         <Box
             sx={{
-                marginTop: '10vh',
-                height: '87.5vh',
+                marginTop: '9vh',
+                height: '88.5vh',
                 marginLeft: '1vw',
                 //marginRight: '0.25vw',
                 boxShadow: '2px 0px 8px #50505040',
                 bgcolor:'#FFFFFF',
                 border: '1px solid #E0E7F0',
                 borderRadius: layoutMode === 'expand' || layoutMode === 'collapse' 
-                    || layoutMode === 'fullscreenFormulate' || layoutMode === 'fullscreenMain' || layoutMode === 'fifty-fifty'
+                    || layoutMode === 'fullscreenFormulate' || layoutMode === 'fullscreenMain' || layoutMode === 'fiftyfifty'
                     ? '15px 0 0 15px'  
                     : '15px',          
                 overflow: 'hidden', 
@@ -532,18 +532,15 @@ const MainContent = ({
                     xs: '90%',
                     sm: '94.5%',
                     md: layoutMode === 'fullscreenMain'
-                    ? 'calc(97% - 36px)'
+                    ? 'calc(97% - 1.3vw)'
                     : layoutMode === 'fullscreenFormulate'
-                    ? 42
+                    ? '2.2vw'
                         : layoutMode === 'expand'
-                        ? 'calc(100% - 538px)'
+                        ? (leftSidebarOpen? 'calc(100% - 28vw)':'calc(100% - 37.5vw)' )
                         : layoutMode === 'collapse'
-                            ? 'calc(100% - 938px)'
-                            : rightSidebarOpen
-                            ? (activeRightMenu === MenuType.FORMULATE ? 'calc(100% - 738px)' : 'calc(100% - 538px)')
-                            : 
-                            layoutMode === 'fifty-fifty'
-                            ? '97%': '97%',
+                            ? (leftSidebarOpen? 'calc(100% - 64.5vw)':'calc(100% - 74vw)' )
+                            : layoutMode === 'fiftyfifty'
+                            ? (leftSidebarOpen? 'calc(100% - 43.7vw)':'calc(100% - 52.2vw)' ): '97%',
                 },
                 transition: 'max-width 0.3s ease',
                 filter: dimMainContent ? 'grayscale(0.5) brightness(0.5)' : 'none',

@@ -363,20 +363,19 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         sx={{
         width:
         layoutMode === 'fullscreenFormulate'
-            ? (leftOpen ?  `calc(100vw - 17vw)`: `calc(100vw - 6vw - 28px)`)
+            ? (leftOpen ?  `calc(100vw - 16.75vw)`: `calc(100vw - 7.2vw)`)
             : layoutMode === 'fullscreenMain'
-                ? 42
-                : layoutMode === 'collapse'
-                    ? 900
+                ? '2.2vw'
+                : layoutMode === 'collapse' 
+                    ? (leftOpen ?  '62.5vw': '72vw' )
                     : layoutMode === 'expand'
-                        ? 500
-                        : 
-                        layoutMode === 'fifty-fifty'
-                        ? 700 : 700,
-        height: '87.5vh',
+                        ? (leftOpen ?  '26vw': '35.5vw' )
+                        : layoutMode === 'fiftyfifty'?
+                            (leftOpen ?  '41.7vw': '50.2vw' ) : '44.2vw',
+        height: '88.5vh',
         position: 'fixed',
         right: '1vw',
-        top: '10vh',
+        top: '9vh',
         //bgcolor: 'background.sidebar',
         bgcolor: '#FFFFFF',
         display: 'flex',
@@ -389,7 +388,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         //borderColor: 'divider',
         zIndex: 1050,
         borderRadius: layoutMode === 'expand' || layoutMode === 'collapse' 
-            || layoutMode === 'fullscreenFormulate' || layoutMode === 'fullscreenMain' || layoutMode === 'fifty-fifty'
+            || layoutMode === 'fullscreenFormulate' || layoutMode === 'fullscreenMain' || layoutMode === 'fiftyfifty'
             ? '0 15px 15px 0'  
             : '15px',          
         }}

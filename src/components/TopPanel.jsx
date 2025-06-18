@@ -22,7 +22,6 @@ return (
                 position: 'fixed',
                 //border: '1px solid black',
                 top: '2.5vh',
-                marginLeft: '1vh',
                 right: '1vh',
                 width: leftSidebarOpen ? `calc(100vw - 14vw)`: `calc(100vw - 4.5vw)`,
                 transition: 'width 0.3s ease',
@@ -31,7 +30,6 @@ return (
                 justifyContent: 'space-between',
                 gap: 1,
                 alignItems: 'center',
-                px: '0.5vh', 
                 zIndex: 1000,
                 bgcolor:'none'
             }}
@@ -68,7 +66,8 @@ return (
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'flex-end',
-                        p: 1.5,
+                        px: 1.5,
+                        py: 1.4,
                         transition: 'width 0.3s ease',
                     }}
                 >
@@ -81,7 +80,7 @@ return (
                                 <img src={expandIcon} alt="Expand" style={{ width: 20, height: 20 }} />
                             </IconButton>
                             <IconButton size="small" 
-                            onClick={() => setLayoutMode('fifty-fifty')}
+                            onClick={() => setLayoutMode('fiftyfifty')}
                             >
                                 <img src={fiftyfiftyIcon} alt="50-50" style={{ width: 17, height: 17 }} />
                             </IconButton>
