@@ -370,7 +370,9 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                     ? 900
                     : layoutMode === 'expand'
                         ? 500
-                        : 700,
+                        : 
+                        layoutMode === 'fifty-fifty'
+                        ? 700 : 700,
         height: '87.5vh',
         position: 'fixed',
         right: '1vw',
