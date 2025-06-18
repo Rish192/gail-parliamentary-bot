@@ -394,6 +394,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             size="small"
                             sx={{
                                 mt: 1,
+                                mb:1,
                                 width: '90%',
                                 '& label': {
                                 color: '#081A33', // Label color
@@ -441,8 +442,13 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 <MenuItem
                                 key={cat}
                                 value={cat.toLowerCase().replace(/ /g,'_')}
+                                sx={{
+                                    display: 'block',           // Force block layout
+                                    textAlign: 'left',  }}
                                 >
-                                {cat}
+                                <Typography variant="body2" sx={{ textAlign: 'left' }}>
+                                    {cat}
+                                </Typography>
                                 </MenuItem>
                             ))}
                             </TextField>
