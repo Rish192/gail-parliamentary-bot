@@ -80,14 +80,14 @@ return (
                         <IconButton size="small" onClick={() => setLayoutMode('fullscreenMain')}>
                             <img src={mainFullIcon} alt="Expand Main / Collapse Formulate" style={{ width: 20, height: 20 }} />
                         </IconButton>
-                        <IconButton size="small" onClick={() => setLayoutMode('collapse')}>
+                        <IconButton size="small" onClick={() => setLayoutMode('expand')}>
                             <img src={expandIcon} alt="Expand Main / Collapse Formulate" style={{ width: 20, height: 20 }} />
                         </IconButton>
-                        <IconButton size="small" onClick={() => setLayoutMode('expand')}>
+                        <IconButton size="small" onClick={() => setLayoutMode('collapse')}>
                             <img src={collapseIcon} alt="Collapse Main / Expand Formulate" style={{ width: 20, height: 20 }} />
                         </IconButton>
                         <IconButton size="small" onClick={() => setLayoutMode('fullscreenFormulate')}>
-                            <img src={formulateFullIcon} alt="Hide Formulate" style={{ width: 20, height: 20 }} />
+                            <img src={formulateFullIcon} alt="Collapse Main / Expand Formulate" style={{ width: 20, height: 20 }} />
                         </IconButton>
                         </Box>
                     )}

@@ -1352,6 +1352,15 @@ const MainContent = ({
                                 setShowSimilarityPanel(false);
                             }
                         }}> */}
+                        <ClickAwayListener
+                            onClickAway={(event) => {
+                                if (
+                                    filterButtonRef.current &&
+                                    filterButtonRef.current.contains(event.target)
+                                ) return;
+
+                                setShowFilterOptions(false);
+                            }}>
                             <Paper 
                             sx={{
                                 p: 2,
@@ -1363,7 +1372,7 @@ const MainContent = ({
                                 width: '350px',
                                 backgroundColor: 'rgba(250, 250, 250, 0.95',
                                 //backgroundColor: 'transparent',
-                                boxShadow: 'none',
+                                boxShadow: '2px 2px 8px #9A9A9A40',
                                 border: 'none'
                             }}>
 
@@ -1575,6 +1584,7 @@ const MainContent = ({
 
                             </Paper>
                             {/* </ClickAwayListener> */}
+                            </ClickAwayListener>
                     </Popper>
                     
                     {/* Wrapper for Input + Below Buttons */}
@@ -1639,7 +1649,7 @@ const MainContent = ({
                             
                             {/* Similarity Panel */}
                             <Box sx={{
-                                minWidth: 250,
+                                minWidth: 150,
                                 height: '36px',
                                 px: 0.5,
                                 
@@ -1654,7 +1664,7 @@ const MainContent = ({
                                 // overflow: 'hidden',
                                 // visibility: showSimilarityPanel ? 'visible' : 'hidden'
                             }}>
-                                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: -0.5 }}>
                                     <Typography sx={{ fontSize: '10px' }} variant="caption">Similarity Score</Typography>
                                     <TextField type="number" value={cutoff.toFixed(2)} 
                                         onChange={(e) => {
@@ -1664,12 +1674,17 @@ const MainContent = ({
                                             setCutoff(value)
                                         }
                                     }}
-                                        inputProps={{ step: 0.01, min: 0, max: 1, style: { padding: '1px', width: '40px', fontSize: '10px' } }}
-                                        InputProps={{ sx: { fontSize: '10px' } }}
+                                        inputProps={{ 
+                                            step: 0.01, min: 0, max: 1, 
+                                            style: { padding: '1px', width: '40px', fontSize: '10px' } }}
+                                        InputProps={{ 
+                                            sx: { fontSize: '10px' } }}
                                         size="small"
                                     />
                                 </Box>
-                                <Slider value={cutoff} min={0} max={1} step={0.01} valueLabelDisplay="auto" onChange={(_, v) => setCutoff(v)}
+                                <Slider value={cutoff} min={0} max={1} step={0.01} 
+                                        valueLabelDisplay="auto" 
+                                        onChange={(_, v) => setCutoff(v)}
                                     sx={{
                                         height: 4,
                                         width: '90%',
