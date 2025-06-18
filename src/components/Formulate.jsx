@@ -389,7 +389,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         //borderColor: 'divider',
         zIndex: 1050,
         borderRadius: layoutMode === 'expand' || layoutMode === 'collapse' 
-            || layoutMode === 'fullscreenFormulate' || layoutMode === 'fullscreenMain'
+            || layoutMode === 'fullscreenFormulate' || layoutMode === 'fullscreenMain' || layoutMode === 'fifty-fifty'
             ? '0 15px 15px 0'  
             : '15px',          
         }}

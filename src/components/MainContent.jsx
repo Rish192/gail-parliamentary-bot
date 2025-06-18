@@ -520,7 +520,7 @@ const MainContent = ({
                 bgcolor:'#FFFFFF',
                 border: '1px solid #E0E7F0',
                 borderRadius: layoutMode === 'expand' || layoutMode === 'collapse' 
-                    || layoutMode === 'fullscreenFormulate' || layoutMode === 'fullscreenMain'
+                    || layoutMode === 'fullscreenFormulate' || layoutMode === 'fullscreenMain' || layoutMode === 'fifty-fifty'
                     ? '15px 0 0 15px'  
                     : '15px',          
                 overflow: 'hidden', 
