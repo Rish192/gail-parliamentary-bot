@@ -80,7 +80,7 @@ return (
                                 <img src={expandIcon} alt="Expand" style={{ width: 20, height: 20 }} />
                             </IconButton>
                             <IconButton size="small" 
-                            //</Box>onClick={() => setLayoutMode('expand')}
+                            onClick={() => setLayoutMode('fifty-fifty')}
                             >
                                 <img src={expandIcon} alt="50-50" style={{ width: 20, height: 20 }} />
                             </IconButton>

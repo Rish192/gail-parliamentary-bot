@@ -541,7 +541,9 @@ const MainContent = ({
                             ? 'calc(100% - 938px)'
                             : rightSidebarOpen
                             ? (activeRightMenu === MenuType.FORMULATE ? 'calc(100% - 738px)' : 'calc(100% - 538px)')
-                            : '97%',
+                            : 
+                            layoutMode === 'fifty-fifty'
+                            ? '97%': '97%',
                 },
                 transition: 'max-width 0.3s ease',
                 filter: dimMainContent ? 'grayscale(0.5) brightness(0.5)' : 'none',
