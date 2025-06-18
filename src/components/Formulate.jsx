@@ -1216,6 +1216,9 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
 
                         <TextField
                             fullWidth
+                            multiline
+                            minRows={1}
+                            maxRows={3}
                             variant="outlined"
                             placeholder="Ask or search anything..."
                             value={message}
@@ -1223,10 +1226,11 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                             onKeyPress={(e) => e.key === 'Enter' && handleSend()}
                             sx={{
                                 '& .MuiOutlinedInput-root': {
-                                    borderRadius: '8px',
-                                    height: '36px',
-                                    color:'#878787',
-                                    backgroundColor: '#FFD95C1A',
+                                        borderRadius: '8px',
+                                        
+                                        color:'#878787',
+                                        backgroundColor: '#FFD95C1A',
+                                        padding: 0,
                                     '& fieldset': {
                                         borderColor: '#51515133',
                                     },
@@ -1236,6 +1240,22 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                     '&.Mui-focused fieldset': {
                                         borderColor: '#515151',
                                     },
+                                    '& textarea': {
+                                        overflowY: 'auto',
+
+                                        '&::-webkit-scrollbar': {
+                                            width: '4px',
+                                        },
+                                        '&::-webkit-scrollbar-track': {
+                                            background: 'transparent',
+                                        },
+                                        '&::-webkit-scrollbar-thumb': {
+                                            backgroundColor: '#0088d7',
+                                            borderRadius: '3px',
+                                        },
+                                        scrollbarWidth: 'thin',
+                                        scrollbarColor: '#0088d7 transparent',
+                                    }
                                 },
                                 '& .MuiOutlinedInput-input': {
                                     padding: '8px 14px',
