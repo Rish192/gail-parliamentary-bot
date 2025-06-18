@@ -281,7 +281,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             size="small"
                             sx={{
                                 mt: 1,
-                                width: '100%',
+                                width: '90%',
                                 '& label': {
                                 color: '#081A33', // Label color
                                 fontWeight: 500,
@@ -346,11 +346,11 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             <CloudUpload sx={{ fontSize: 40, color: '#081A33' }} /> 
                             
                             <Typography variant="caption" display="block" color="#515151"
-                            sx={{ fontWeight: 500, fontSize: 12}}>
+                            sx={{ fontWeight: 500, fontSize: 12, mt: -1}}>
                                 Choose a file
                             </Typography>
                             <Typography variant="caption" display="block" color="#515151"
-                            sx={{ fontWeight: 500, fontSize: 12}}>
+                            sx={{ fontWeight: 500, fontSize: 12, mt: -1}}>
                                 DOCX format, up to 10MB
                             </Typography>
                             
@@ -514,7 +514,6 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     
                     <Box
                     sx={{
-                        px: 1,
                         flexGrow: 1,
                         overflowY: 'auto !important',
                         overflowX: 'hidden',
