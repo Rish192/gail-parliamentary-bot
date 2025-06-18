@@ -1368,14 +1368,14 @@ const MainContent = ({
                             }}
                                 inputProps={{ 
                                     step: 0.01, min: 0, max: 1, 
-                                    style: { padding: '0px', width: '40px', fontSize: '10px' } }}
+                                    style: { padding: '0px 1px', width: '40px', fontSize: '10px' } }}
                                 InputProps={{ 
-                                    sx: { fontSize: '10px' } }}
+                                    sx: {fontSize: '10px', } }}
                                 size="small"
                             />
                         </Box>
                         <Slider value={cutoff} min={0} max={1} step={0.01} 
-                                valueLabelDisplay="auto" 
+                                // valueLabelDisplay="auto" 
                                 onChange={(_, v) => setCutoff(v)}
                             sx={{
                                 height: 4,
