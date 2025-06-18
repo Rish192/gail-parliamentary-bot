@@ -169,10 +169,10 @@ const DocumentIngestion = ({ open, onToggle }) => {
             <Paper
                 sx={{
                     width: open ? (isWide ? 900 : 500) : 0,
-                    height: '86.5vh',
+                    height: '87.5vh',
                     position: 'fixed',
-                    right: '2vh',
-                    top: '10.5vh',
+                    right: '1.4vw',
+                    top: '9.5vh',
                     bgcolor: 'background.sidebar',
                     display: 'flex',
                     flexDirection: 'column',
