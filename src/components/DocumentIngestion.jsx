@@ -20,7 +20,7 @@ import {
     MenuItem,
     Tooltip,
     Dialog, DialogTitle, DialogContent, DialogActions,
-    Snackbar, Fade, SnackbarContent, LinearProgress,
+    Backdrop, Snackbar, Fade, SnackbarContent, LinearProgress,
     GlobalStyles
 } from '@mui/material'
 import {
@@ -161,6 +161,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
     }
 
     const panelRef = useRef<HTMLDivElement>(null);
+    const uploadBoxRef = useRef(null);
 
     return (
         <>
@@ -237,7 +238,9 @@ const DocumentIngestion = ({ open, onToggle }) => {
 
                 </Box>    
                 <Box
+                    ref={uploadBoxRef}
                     sx={{
+                        position: 'relative', 
                         p: 2,
                         mb: 1,
                         ml: 3,
@@ -246,6 +249,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         border: '1px solid #008cff',
                         borderRadius: 2,
                         boxShadow: '0px 2px 4px rgba(0,0,0,0.1)',
+                        transform: 'translateZ(0)',
                     }}>
                         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 0.5 }}>
                             <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
@@ -254,7 +258,117 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             <InsertDriveFileIcon sx={{ color: '#081A33', fontWeight: 600, fontSize: 16  }} />
                         </Box>
 
-                        
+                        {uploadSnackOpen && (
+                            <Backdrop
+                            open
+                            container={() => uploadBoxRef.current}
+                            sx={{
+                                position: 'absolute',
+                                top: 0, left: 0,
+                                width: '100%', height: '100%',
+                                backdropFilter: 'blur(2px)',
+                                backgroundColor: 'rgba(255,255,255,0)',
+                                zIndex: theme => theme.zIndex.snackbar - 1,
+                            }}
+                            />
+                        )}
+                        {/* upload notification */}
+                        <Snackbar
+                        open={uploadSnackOpen}
+                        container={() => uploadBoxRef.current}
+                        anchorOrigin={{ vertical: 'center', horizontal: 'center' }}
+                        TransitionComponent={Fade}
+                        key={uploadProgressKey}
+                        sx={{ position: 'absolute',
+                            top: '0%',
+                            }} 
+                        >
+                        <SnackbarContent
+                            sx={{
+                                position: 'relative',
+                                overflow: 'hidden',
+                                mr: 1,
+                                mt: 1,
+                            backgroundColor:
+                                uploadStatus === 'success'
+                                ? '#e6f4ea'
+                                : uploadStatus === 'error'
+                                ? '#fce8e6'
+                                : '#f0f0f0',
+                            color: '#081A33',
+                            border: `1px solid ${
+                                uploadStatus === 'success'
+                                ? '#137333'
+                                : uploadStatus === 'error'
+                                ? '#d93025'
+                                : '#999'
+                            }`,
+                            borderRadius: 2,
+                            boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
+                            width: 360,
+                            px: 2,
+                            pt: 1,
+                            pb: 0.5,
+                            fontFamily: 'Inter, sans-serif',
+                            }}
+                            message={
+                            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                                {uploadStatus === 'success' && (
+                                    <CheckCircleIcon sx={{ color: '#137333', fontSize: 20 }} />
+                                )}
+                                {uploadStatus === 'error' && (
+                                    <ErrorIcon sx={{ color: '#d93025', fontSize: 20 }} />
+                                )}
+                                <Typography fontWeight={600} fontSize={14} sx={{ color: '#081A33' }}>
+                                    {uploadStatus === 'success' && 'Upload successful'}
+                                    {uploadStatus === 'error' && 'Upload failed'}
+                                    {uploadStatus === 'loading' && 'Uploading document...'}
+                                </Typography>
+                                </Box>
+
+                                {uploadStatus === 'loading' && (
+                                    <Box
+                                        sx={{
+                                        position: 'absolute',
+                                        bottom: 0,
+                                        left: 0,
+                                        width: '100%',
+                                        height: 4,
+                                        bgcolor: '#f0f0f0',
+                                        overflow: 'hidden',
+                                        }}
+                                    >
+                                        <Box
+                                        sx={{
+                                            height: '100%',
+                                            bgcolor: '#0088D6',
+                                            animation: `toastProgress ${uploadDuration}s linear forwards`,
+                                        }}
+                                        />
+                                    </Box>
+                                )}
+                                {uploadStatus !== 'loading' && (
+                                <Typography variant="caption" sx={{ color: '#081A33' }}>
+                                    This message will close in 4 seconds.
+                                </Typography>
+                                )}
+                            </Box>
+                            }
+                            action={
+                                <>
+                                    <NotificationsIcon sx={{ color: '#081A33', mr: 1, fontSize: 20 }} />
+                                    <IconButton
+                                        size="small"
+                                        onClick={() => setUploadSnackOpen(false)}
+                                        sx={{ color: '#081A33' }}
+                                    >
+                                        <CloseIcon sx={{ fontSize: 16 }} />
+                                    </IconButton>
+                                </>
+                            }
+                        />
+                        </Snackbar>
                         <Box
                             sx={{
                                 border: 'none',
@@ -605,7 +719,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 onClose={() => setOpenDeleteDialog(false)}
                                 container={() => panelRef.current}
                                 disablePortal
-                                BackdropProps={{ sx: { backgroundColor: 'rgba(124, 125, 126, 0.25)' ,
+                                BackdropProps={{ sx: { backgroundColor: 'rgba(255, 255, 255, 0)' , backdropFilter: 'blur(1px)',
                                     position: 'absolute',
                                     inset: 0,
                                 } }}
@@ -696,99 +810,6 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     </Box>
 
                 </Box>
-                {/* upload notification */}
-                <Snackbar
-                open={uploadSnackOpen}
-                anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-                TransitionComponent={Fade}
-                key={uploadProgressKey}
-                >
-                <SnackbarContent
-                    sx={{
-                        position: 'relative',
-                        overflow: 'hidden',
-                        mr: 1,
-                        mt: 1,
-                    backgroundColor:
-                        uploadStatus === 'success'
-                        ? '#e6f4ea'
-                        : uploadStatus === 'error'
-                        ? '#fce8e6'
-                        : '#f0f0f0',
-                    color: '#081A33',
-                    border: `1px solid ${
-                        uploadStatus === 'success'
-                        ? '#137333'
-                        : uploadStatus === 'error'
-                        ? '#d93025'
-                        : '#999'
-                    }`,
-                    borderRadius: 2,
-                    boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
-                    width: 360,
-                    px: 2,
-                    pt: 1,
-                    pb: 0.5,
-                    fontFamily: 'Inter, sans-serif',
-                    }}
-                    message={
-                    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        {uploadStatus === 'success' && (
-                            <CheckCircleIcon sx={{ color: '#137333', fontSize: 20 }} />
-                        )}
-                        {uploadStatus === 'error' && (
-                            <ErrorIcon sx={{ color: '#d93025', fontSize: 20 }} />
-                        )}
-                        <Typography fontWeight={600} fontSize={14} sx={{ color: '#081A33' }}>
-                            {uploadStatus === 'success' && 'Upload successful'}
-                            {uploadStatus === 'error' && 'Upload failed'}
-                            {uploadStatus === 'loading' && 'Uploading document...'}
-                        </Typography>
-                        </Box>
-
-                        {uploadStatus === 'loading' && (
-                            <Box
-                                sx={{
-                                position: 'absolute',
-                                bottom: 0,
-                                left: 0,
-                                width: '100%',
-                                height: 4,
-                                bgcolor: '#f0f0f0',
-                                overflow: 'hidden',
-                                }}
-                            >
-                                <Box
-                                sx={{
-                                    height: '100%',
-                                    bgcolor: '#0088D6',
-                                    animation: `toastProgress ${uploadDuration}s linear forwards`,
-                                }}
-                                />
-                            </Box>
-                        )}
-                        {uploadStatus !== 'loading' && (
-                        <Typography variant="caption" sx={{ color: '#081A33' }}>
-                            This message will close in 4 seconds.
-                        </Typography>
-                        )}
-                    </Box>
-                    }
-                    action={
-                        <>
-                            <NotificationsIcon sx={{ color: '#081A33', mr: 1, fontSize: 20 }} />
-                            <IconButton
-                                size="small"
-                                onClick={() => setUploadSnackOpen(false)}
-                                sx={{ color: '#081A33' }}
-                            >
-                                <CloseIcon sx={{ fontSize: 16 }} />
-                            </IconButton>
-                        </>
-                    }
-                />
-                </Snackbar>
             </Paper>
         </>
     )
