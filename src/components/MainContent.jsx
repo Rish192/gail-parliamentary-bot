@@ -514,7 +514,8 @@ const MainContent = ({
             sx={{
                 marginTop: '10vh',
                 height: '87.5vh',
-                marginLeft: '1.5vh',
+                marginLeft: '1vw',
+                //marginRight: '0.25vw',
                 boxShadow: '2px 0px 8px #50505040',
                 bgcolor:'#FFFFFF',
                 border: '1px solid #E0E7F0',
@@ -527,14 +528,13 @@ const MainContent = ({
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 2,
-                ml: 3,
                 maxWidth: {
                     xs: '90%',
                     sm: '94.5%',
                     md: layoutMode === 'fullscreenMain'
                     ? 'calc(97% - 36px)'
                     : layoutMode === 'fullscreenFormulate'
-                    ? 36
+                    ? 42
                         : layoutMode === 'expand'
                         ? 'calc(100% - 538px)'
                         : layoutMode === 'collapse'

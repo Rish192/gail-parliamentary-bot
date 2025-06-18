@@ -23,7 +23,7 @@ return (
                 top: '2.5vh',
                 marginLeft: '1vh',
                 right: '1vh',
-                width: leftSidebarOpen ? '84vw' : '95vw',
+                width: leftSidebarOpen ? `calc(100vw - 14vw)`: `calc(100vw - 4.5vw)`,
                 transition: 'width 0.3s ease',
                 height: '6vh',
                 display: 'flex',
@@ -35,65 +35,61 @@ return (
                 bgcolor:'none'
             }}
         >
-            {/* Left Paper */}
-            <Paper
-                elevation={1}
-                sx={{
-                    height: '100%',
-                    width: '96%',
-                    borderRadius: '15px',
-                    bgcolor: '#FFFFFF',
-                    display: 'flex',
-                    alignItems: 'center',
-                }}
-            >
-                <Box sx={{
-                    ml: 2,
-                }}>
-                    <Typography variant="subtitle1" 
-                    sx={{ fontWeight: 600, fontSize: 16, color: '#081A33'}}>
+            <Box sx={{ display: 'flex', width: '100%', gap: 1 }}>
+                {/* Left Box - Parliamentary Bot */}
+                <Paper
+                    elevation={1}
+                    sx={{
+                        flex: 1,
+                        height: '100%',
+                        borderRadius: '15px',
+                        bgcolor: '#FFFFFF',
+                        display: 'flex',
+                        alignItems: 'center',
+                        p: 1.5,
+                    }}
+                >
+                    <Typography
+                        variant="subtitle1"
+                        sx={{ fontWeight: 600, fontSize: 16, color: '#081A33' }}
+                    >
                         Parliamentary Bot
                     </Typography>
-                </Box>
-            </Paper>
+                </Paper>
 
-            {/* Right Paper */}
-            <Paper
-                elevation={1}
-                sx={{
-                    height: '100%',
-                    width: showLayoutIcons ? '15%' : '4%',
-                    borderRadius: '15px',
-                    bgcolor: '#FFFFFF',
-                    display: 'flex',
-                    justifyContent: 'flex-end',
-                    alignItems: 'center',
-                    position: 'relative',
-                    overflow: 'hidden',
-                    px: 2,
-                    transition: 'width 0.3s ease'
-                }}
-            >
-                <Box sx={{ display: 'flex', position: 'absolute'  }}>
+                {/* Right Box - Layout Icons */}
+                <Paper
+                    elevation={1}
+                    sx={{
+                        height: '100%',
+                        borderRadius: '15px',
+                        bgcolor: '#FFFFFF',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'flex-end',
+                        p: 1.5,
+                        transition: 'width 0.3s ease',
+                    }}
+                >
                     {showLayoutIcons && (
-                        <Box sx={{display: 'flex', gap: leftSidebarOpen ? 0.5 : 1, mr: leftSidebarOpen ? 1 : 1.5}}>
-                        <IconButton size="small" onClick={() => setLayoutMode('fullscreenMain')}>
-                            <img src={mainFullIcon} alt="Expand Main / Collapse Formulate" style={{ width: 20, height: 20 }} />
-                        </IconButton>
-                        <IconButton size="small" onClick={() => setLayoutMode('expand')}>
-                            <img src={expandIcon} alt="Expand Main / Collapse Formulate" style={{ width: 20, height: 20 }} />
-                        </IconButton>
-                        <IconButton size="small" onClick={() => setLayoutMode('collapse')}>
-                            <img src={collapseIcon} alt="Collapse Main / Expand Formulate" style={{ width: 20, height: 20 }} />
-                        </IconButton>
-                        <IconButton size="small" onClick={() => setLayoutMode('fullscreenFormulate')}>
-                            <img src={formulateFullIcon} alt="Collapse Main / Expand Formulate" style={{ width: 20, height: 20 }} />
-                        </IconButton>
+                        <Box sx={{ display: 'flex', gap: leftSidebarOpen ? 0.5 : 1, mr: leftSidebarOpen ? 1 : 1.5 }}>
+                            <IconButton size="small" onClick={() => setLayoutMode('fullscreenMain')}>
+                                <img src={mainFullIcon} alt="Expand Main" style={{ width: 20, height: 20 }} />
+                            </IconButton>
+                            <IconButton size="small" onClick={() => setLayoutMode('expand')}>
+                                <img src={expandIcon} alt="Expand" style={{ width: 20, height: 20 }} />
+                            </IconButton>
+                            <IconButton size="small" onClick={() => setLayoutMode('collapse')}>
+                                <img src={collapseIcon} alt="Collapse" style={{ width: 20, height: 20 }} />
+                            </IconButton>
+                            <IconButton size="small" onClick={() => setLayoutMode('fullscreenFormulate')}>
+                                <img src={formulateFullIcon} alt="Fullscreen Formulate" style={{ width: 20, height: 20 }} />
+                            </IconButton>
                         </Box>
                     )}
-                    <IconButton 
-                        size="small" 
-                        onClick={toggleLayoutIcons} 
+                    <IconButton
+                        size="small"
+                        onClick={toggleLayoutIcons}
                         sx={{
                             backgroundColor: '#ffd24e',
                             color: '#081A33',
@@ -101,11 +97,12 @@ return (
                             '&:hover': {
                                 backgroundColor: '#FFD700',
                             },
-                        }}>
+                        }}
+                    >
                         <AspectRatioIcon fontSize="small" style={{ width: 20, height: 20 }} />
                     </IconButton>
-                </Box>
-            </Paper>
+                </Paper>
+            </Box>
         </Box>
   )
 }

@@ -363,9 +363,9 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         sx={{
         width:
         layoutMode === 'fullscreenFormulate'
-            ? (leftOpen ? 1384 : `calc(100vw - 6vw - 28px)`)
+            ? (leftOpen ?  `calc(100vw - 17vw)`: `calc(100vw - 6vw - 28px)`)
             : layoutMode === 'fullscreenMain'
-                ? 36
+                ? 42
                 : layoutMode === 'collapse'
                     ? 900
                     : layoutMode === 'expand'
@@ -373,7 +373,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                         : 700,
         height: '87.5vh',
         position: 'fixed',
-        right: '1.5vh',
+        right: '1vw',
         top: '10vh',
         //bgcolor: 'background.sidebar',
         bgcolor: '#FFFFFF',

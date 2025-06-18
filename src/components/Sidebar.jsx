@@ -33,8 +33,8 @@ import RecentSessions from './RecentSessions'
 import FilePresentIcon from '@mui/icons-material/FilePresent'
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 
-const drawerWidth = 240
-const collapsedWidth = 56
+const drawerWidth = '12.5vw'
+const collapsedWidth = '3vw'
 
 const menuItems = [
     { text: 'Notepad', icon: <EditNoteIcon />, type: 'TOGGLE_NOTEPAD' },
@@ -353,7 +353,7 @@ const Sidebar = ({
                         borderRadius: '15px',
                         marginTop: '2.5vh',
                         height: '95vh',
-                        marginLeft: '1.5vh',
+                        marginLeft: '0.5vw',
                     }
                 }}
             >
