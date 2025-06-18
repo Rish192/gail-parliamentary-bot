@@ -352,6 +352,16 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             sx={{ fontWeight: 500, fontSize: 12, mt: -1}}>
                                 DOCX format, up to 10MB
                             </Typography>
+                            {stats?.last_upload_date && (
+                                <Typography
+                                    variant="caption"
+                                    display="block"
+                                    color="#515151"
+                                    sx={{ fontWeight: 500, fontSize: 12, mt:-1, mb: 1 }}
+                                >
+                                    Last updated on {stats.last_upload_date}
+                                </Typography>
+                            )}
                             
                             <Button
                                 variant="contained"

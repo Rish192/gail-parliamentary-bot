@@ -326,7 +326,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         pdf.save('response.pdf')
     }
 
-   // ─── Speech-to-Text hook from Footer.jsx ──────────────────────────────
+   // ─── Speech-to-Text hook──────────────────────────────
     const {
         error: sttError,
         isRecording,
@@ -339,14 +339,12 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         timeout: 30000,
     });
 
-    // When new transcripts arrive, overwrite the input
     useEffect(() => {
         if (results.length > 0) {
         setMessage(results[results.length - 1].transcript);
         }
     }, [results]);
 
-    // Toggle microphone on/off
     const toggleMic = async () => {
         try {
         await navigator.mediaDevices.getUserMedia({ audio: true });
