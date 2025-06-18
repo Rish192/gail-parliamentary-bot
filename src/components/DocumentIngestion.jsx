@@ -180,7 +180,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                         <FilePresentIcon sx={{color: '#081A33'}}/>
                         <Typography variant="h6" sx={{ fontWeight: 600, color: '#081A33' }}>
-                            Document Management
+                            Data Manager
                         </Typography>
                     </Box>
                     {open && (
