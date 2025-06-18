@@ -161,7 +161,7 @@ const SavedNotes = ({
                 width: open ? (isWide ? 900 : 500) : 0,
                 height: '86.5vh',
                 position: 'fixed',
-                right: '2.5vh',
+                right: '2vh',
                 top: '10.5vh',
                 bgcolor: 'background.sidebar',
                 transform: 'translateZ(0)',

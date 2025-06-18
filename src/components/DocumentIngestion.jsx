@@ -169,9 +169,9 @@ const DocumentIngestion = ({ open, onToggle }) => {
                 ref={panelRef}
                 sx={{
                     width: open ? (isWide ? 900 : 500) : 0,
-                    height: '86vh',
+                    height: '86.5vh',
                     position: 'fixed',
-                    right: '2.5vh',
+                    right: '2vh',
                     top: '10.5vh',
                     bgcolor: 'background.sidebar',
                     transform: 'translateZ(0)',
@@ -248,73 +248,14 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         borderRadius: 2,
                         boxShadow: '0px 2px 4px rgba(0,0,0,0.1)',
                     }}>
-                        {/* --- CATEGORY DROPDOWN FOR UPLOAD --- */}
-                        <TextField
-                        select
-                        label="Select the Category"
-                        value={uploadSource}
-                        onChange={e => setUploadSource(e.target.value)}
-                        size="small"
-                        sx={{
-                            mb: 1,
-                            width: '100%',
-                            '& label': {
-                            color: '#081A33', // Label color
-                            fontWeight: 500,
-                            },
-                            '& label.Mui-focused': {
-                            color: '#081A33', // Focused label color
-                            },
-                            '& .MuiOutlinedInput-root': {
-                            bgcolor: '#fff', // Background of dropdown
-                            borderRadius: 2,
-                            '& fieldset': {
-                                borderColor: '#FFD95C', // Default border
-                            },
-                            '&:hover fieldset': {
-                                borderColor: '#FEC636', // Hover border
-                            },
-                            '&.Mui-focused fieldset': {
-                                borderColor: '#EDCC09', // Focus border
-                            },
-                            '& .MuiSelect-icon': {
-                                color: '#081A33', // your desired icon color
-                            },
-                            },
-                        }}
-                        SelectProps={{
-                            MenuProps: {
-                            PaperProps: {
-                                sx: {
-                                bgcolor: '#FFFBEF', // Dropdown menu background
-                                color: '#081A33',   // Text color
-                                '& .MuiMenuItem-root:hover': {
-                                    bgcolor: '#FFD95C', // Hover effect on items
-                                },
-                                '& .Mui-selected': {
-                                    bgcolor: '#FFD95C !important', // Selected item background
-                                    fontWeight: 600,
-                                },
-                                }
-                            }
-                            }
-                        }}
-                        >
-                        {categoryOptions.slice(1).map(cat => (
-                            <MenuItem
-                            key={cat}
-                            value={cat.toLowerCase().replace(/ /g,'_')}
-                            >
-                            {cat}
-                            </MenuItem>
-                        ))}
-                        </TextField>
                         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 0.5 }}>
                             <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
                                 Upload a file
                             </Typography>
                             <InsertDriveFileIcon sx={{ color: '#081A33', fontWeight: 600, fontSize: 16  }} />
                         </Box>
+
+                        
                         <Box
                             sx={{
                                 border: 'none',
@@ -330,6 +271,69 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 gap: 0.5,
                             }}
                             >
+                            
+                            {/* --- CATEGORY DROPDOWN FOR UPLOAD --- */}
+                            <TextField
+                            select
+                            label="Select the Category"
+                            value={uploadSource}
+                            onChange={e => setUploadSource(e.target.value)}
+                            size="small"
+                            sx={{
+                                mt: 1,
+                                width: '100%',
+                                '& label': {
+                                color: '#081A33', // Label color
+                                fontWeight: 500,
+                                },
+                                '& label.Mui-focused': {
+                                color: '#081A33', // Focused label color
+                                },
+                                '& .MuiOutlinedInput-root': {
+                                bgcolor: '#fff', // Background of dropdown
+                                borderRadius: 2,
+                                '& fieldset': {
+                                    borderColor: '#FFD95C', // Default border
+                                },
+                                '&:hover fieldset': {
+                                    borderColor: '#FEC636', // Hover border
+                                },
+                                '&.Mui-focused fieldset': {
+                                    borderColor: '#EDCC09', // Focus border
+                                },
+                                '& .MuiSelect-icon': {
+                                    color: '#081A33', // your desired icon color
+                                },
+                                },
+                            }}
+                            SelectProps={{
+                                MenuProps: {
+                                PaperProps: {
+                                    sx: {
+                                    bgcolor: '#FFFBEF', // Dropdown menu background
+                                    color: '#081A33',   // Text color
+                                    '& .MuiMenuItem-root:hover': {
+                                        bgcolor: '#FFD95C', // Hover effect on items
+                                    },
+                                    '& .Mui-selected': {
+                                        bgcolor: '#FFD95C !important', // Selected item background
+                                        fontWeight: 600,
+                                    },
+                                    }
+                                }
+                                }
+                            }}
+                            >
+                            {categoryOptions.slice(1).map(cat => (
+                                <MenuItem
+                                key={cat}
+                                value={cat.toLowerCase().replace(/ /g,'_')}
+                                >
+                                {cat}
+                                </MenuItem>
+                            ))}
+                            </TextField>
+
                             {/* hidden file input + upload handler */}
                             <input
                             type="file"
