@@ -151,7 +151,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
             ref={panelRef}
             sx={{
                 width: open ? (isWide ? 900 : 500) : 0,
-                height: '86vh',
+                height: '86.5vh',
                 position: 'fixed',
                 right: '2.5vh',
                 top: '10.5vh',

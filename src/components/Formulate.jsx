@@ -312,7 +312,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         sx={{
         width:
         layoutMode === 'fullscreenFormulate'
-            ? (leftOpen ? 1420 : `calc(100vw - 6vw - 36px)`)
+            ? (leftOpen ? 1384 : `calc(100vw - 6vw - 36px)`)
             : layoutMode === 'fullscreenMain'
                 ? 36
                 : layoutMode === 'collapse'
@@ -351,8 +351,10 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                     Generate Response
                 </Typography>
 
-                <img src={formulateIcon} alt="Collapse" 
-                    style={{ width: 24, height: 24, color: "#081A33", position: 'absolute', bottom: 10, left: '50%', transform: 'translateX(-50%)'}} />
+                <img src={formulateIcon} alt="Formulate" 
+                    style={{ width: 24, height: 24, color: "#081A33", 
+                    position: 'absolute', bottom: 10, left: '50%', 
+                    transform: 'translateX(-50%)'}} />
             </Box>
         ) : 
         ( <>
@@ -380,7 +382,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                     </Typography>
                 </Box>
                 {/* ─── Layout Controls (mirror MainContent but reversed) ─── */}
-                <Box sx={{ display: 'flex', gap: 1, position: 'absolute', right: 16, top: 16 }}>
+                {/* <Box sx={{ display: 'flex', gap: 1, position: 'absolute', right: 16, top: 16 }}>
                     {showLayoutIcons && (
                         <>
                         <IconButton size="small" onClick={() => setLayoutMode('collapse')}>
@@ -407,7 +409,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                         }}>
                         <AspectRatioIcon fontSize="small" style={{ width: 20, height: 20 }} />
                     </IconButton>
-                </Box>
+                </Box> */}
                 {open && (
                 <IconButton
                     onClick={onToggle}

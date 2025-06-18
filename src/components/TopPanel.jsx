@@ -76,7 +76,7 @@ return (
             >
                 <Box sx={{ display: 'flex', position: 'absolute'  }}>
                     {showLayoutIcons && (
-                        <Box sx={{display: 'flex', gap: 0.5, mr: 1}}>
+                        <Box sx={{display: 'flex', gap: leftSidebarOpen ? 0.5 : 1, mr: leftSidebarOpen ? 1 : 1.5}}>
                         <IconButton size="small" onClick={() => setLayoutMode('fullscreenMain')}>
                             <img src={mainFullIcon} alt="Expand Main / Collapse Formulate" style={{ width: 20, height: 20 }} />
                         </IconButton>
