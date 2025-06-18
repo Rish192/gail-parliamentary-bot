@@ -54,6 +54,9 @@ import SpeedIcon from '@mui/icons-material/Speed';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 import EditNoteIcon from '@mui/icons-material/EditNote';
 import CloseFullscreenIcon from '@mui/icons-material/CloseFullscreen'
+import StopCircleOutlined from '@mui/icons-material/StopCircleOutlined';
+
+import useSpeechToText from 'react-hook-speech-to-text'
 
 import Linkify from 'react-linkify'
 
@@ -476,6 +479,35 @@ const MainContent = ({
         };
         setMessage(actionTexts[action] || "");
     };
+
+    // ─── Speech-to-Text hook──────────────────────────────
+        const {
+            error: sttError,
+            isRecording,
+            results,
+            startSpeechToText,
+            stopSpeechToText,
+        } = useSpeechToText({
+            continuous: true,
+            useLegacyResults: false,
+            timeout: 30000,
+        });
+    
+        useEffect(() => {
+            if (results.length > 0) {
+            setMessage(results[results.length - 1].transcript);
+            }
+        }, [results]);
+    
+        const toggleMic = async () => {
+            try {
+            await navigator.mediaDevices.getUserMedia({ audio: true });
+            if (isRecording) stopSpeechToText();
+            else startSpeechToText();
+            } catch (err) {
+            console.error('Mic permission or STT error', err);
+            }
+        };
 
     return (
         <Box
@@ -1628,7 +1660,7 @@ const MainContent = ({
                         {/* Top Row: Mic + Input + Send */}
 
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                            <Tooltip title="Mic" placement="top" arrow>
+                            <Tooltip title={isRecording ? "Stop Recording" : "Start Recording"} placement="top" arrow>
                                 <IconButton
                                     sx={{
                                         bgcolor: '#FFD95C',
@@ -1641,9 +1673,11 @@ const MainContent = ({
                                             bgcolor: '#FFCB42',
                                         },
                                     }}
-                                    onClick={() => {/* Handle Mic */}}
+                                    onClick={toggleMic} 
                                 >
-                                    <Mic sx={{ fontSize: 18 }} />
+                                    {isRecording
+                                ? <StopCircleOutlined  sx={{ fontSize: 18 }} />
+                                : <Mic   sx={{ fontSize: 18 }}/>}
                                 </IconButton>
                             </Tooltip>
 

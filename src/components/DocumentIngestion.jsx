@@ -166,7 +166,6 @@ const DocumentIngestion = ({ open, onToggle }) => {
         <>
             <GlobalStyles styles={globalStyles} />
             <Paper
-                ref={panelRef}
                 sx={{
                     width: open ? (isWide ? 900 : 500) : 0,
                     height: '86.5vh',
@@ -174,7 +173,6 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     right: '2vh',
                     top: '10.5vh',
                     bgcolor: 'background.sidebar',
-                    transform: 'translateZ(0)',
                     display: 'flex',
                     flexDirection: 'column',
                     transition: 'width 0.3s ease',
@@ -198,7 +196,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                             <FilePresentIcon sx={{color: '#081A33'}}/>
                             <Typography variant="h6" sx={{ fontWeight: 600, color: '#081A33' }}>
-                                Document Management
+                                Data Manager
                             </Typography>
                         </Box>
                         {open && (
@@ -244,6 +242,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         mb: 1,
                         ml: 3,
                         mr: 3,
+                        bgcolor: '#e9f5fc',
                         border: '1px solid #008cff',
                         borderRadius: 2,
                         boxShadow: '0px 2px 4px rgba(0,0,0,0.1)',
@@ -382,7 +381,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     mb: 1,
                     background: 'linear-gradient(to right, rgba(230, 240, 250, 1), rgba(204, 229, 255, 1))',
                     borderRadius: 2,
-                    border: '1px solid #008cff',
+                    border: '1px solid #CBD0DC',
                     boxShadow: '0px 2px 4px rgba(0,0,0,0.1)',
                     }}
                 >
@@ -420,7 +419,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     ml: 3,
                     mr: 3,
                     mb: 1,
-                    bgcolor: '#FFFBEF',
+                    bgcolor: '#e9f5fc',
                     borderRadius: 2,
                     border: '1px solid #008cff',
                     boxShadow: '0px 2px 4px rgba(0,0,0,0.1)',
@@ -448,6 +447,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                 </Box>
                 
                 <Box
+                ref={panelRef}
                 sx={{
                     px: 2,
                     py: 0.5,
@@ -459,6 +459,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     flexDirection: 'column',
                     minHeight: 0, 
                     border: '1px solid #008cff',
+                    transform: 'translateZ(0)',
+                    bgcolor: '#e9f5fc',
                 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1, }}>
                         <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
@@ -599,13 +601,10 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 } }}
                                 PaperProps={{
                                     sx: {
-                                        m: 'auto',
                                         borderRadius: 2,
                                         width: '80%',
                                         maxWidth: 400,
-                                        px: 2,
-                                        pt: 1,
-                                        pb: 2,
+                                        px: 1,
                                         bgcolor: '#F5F7FA',        // or whatever light grey
                                         boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
                                     }
@@ -616,12 +615,9 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                     display: 'flex',
                                     flexDirection: 'row',
                                     alignItems: 'center',
-                                    gap: 1,
                                     textAlign: 'center',
                                     justifyContent: 'center',
-                                    gap: 2,
-                                    pb: 1,
-                                    mb: 1,
+                                    pb: 0.5,
                                     color: '#687382',
                                 }}>
                                     <Delete/> Delete Document?</DialogTitle>
@@ -643,6 +639,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                     alignItems: 'center',
                                     textAlign: 'center',
                                     justifyContent: 'center',
+                                    mt:-2,
+                                    mb:1,
                                     }}>
                                     <Button 
                                         sx={{

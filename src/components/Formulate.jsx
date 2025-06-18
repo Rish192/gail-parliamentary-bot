@@ -52,6 +52,9 @@ import collapseIcon from '../assets/collapse.png'
 import expandIcon   from '../assets/expand.png'
 import fullscreenIcon from '../assets/full.png'
 import AspectRatioIcon from '@mui/icons-material/AspectRatio'
+import StopCircleOutlined from '@mui/icons-material/StopCircleOutlined';
+
+import useSpeechToText from 'react-hook-speech-to-text'
 
 const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode, sessionId, dimFormulate, setLayoutMode, originalQuery,userId  }) => {
 
@@ -303,6 +306,37 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         pdf.addImage(img, 'PNG', 0, 0, width, height)
         pdf.save('response.pdf')
     }
+
+   // ─── Speech-to-Text hook from Footer.jsx ──────────────────────────────
+    const {
+        error: sttError,
+        isRecording,
+        results,
+        startSpeechToText,
+        stopSpeechToText,
+    } = useSpeechToText({
+        continuous: true,
+        useLegacyResults: false,
+        timeout: 30000,
+    });
+
+    // When new transcripts arrive, overwrite the input
+    useEffect(() => {
+        if (results.length > 0) {
+        setMessage(results[results.length - 1].transcript);
+        }
+    }, [results]);
+
+    // Toggle microphone on/off
+    const toggleMic = async () => {
+        try {
+        await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (isRecording) stopSpeechToText();
+        else startSpeechToText();
+        } catch (err) {
+        console.error('Mic permission or STT error', err);
+        }
+    };
 
     const BASE_URL = import.meta.env.VITE_CHAT_API_URL;
 
@@ -1088,7 +1122,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                 >
                     {/* Top Row: Mic + Input + Send */}
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <Tooltip title="Mic" placement="top" arrow>
+                        <Tooltip title={isRecording ? "Stop Recording" : "Start Recording"} placement="top" arrow>
                             <IconButton
                                 sx={{
                                     bgcolor: '#FFD95C',
@@ -1101,9 +1135,11 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                         bgcolor: '#FFCB42',
                                     },
                                 }}
-                                onClick={() => {/* Handle Mic */}}
+                                onClick={toggleMic} 
                                 >
-                                <Mic sx={{ fontSize: 18 }} />
+                                {isRecording
+                                ? <StopCircleOutlined  sx={{ fontSize: 18 }} />
+                                : <Mic   sx={{ fontSize: 18 }}/>}
                             </IconButton>
                         </Tooltip>
 
