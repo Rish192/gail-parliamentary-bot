@@ -1320,9 +1320,9 @@ const MainContent = ({
             >
                 {/* Similarity Panel */}
                 <Box sx={{display: 'flex', gap: 1}}>
-                    <Tooltip title="Similarity Score" placement="right" arrow>
+                    <Tooltip title="Similarity Score" placement="top" arrow>
                         <IconButton
-                        //onClick={() => setShowSimilarityPanel(prev => !prev)}
+                        onClick={() => setShowSimilarityPanel(prev => !prev)}
                         sx={{
                             color: '#FFD95C',
                             backgroundColor: '#fff',
@@ -1351,7 +1351,7 @@ const MainContent = ({
                         // width: '10%',
                         // maxHeight: showSimilarityPanel ? 50 : 0,
                         // overflow: 'hidden',
-                        // visibility: showSimilarityPanel ? 'visible' : 'hidden'
+                         visibility: showSimilarityPanel ? 'visible' : 'hidden'
                     }}>
                         <Box 
                         sx={{ 
