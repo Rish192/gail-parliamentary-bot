@@ -21,6 +21,7 @@ import {
     InputLabel,
     Tooltip,
     Link,
+    Divider
 } from '@mui/material'
 import {
     Send,
@@ -485,7 +486,8 @@ const MainContent = ({
                 boxShadow: '2px 0px 8px #50505040',
                 bgcolor:'#FFFFFF',
                 border: '1px solid #E0E7F0',
-                borderRadius: layoutMode === 'expand' || layoutMode === 'collapse'
+                borderRadius: layoutMode === 'expand' || layoutMode === 'collapse' 
+                    || layoutMode === 'fullscreenFormulate' || layoutMode === 'fullscreenMain'
                     ? '15px 0 0 15px'  
                     : '15px',          
                 overflow: 'hidden', 
@@ -534,7 +536,12 @@ const MainContent = ({
                 
             
             {/* Top Bar */}
-            <Toolbar sx={{ minHeight: '64px !important' }}>
+            <Box sx={{ 
+                minHeight: '64px !important', 
+                p: 2,
+                position: 'relative',
+                borderBottom: '1px solid',
+                borderColor: 'divider'}}>
                 <Box
                     sx={{
                     display: 'flex',
@@ -544,188 +551,189 @@ const MainContent = ({
                     mb: 0.5
                     }}
                 >
-                {/* Left title */}
-                <Box sx={{display: 'flex', alignItems: 'center', gap: 1}}>
-                    <img src={RetrieveResponseIcon} alt='Retrieve' style={{ width: 24, height: 24, color: '#081A33' }} />
-                    <Typography 
-                    //variant="subtitle1" 
-                    variant="h6"
-                    sx={{ fontWeight: 600, fontSize: 16, color: '#081A33'}}>
-                        Retrieve Response
-                    </Typography>
-                </Box>
+                    {/* Left title */}
+                    <Box sx={{display: 'flex', alignItems: 'center', gap: 1}}>
+                        <img src={RetrieveResponseIcon} alt='Retrieve' style={{ width: 24, height: 24, color: '#081A33' }} />
+                        <Typography 
+                        //variant="subtitle1" 
+                        variant="h6"
+                        sx={{ fontWeight: 600, fontSize: 16, color: '#081A33'}}>
+                            Retrieve Response
+                        </Typography>
+                    </Box>
 
-                {/* Center: Search Box */}
-                <Box>
-                    {(() => {
-                    const current = sessions.find(s => s.id === activeSessionID);
-                    return (
-                    <Typography variant="subtitle1" 
-                    sx={{ fontWeight: 600, color: '#081A33',
-                        ml: -10 ,textAlign: 'center', flex: 1, display: 'none'
-                     }}>
-                        {current ? current.name : ''}
-                    </Typography>
-                    )
-                })()}
-                </Box>
-                {/* <Typography
-                    variant="subtitle2"
-                    sx={{
-                        fontWeight: 600,
-                        fontSize: 16,
-                        color: '#081A33',
-                        mx: 3,
-                        textAlign: 'center',
-                        flex: 1,
-                    }}
-                    >
-                    Parliamentary Queries
-                </Typography> */}
-                <TextField
-                    placeholder="Search here..."
-                    variant="outlined"
-                    size="small"
-                    sx={{
-                        flex: 1,
-                        maxWidth: '400px',
-                        fontWeight: 600,
-                        fontSize: '1rem',
-                        color: '#3C3C3C',
-                        mx: 3,
-                        '& .MuiOutlinedInput-root': {
-                        bgcolor: '#E9EDF3',
-                        borderRadius: '12px',
-                        color: '#515151',
-                        height: '36px',
-                        paddingRight: 1,
-                        '& fieldset': {
-                            borderColor: 'transparent',
+                    {/* Center: Search Box */}
+                    <Box>
+                        {(() => {
+                        const current = sessions.find(s => s.id === activeSessionID);
+                        return (
+                        <Typography variant="subtitle1" 
+                        sx={{ fontWeight: 600, color: '#081A33',
+                            ml: -10 ,textAlign: 'center', flex: 1, display: 'none'
+                        }}>
+                            {current ? current.name : ''}
+                        </Typography>
+                        )
+                    })()}
+                    </Box>
+                    {/* <Typography
+                        variant="subtitle2"
+                        sx={{
+                            fontWeight: 600,
+                            fontSize: 16,
+                            color: '#081A33',
+                            mx: 3,
+                            textAlign: 'center',
+                            flex: 1,
+                        }}
+                        >
+                        Parliamentary Queries
+                    </Typography> */}
+                    <TextField
+                        placeholder="Search here..."
+                        variant="outlined"
+                        size="small"
+                        sx={{
+                            flex: 1,
+                            maxWidth: '400px',
+                            fontWeight: 600,
+                            fontSize: '1rem',
+                            color: '#3C3C3C',
+                            mx: 3,
+                            '& .MuiOutlinedInput-root': {
+                            bgcolor: '#E9EDF3',
+                            borderRadius: '12px',
                             color: '#515151',
-                        },
-                        '&.Mui-focused fieldset': {
-                            borderColor: '#515151', // When focused or selecred border change
-                        },
-                        },
-                        '& input::placeholder': {
-                        color: '#888',
-                        },
-                        textAlign: 'center',
-                        flex: 1,
-                        display: 'none'
-                    }}
-                    InputProps={{
-                        startAdornment: (
-                        <InputAdornment position="start">
-                            <Search sx={{ fontSize: 18, color: '#888' }} />
-                        </InputAdornment>
-                        ),
-                        endAdornment: (
-                        <InputAdornment position="end">
-                            <Mic sx={{ fontSize: 18, color: '#888' }} />
-                        </InputAdornment>
-                        ),
-                    }}
-                />
+                            height: '36px',
+                            paddingRight: 1,
+                            '& fieldset': {
+                                borderColor: 'transparent',
+                                color: '#515151',
+                            },
+                            '&.Mui-focused fieldset': {
+                                borderColor: '#515151', // When focused or selecred border change
+                            },
+                            },
+                            '& input::placeholder': {
+                            color: '#888',
+                            },
+                            textAlign: 'center',
+                            flex: 1,
+                            display: 'none'
+                        }}
+                        InputProps={{
+                            startAdornment: (
+                            <InputAdornment position="start">
+                                <Search sx={{ fontSize: 18, color: '#888' }} />
+                            </InputAdornment>
+                            ),
+                            endAdornment: (
+                            <InputAdornment position="end">
+                                <Mic sx={{ fontSize: 18, color: '#888' }} />
+                            </InputAdornment>
+                            ),
+                        }}
+                    />
 
-               {/* Right icons + category dropdown */}
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                    {/* Right icons + category dropdown */}
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                        <IconButton
+                        sx={{
+                            border: '1px solid #081A33',
+                            borderRadius: '8px',
+                            py: 0.5,
+                            px: 1.5,
+                            color: '#081A33',
+                            display: 'none'
+                        }}
+                    >
+                        <PersonAdd sx={{width: '18px', height: 'auto'}}/>
+                    </IconButton>
                     <IconButton
-                    sx={{
+                        sx={{
                         border: '1px solid #081A33',
                         borderRadius: '8px',
-                        py: 0.5,
-                        px: 1.5,
-                        color: '#081A33',
+                        p: 0.5,
                         display: 'none'
-                    }}
-                >
-                    <PersonAdd sx={{width: '18px', height: 'auto'}}/>
-                </IconButton>
-                <IconButton
-                    sx={{
-                    border: '1px solid #081A33',
-                    borderRadius: '8px',
-                    p: 0.5,
-                    display: 'none'
-                    }}
-                >
-                    <img src="./incognito-1.svg" alt="Incognito" style={{ width: 24, height: 24 }} />
-                </IconButton>
-                {/* ─── Layout Controls ──────────────────────────────────────────── */}
-                    {/* {showLayoutIcons && (
-                        <>
-                        <IconButton size="small" sx={{ color: '#081A33' }} 
+                        }}
+                    >
+                        <img src="./incognito-1.svg" alt="Incognito" style={{ width: 24, height: 24 }} />
+                    </IconButton>
+                    {/* ─── Layout Controls ──────────────────────────────────────────── */}
+                        {/* {showLayoutIcons && (
+                            <>
+                            <IconButton size="small" sx={{ color: '#081A33' }} 
+                                onClick={() => {
+                                    setLayoutMode('collapse')
+                                    setShowFilterOptions(false)
+                                }}
+                                >
+                                <img src={collapseIcon} alt="Collapse" style={{ width: 20, height: 20 }} />
+                            </IconButton>
+                            <IconButton size="small" sx={{ color: '#081A33' }} 
                             onClick={() => {
-                                setLayoutMode('collapse')
+                                setLayoutMode('expand')
+                                setShowFilterOptions(false)
+                            }}>
+                                <img src={expandIcon} alt="Expand" style={{ width: 20, height: 20 }} />
+                            </IconButton>
+                            <IconButton size="small" sx={{ color: '#081A33' }} 
+                            onClick={() => {
+                                setLayoutMode('fullscreenMain')
                                 setShowFilterOptions(false)
                             }}
                             >
-                            <img src={collapseIcon} alt="Collapse" style={{ width: 20, height: 20 }} />
-                        </IconButton>
-                        <IconButton size="small" sx={{ color: '#081A33' }} 
-                        onClick={() => {
-                            setLayoutMode('expand')
-                            setShowFilterOptions(false)
-                        }}>
-                            <img src={expandIcon} alt="Expand" style={{ width: 20, height: 20 }} />
-                        </IconButton>
-                        <IconButton size="small" sx={{ color: '#081A33' }} 
-                        onClick={() => {
-                            setLayoutMode('fullscreenMain')
-                            setShowFilterOptions(false)
-                        }}
-                        >
-                            <img src={fullscreenIcon} alt="Fullscreen" style={{ width: 20, height: 20 }} />
-                        </IconButton>
-                        </>
-                    )} */}
-                    {/* Fullscreen toggle only */}
-                {/* <IconButton
-                size="small"
-                onClick={() => {
-                    if (layoutMode === 'fullscreenMain') {
-                    setLayoutMode('expand')
-                    onMenuClick(MenuType.FORMULATE)
-                    } else {
-                    setLayoutMode('fullscreenMain')
-                    }
-                }}
-                sx={{
-                    color: '#081A33',
-                    borderRadius: 1,
-                }}
-                >
-                {layoutMode === 'fullscreenMain' ? (
-                    <CloseFullscreenIcon sx={{ width: 20, height: 20 }} />
-                ) : (
-                    <img
-                    src={fullscreenIcon}
-                    alt="Fullscreen"
-                    style={{
-                        width: 20,
-                        height: 20,
-                    }}
-                    />
-                )}
-                </IconButton> later*/} 
+                                <img src={fullscreenIcon} alt="Fullscreen" style={{ width: 20, height: 20 }} />
+                            </IconButton>
+                            </>
+                        )} */}
+                        {/* Fullscreen toggle only */}
                     {/* <IconButton
-                        size="small"
-                        onClick={toggleLayoutIcons}
-                        sx={{
-                        backgroundColor: '#ffd24e',
+                    size="small"
+                    onClick={() => {
+                        if (layoutMode === 'fullscreenMain') {
+                        setLayoutMode('expand')
+                        onMenuClick(MenuType.FORMULATE)
+                        } else {
+                        setLayoutMode('fullscreenMain')
+                        }
+                    }}
+                    sx={{
                         color: '#081A33',
                         borderRadius: 1,
-                        '&:hover': {
-                            backgroundColor: '#FFD700',
-                        },
-                        }}
+                    }}
                     >
-                        <AspectRatioIcon fontSize="small" style={{ width: 20, height: 20 }} />
-                    </IconButton> */}
+                    {layoutMode === 'fullscreenMain' ? (
+                        <CloseFullscreenIcon sx={{ width: 20, height: 20 }} />
+                    ) : (
+                        <img
+                        src={fullscreenIcon}
+                        alt="Fullscreen"
+                        style={{
+                            width: 20,
+                            height: 20,
+                        }}
+                        />
+                    )}
+                    </IconButton> later*/} 
+                        {/* <IconButton
+                            size="small"
+                            onClick={toggleLayoutIcons}
+                            sx={{
+                            backgroundColor: '#ffd24e',
+                            color: '#081A33',
+                            borderRadius: 1,
+                            '&:hover': {
+                                backgroundColor: '#FFD700',
+                            },
+                            }}
+                        >
+                            <AspectRatioIcon fontSize="small" style={{ width: 20, height: 20 }} />
+                        </IconButton> */}
+                    </Box>
                 </Box>
+                <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }}/>
             </Box>
-            </Toolbar>
 
             {/* Chat Messages */}
             {messages.length === 0
