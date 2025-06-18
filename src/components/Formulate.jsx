@@ -312,7 +312,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         sx={{
         width:
         layoutMode === 'fullscreenFormulate'
-            ? (leftOpen ? 1420 : `calc(100vw - 6vw - 36px)`)
+            ? (leftOpen ? 1384 : `calc(100vw - 6vw - 36px)`)
             : layoutMode === 'fullscreenMain'
                 ? 36
                 : layoutMode === 'collapse'
@@ -340,6 +340,24 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
             : '15px',          
         }}
     >
+
+        {layoutMode === 'fullscreenMain' ? (
+            <Box sx={{width: '100%', height: '100%', position: 'relative'}}>
+                <Typography variant="h6" sx={{ 
+                    fontWeight: 600, fontSize: 16, color: "#081A33", 
+                    transform: 'rotate(-90deg) ', whiteSpace: 'nowrap',
+                    mt: 17
+                    }}>
+                    Generate Response
+                </Typography>
+
+                <img src={formulateIcon} alt="Formulate" 
+                    style={{ width: 24, height: 24, color: "#081A33", 
+                    position: 'absolute', bottom: 10, left: '50%', 
+                    transform: 'translateX(-50%)'}} />
+            </Box>
+        ) : 
+        ( <>
         {/* Top Bar */}
         <Box
         sx={{
@@ -349,65 +367,65 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
             borderColor: 'divider',
         }}
         >
-        <Box
-            sx={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            mb: 0.5,
-            }}
-        >
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <img src={formulateIcon} alt="Collapse" style={{ width: 24, height: 24, color: "#081A33"  }} />
-                <Typography variant="h6" sx={{ fontWeight: 600, fontSize: 16, color: "#081A33" }}>
-                    Generate Response
-                </Typography>
-            </Box>
-            {/* ─── Layout Controls (mirror MainContent but reversed) ─── */}
-            <Box sx={{ display: 'flex', gap: 1, position: 'absolute', right: 16, top: 16 }}>
-                {showLayoutIcons && (
-                    <>
-                    <IconButton size="small" onClick={() => setLayoutMode('collapse')}>
-                        <img src={collapseIcon} alt="Expand Main / Collapse Formulate" style={{ width: 20, height: 20 }} />
-                    </IconButton>
-                    <IconButton size="small" onClick={() => setLayoutMode('expand')}>
-                        <img src={expandIcon} alt="Collapse Main / Expand Formulate" style={{ width: 20, height: 20 }} />
-                    </IconButton>
-                    <IconButton size="small" onClick={() => setLayoutMode('fullscreenFormulate')}>
-                        <img src={fullscreenIcon} alt="Hide Formulate" style={{ width: 20, height: 20 }} />
-                    </IconButton>
-                    </>
-                )}
-                <IconButton 
-                    size="small" 
-                    onClick={toggleLayoutIcons} 
-                    sx={{
-                        backgroundColor: '#ffd24e',
-                        color: '#081A33',
-                        borderRadius: 1,
-                        '&:hover': {
-                            backgroundColor: '#FFD700',
-                        },
-                    }}>
-                    <AspectRatioIcon fontSize="small" style={{ width: 20, height: 20 }} />
-                </IconButton>
-            </Box>
-            {open && (
-            <IconButton
-                onClick={onToggle}
+            <Box
                 sx={{
-                color: 'text.primary',
-                display: 'none',
-                '&:hover': {
-                    bgcolor: 'action.hover',
-                },
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                mb: 0.5,
                 }}
             >
-                <ChevronRight />
-            </IconButton>
-            )}
-        </Box>
-        <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                    <img src={formulateIcon} alt="Collapse" style={{ width: 24, height: 24, color: "#081A33"  }} />
+                    <Typography variant="h6" sx={{ fontWeight: 600, fontSize: 16, color: "#081A33" }}>
+                        Generate Response
+                    </Typography>
+                </Box>
+                {/* ─── Layout Controls (mirror MainContent but reversed) ─── */}
+                {/* <Box sx={{ display: 'flex', gap: 1, position: 'absolute', right: 16, top: 16 }}>
+                    {showLayoutIcons && (
+                        <>
+                        <IconButton size="small" onClick={() => setLayoutMode('collapse')}>
+                            <img src={collapseIcon} alt="Expand Main / Collapse Formulate" style={{ width: 20, height: 20 }} />
+                        </IconButton>
+                        <IconButton size="small" onClick={() => setLayoutMode('expand')}>
+                            <img src={expandIcon} alt="Collapse Main / Expand Formulate" style={{ width: 20, height: 20 }} />
+                        </IconButton>
+                        <IconButton size="small" onClick={() => setLayoutMode('fullscreenFormulate')}>
+                            <img src={fullscreenIcon} alt="Hide Formulate" style={{ width: 20, height: 20 }} />
+                        </IconButton>
+                        </>
+                    )}
+                    <IconButton 
+                        size="small" 
+                        onClick={toggleLayoutIcons} 
+                        sx={{
+                            backgroundColor: '#ffd24e',
+                            color: '#081A33',
+                            borderRadius: 1,
+                            '&:hover': {
+                                backgroundColor: '#FFD700',
+                            },
+                        }}>
+                        <AspectRatioIcon fontSize="small" style={{ width: 20, height: 20 }} />
+                    </IconButton>
+                </Box> */}
+                {open && (
+                <IconButton
+                    onClick={onToggle}
+                    sx={{
+                    color: 'text.primary',
+                    display: 'none',
+                    '&:hover': {
+                        bgcolor: 'action.hover',
+                    },
+                    }}
+                >
+                    <ChevronRight />
+                </IconButton>
+                )}
+            </Box>
+            <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
         </Box>
         
         
@@ -1223,7 +1241,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                 </Box>
             </Box>
         </Paper>
-
+       </> )}
     </Paper>
     )
 }

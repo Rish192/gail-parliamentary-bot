@@ -66,6 +66,7 @@ import { MenuType } from '../constants/menuTypes'
 
 import { v4 as uuidv4 } from 'uuid'
 
+import RetrieveResponseIcon from '../assets/retrieve_response_icon.png'
 import fullscreenIcon from '../assets/full.png'
 //import collapseIcon from '../assets/collapse.png'
 //import expandIcon from '../assets/expand.png'
@@ -514,6 +515,24 @@ const MainContent = ({
                 position: 'relative',
             }}
         >
+            {layoutMode === 'fullscreenFormulate' ? (
+                <Box sx={{width: '100%', height: '100%', position: 'relative'}}>
+                    <Typography variant="h6" 
+                    sx={{ fontWeight: 600, fontSize: 16, color: '#081A33',
+                        transform: 'rotate(-90deg) ', whiteSpace: 'nowrap',
+                        mt: 17
+                    }}>
+                        Retrieve Response
+                    </Typography>
+
+                    <img src={RetrieveResponseIcon} alt="Retrieve"
+                        style={{ width: 24, height: 24, color: '#081A33',
+                        position: 'absolute', bottom: 10, left: '50%',
+                        transform: 'translateX(-50%)'}}/>
+                </Box>
+            ) : ( <>
+                
+            
             {/* Top Bar */}
             <Toolbar sx={{ minHeight: '64px !important' }}>
                 <Box
@@ -522,12 +541,15 @@ const MainContent = ({
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     width: '100%',
-                    
+                    mb: 0.5
                     }}
                 >
                 {/* Left title */}
-                <Box>
-                    <Typography variant="subtitle1" 
+                <Box sx={{display: 'flex', alignItems: 'center', gap: 1}}>
+                    <img src={RetrieveResponseIcon} alt='Retrieve' style={{ width: 24, height: 24, color: '#081A33' }} />
+                    <Typography 
+                    //variant="subtitle1" 
+                    variant="h6"
                     sx={{ fontWeight: 600, fontSize: 16, color: '#081A33'}}>
                         Retrieve Response
                     </Typography>
@@ -540,7 +562,7 @@ const MainContent = ({
                     return (
                     <Typography variant="subtitle1" 
                     sx={{ fontWeight: 600, color: '#081A33',
-                        ml: -10 ,textAlign: 'center', flex: 1
+                        ml: -10 ,textAlign: 'center', flex: 1, display: 'none'
                      }}>
                         {current ? current.name : ''}
                     </Typography>
@@ -659,7 +681,7 @@ const MainContent = ({
                         </>
                     )} */}
                     {/* Fullscreen toggle only */}
-                <IconButton
+                {/* <IconButton
                 size="small"
                 onClick={() => {
                     if (layoutMode === 'fullscreenMain') {
@@ -686,7 +708,7 @@ const MainContent = ({
                     }}
                     />
                 )}
-                </IconButton>
+                </IconButton> later*/} 
                     {/* <IconButton
                         size="small"
                         onClick={toggleLayoutIcons}
@@ -1352,6 +1374,15 @@ const MainContent = ({
                                 setShowSimilarityPanel(false);
                             }
                         }}> */}
+                        <ClickAwayListener
+                            onClickAway={(event) => {
+                                if (
+                                    filterButtonRef.current &&
+                                    filterButtonRef.current.contains(event.target)
+                                ) return;
+
+                                setShowFilterOptions(false);
+                            }}>
                             <Paper 
                             sx={{
                                 p: 2,
@@ -1363,7 +1394,7 @@ const MainContent = ({
                                 width: '350px',
                                 backgroundColor: 'rgba(250, 250, 250, 0.95',
                                 //backgroundColor: 'transparent',
-                                boxShadow: 'none',
+                                boxShadow: '2px 2px 8px #9A9A9A40',
                                 border: 'none'
                             }}>
 
@@ -1575,6 +1606,7 @@ const MainContent = ({
 
                             </Paper>
                             {/* </ClickAwayListener> */}
+                            </ClickAwayListener>
                     </Popper>
                     
                     {/* Wrapper for Input + Below Buttons */}
@@ -1639,7 +1671,7 @@ const MainContent = ({
                             
                             {/* Similarity Panel */}
                             <Box sx={{
-                                minWidth: 250,
+                                minWidth: 150,
                                 height: '36px',
                                 px: 0.5,
                                 
@@ -1654,7 +1686,11 @@ const MainContent = ({
                                 // overflow: 'hidden',
                                 // visibility: showSimilarityPanel ? 'visible' : 'hidden'
                             }}>
-                                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <Box 
+                                sx={{ 
+                                    display: 'flex', justifyContent: 'space-between', 
+                                    alignItems: 'center', mt: 0.3,mb: -1 }}
+                                >
                                     <Typography sx={{ fontSize: '10px' }} variant="caption">Similarity Score</Typography>
                                     <TextField type="number" value={cutoff.toFixed(2)} 
                                         onChange={(e) => {
@@ -1664,12 +1700,17 @@ const MainContent = ({
                                             setCutoff(value)
                                         }
                                     }}
-                                        inputProps={{ step: 0.01, min: 0, max: 1, style: { padding: '1px', width: '40px', fontSize: '10px' } }}
-                                        InputProps={{ sx: { fontSize: '10px' } }}
+                                        inputProps={{ 
+                                            step: 0.01, min: 0, max: 1, 
+                                            style: { padding: '0px', width: '40px', fontSize: '10px' } }}
+                                        InputProps={{ 
+                                            sx: { fontSize: '10px' } }}
                                         size="small"
                                     />
                                 </Box>
-                                <Slider value={cutoff} min={0} max={1} step={0.01} valueLabelDisplay="auto" onChange={(_, v) => setCutoff(v)}
+                                <Slider value={cutoff} min={0} max={1} step={0.01} 
+                                        valueLabelDisplay="auto" 
+                                        onChange={(_, v) => setCutoff(v)}
                                     sx={{
                                         height: 4,
                                         width: '90%',
@@ -1803,6 +1844,7 @@ const MainContent = ({
                     </Box>
                 </Box>
             </Paper>
+            </>)}
         </Box>
     )
 }
