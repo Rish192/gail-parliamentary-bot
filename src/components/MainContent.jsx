@@ -1315,60 +1315,11 @@ const MainContent = ({
                     mb: '1.5vh',
                     transition: 'left 0.3s ease, right 0.3s ease',
                     bgcolor: 'transparent',
-                    zIndex: 3,
+                    zIndex: 3
                 }}
             >
-                {/* Action Buttons */}
-                <ButtonGroup
-                    variant="text"
-                    sx={{
-                        gap: 0.5,
-                        '& .MuiButton-root': {
-                            color: '#515151',
-                            bgcolor: '#FFD95C33',
-                            textTransform: 'none',
-                            fontSize: '0.875rem',
-                            padding: '6px 12px',
-                            borderRadius: '12px',
-                            border: 'none',
-                            minWidth: 'auto',
-                            fontWeight: 500,
-                            mb: 1,
-                            '&:hover': {
-                                bgcolor: '#ffd95c',
-                            },
-                            '& .MuiSvgIcon-root': {
-                                fontSize: '1.125rem',
-                                marginRight: '6px',
-                            },
-                        }
-                    }}
-                >
-                    {actionButtons.map((button) => (
-                        <Button
-                            key={button.label}
-                            startIcon={button.icon}
-                            onClick={() => handleActionClick(button.label)}
-                            sx={{
-                                '&:hover': {
-                                    bgcolor: 'rgba(255, 255, 255, 0.05)',
-                                }
-                            }}
-                        >
-                            {button.label}
-                        </Button>
-                    ))}
-                    <Button
-                        startIcon={<Add />}
-                        sx={{
-                            ml: 0.5,
-                            borderLeft: '1px solid rgba(255, 255, 255, 0.08) !important',
-                            paddingLeft: '12px !important', display: 'none'   //later
-                        }}
-                    >
-                        More
-                    </Button>
-                </ButtonGroup>
+                {/* Similarity Panel */}
+                
                 
                 <Box
                     sx={{
