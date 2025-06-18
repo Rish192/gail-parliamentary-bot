@@ -4,6 +4,7 @@ import { useState } from 'react'
 
 import mainFullIcon from '../assets/mainFull.png'
 import expandIcon from '../assets/75.png'
+import fiftyfiftyIcon from '../assets/50-50.png'
 import collapseIcon from '../assets/25.png'
 import formulateFullIcon from '../assets/formulateFull.png'
 // import collapseIcon from '../assets/collapse.png'
@@ -82,7 +83,7 @@ return (
                             <IconButton size="small" 
                             onClick={() => setLayoutMode('fifty-fifty')}
                             >
-                                <img src={expandIcon} alt="50-50" style={{ width: 20, height: 20 }} />
+                                <img src={fiftyfiftyIcon} alt="50-50" style={{ width: 17, height: 17 }} />
                             </IconButton>
                             <IconButton size="small" onClick={() => setLayoutMode('collapse')}>
                                 <img src={collapseIcon} alt="Collapse" style={{ width: 20, height: 20 }} />
