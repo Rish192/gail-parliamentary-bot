@@ -1122,8 +1122,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                         border: 'none',
                         minWidth: 'auto',
                         fontWeight: 500,
-                        mt: 0.5,
-                        mb: 0.5,
+                        mt: 1,
+                        mb: 1,
                         '&:hover': {
                             bgcolor: '#ffd95c',
                         },
@@ -1219,8 +1219,14 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                 multiline
                                 minRows={1}
                                 maxRows={3}
+                                inputProps={{
+                                    style: {
+                                        height: '24px',
+                                        overflowY: 'auto',
+                                    }
+                                }}
                                 variant="outlined"
-                                placeholder="Ask or search anything..."
+                                placeholder="Ask anything..."
                                 value={message}
                                 onChange={(e) => setMessage(e.target.value)}
                                 onKeyDown={(e) => {

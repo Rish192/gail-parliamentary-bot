@@ -1685,7 +1685,6 @@ const MainContent = ({
                                 
 
                             </Paper>
-                            {/* </ClickAwayListener> */}
                             </ClickAwayListener>
                     </Popper>
                     
@@ -1726,8 +1725,14 @@ const MainContent = ({
                                 multiline
                                 minRows={1}
                                 maxRows={3}
+                                inputProps={{
+                                    style: {
+                                        height: '24px',
+                                        overflowY: 'auto',
+                                    }
+                                }}
                                 variant="outlined"
-                                placeholder="Ask or search anything..."
+                                placeholder="Ask anything..."
                                 value={message}
                                 onChange={(e) => setMessage(e.target.value)}
                                 onKeyDown={(e) => {
