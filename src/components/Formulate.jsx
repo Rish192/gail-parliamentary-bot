@@ -397,15 +397,15 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         {layoutMode === 'fullscreenMain' ? (
             <Box sx={{width: '100%', height: '100%', position: 'relative'}}>
                 <Typography variant="h6" sx={{ 
-                    fontWeight: 600, fontSize: 16, color: "#081A33", 
+                    fontWeight: 600, fontSize: '0.823vw', color: "#081A33", 
                     transform: 'rotate(-90deg) ', whiteSpace: 'nowrap',
-                    mt: 17
+                    mt: '14vh'
                     }}>
                     Generate Response
                 </Typography>
 
                 <img src={formulateIcon} alt="Formulate" 
-                    style={{ width: 24, height: 24, color: "#081A33", 
+                    style={{ width: '1.25vw', height: '1.25vw', color: "#081A33", 
                     position: 'absolute', bottom: 10, left: '50%', 
                     transform: 'translateX(-50%)'}} />
             </Box>

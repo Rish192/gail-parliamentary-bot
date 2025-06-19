@@ -249,15 +249,15 @@ const MainContent = ({
         // Build the lines exactly as requested, in markdown-friendly text
         return [
             `**QUESTION: ${question}**`,
-            `<span style="font-size: 0.85rem;">Question Part: ${question_part}&emsp; Date: ${date}&emsp;   Has Answer: ${has_answer ? 'Yes' : 'No'}&emsp;   Similarity Score: ${similarity_score}</span>`,
-            `<span style="font-size: 0.85rem;">Subject: ${subject}</span>`,
-            `<span style="font-size: 0.85rem;">Document Name: ${document_name}</span>`,
+            `<span style="font-size: 0.625vw;">Question Part: ${question_part}&emsp; Date: ${date}&emsp;   Has Answer: ${has_answer ? 'Yes' : 'No'}&emsp;   Similarity Score: ${similarity_score}</span>`,
+            `<span style="font-size: 0.625vw;">Subject: ${subject}</span>`,
+            `<span style="font-size: 0.625vw;">Document Name: ${document_name}</span>`,
             ``,
             `**Answer:** ${answer}`,
             ``,
             `**References:**`,
-            document_link ? `<span style="font-size: 0.75rem;">Document Link: [View Document](${document_link})</span>` : '',
-            document_formattype ? `<span style="font-size: 0.75rem;">Document Format Type: ${document_formattype}</span>` : '',
+            document_link ? `<span style="font-size: 0.625vw;">Document Link: [View Document](${document_link})</span>` : '',
+            document_formattype ? `<span style="font-size: 0.625vw;">Document Format Type: ${document_formattype}</span>` : '',
         ].join('  \n')
     }
 
@@ -551,15 +551,15 @@ const MainContent = ({
             {layoutMode === 'fullscreenFormulate' ? (
                 <Box sx={{width: '100%', height: '100%', position: 'relative'}}>
                     <Typography variant="h6" 
-                    sx={{ fontWeight: 600, fontSize: 16, color: '#081A33',
+                    sx={{ fontWeight: 600, fontSize: '0.823vw', color: '#081A33',
                         transform: 'rotate(-90deg) ', whiteSpace: 'nowrap',
-                        mt: 17
+                        mt: '14vh'
                     }}>
                         Retrieve Response
                     </Typography>
 
                     <img src={RetrieveResponseIcon} alt="Retrieve"
-                        style={{ width: 24, height: 24, color: '#081A33',
+                        style={{ width: '1.25vw', height: '1.25vw', color: '#081A33',
                         position: 'absolute', bottom: 10, left: '50%',
                         transform: 'translateX(-50%)'}}/>
                 </Box>
@@ -778,8 +778,8 @@ const MainContent = ({
                     justifyItems: 'center',
                     height: '100%',
                     textAlign: 'center',
-                    ml: 2, 
-                    mr: 2,
+                    ml: '0.104vw', 
+                    mr: '0.104vw',
                     }}
                 >
                     Welcome! You can query historical records to fetch relevant responses to parliamentary queries.
@@ -834,7 +834,7 @@ const MainContent = ({
                                         mb: 3,
                                         justifyContent: 'flex-start',
                                         alignItems: 'flex-start',
-                                        maxWidth: '1400px',
+                                        maxWidth: '72.92vw',
                                         //mx: 'auto',
                                         width: '100%',
                                     }}
@@ -844,14 +844,14 @@ const MainContent = ({
                                             background: msg.type === 'user'
                                             ? '#FFD95C'                                                   // user: yellow
                                             : 'conic-gradient(from 180deg at 50% 50%, #FFD95C 0deg, #FF715E 360deg)',  
-                                            width: 40,
-                                            height: 40,
+                                            width: '2.083vw',
+                                            height: '2.083vw',
                                             mt: 0.5,
                                             flexShrink: 0,
                                         }}
                                         >
                                         {msg.type === 'user' 
-                                            ? <Person sx={{ color: '#081A33', fontSize: 20 }} />       // user icon
+                                            ? <Person sx={{ color: '#081A33', fontSize: '1.041vw' }} />       // user icon
                                             : <></>      // AI icon
                                         }
                                     </Avatar>
@@ -903,7 +903,7 @@ const MainContent = ({
                                                             <Typography
                                                                 {...props}
                                                                 sx={{
-                                                                    fontSize: '1rem',
+                                                                    fontSize: '0.833vw',
                                                                     lineHeight: 1.6,
                                                                     letterSpacing: '0.01em',
                                                                     mb: 2,
@@ -1112,7 +1112,7 @@ const MainContent = ({
                                                         <Box sx={{ display: 'flex', gap: 1 }}>
                                                             <Tooltip title="Source" arrow>
                                                                 <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
-                                                                    <Source sx={{ fontSize: 16 }} />
+                                                                    <Source sx={{ fontSize: '0.833vw' }} />
                                                                 </IconButton>
                                                             </Tooltip>
                                                             <Tooltip title="Copy" arrow>
@@ -1121,12 +1121,12 @@ const MainContent = ({
                                                                     onClick={() => handleCopy(answerText, referencePage)}
                                                                     sx={{ p: '2px', color: '#003366' }}
                                                                 >
-                                                                    <ContentCopy sx={{ fontSize: 16 }} />
+                                                                    <ContentCopy sx={{ fontSize: '0.833vw' }} />
                                                                 </IconButton>
                                                             </Tooltip> 
                                                             <Tooltip title="Share" arrow>
                                                                 <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
-                                                                    <IosShare sx={{ fontSize: 16 }} />
+                                                                    <IosShare sx={{ fontSize: '0.833vw'}} />
                                                                 </IconButton>
                                                             </Tooltip> 
                                                         </Box>
@@ -1137,7 +1137,7 @@ const MainContent = ({
                                                                     size="small"
                                                                     sx={{ p: '2px', color: '#003366' }}
                                                                 >
-                                                                    <BookmarkBorderIcon sx={{ fontSize: 16 }} />
+                                                                    <BookmarkBorderIcon sx={{ fontSize: '0.833vw' }} />
                                                                 </IconButton>
                                                             </Tooltip> 
                                                             <Tooltip title="Save" arrow>                                                   
@@ -1158,12 +1158,12 @@ const MainContent = ({
                                                                     }}
                                                                     sx={{ p: '2px', color: '#003366' }}
                                                                 >
-                                                                    <Download sx={{ fontSize: 16 }} />
+                                                                    <Download sx={{ fontSize: '0.833vw' }} />
                                                             </IconButton>
                                                             </Tooltip> 
                                                             <Tooltip title="Speaker" arrow>
                                                                 <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
-                                                                    <VolumeUp sx={{ fontSize: 16 }} />
+                                                                    <VolumeUp sx={{ fontSize: '0.833vw' }} />
                                                                 </IconButton>
                                                             </Tooltip>
                                                         </Box>
@@ -1177,7 +1177,8 @@ const MainContent = ({
                                                         justifyContent: 'space-between',
                                                         alignItems: 'center',
                                                         mt: 1,
-                                                        px: 1,
+                                                        px: 0.5,
+                                                        gap: 2,
                                                         position: 'relative',
                                                         minHeight: 40,
                                                         }}
@@ -1188,20 +1189,22 @@ const MainContent = ({
                                                         size="large"
                                                         variant="contained"
                                                         onClick={() => goToPage(index, -1)}
-                                                        startIcon={<NavigateBefore />}
+                                                        startIcon={<NavigateBefore  />}
                                                         sx={{
                                                         color: '#000',
                                                         backgroundColor: '#FFD95C',
-                                                        fontSize: '0.8rem',
+                                                        fontSize: '0.667vw',
                                                         textTransform: 'none',
-                                                        px: 2,
+                                                        width: '40%',
+                                                        maxWidth: '7.812vw',
+                                                        px: 1,
                                                         py: 1,
-                                                        '&:hover': {
+                                                        '&:hover': {   
                                                         backgroundColor: '#FFCB42',
                                                         },
                                                         }}
                                                         >
-                                                        Previous Response
+                                                        Prev Response
                                                         </Button>
                                                         ) : (
                                                         <Box sx={{ width: '160px', visibility: 'hidden' }} />
@@ -1216,6 +1219,7 @@ const MainContent = ({
                                                         transform: 'translateX(-50%)',
                                                         color: '#003366',
                                                         fontWeight: 500,
+                                                        fontSize: '0.667vw',
                                                         }}
                                                         >
                                                             {msg.currentPage + 1}/{msg.pages.length}
@@ -1231,10 +1235,12 @@ const MainContent = ({
                                                         sx={{
                                                         color: '#000',
                                                         backgroundColor: '#FFD95C',
-                                                        fontSize: '0.8rem',
+                                                        fontSize: '0.667vw',
                                                         textTransform: 'none',
-                                                        px: 2,
+                                                        px: 1,
                                                         py: 1,
+                                                        width: '40%',
+                                                        maxWidth: '7.812vw',
                                                         '&:hover': {
                                                         backgroundColor: '#FFCB42',
                                                         },
@@ -1243,11 +1249,9 @@ const MainContent = ({
                                                         Next Response
                                                         </Button>
                                                         ) : (
-                                                        <Box sx={{ width: '130px', visibility: 'hidden' }} />
+                                                        <Box sx={{ width: '160px', visibility: 'hidden' }} />
                                                         )}
                                                         </Box>
-
-
                                                     )}
                                                 </>
                                             ) : (
@@ -1265,7 +1269,7 @@ const MainContent = ({
                                                     >
                                                     <Typography
                                                         sx={{
-                                                        fontSize: '1rem',
+                                                        fontSize: '0.833vw',
                                                         lineHeight: 1.6,
                                                         letterSpacing: '0.01em',
                                                         overflowWrap: 'break-word',
