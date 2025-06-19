@@ -1215,54 +1215,60 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                         </Tooltip>
 
                         <TextField
-                            fullWidth
-                            multiline
-                            minRows={1}
-                            maxRows={3}
-                            variant="outlined"
-                            placeholder="Ask or search anything..."
-                            value={message}
-                            onChange={(e) => setMessage(e.target.value)}
-                            onKeyPress={(e) => e.key === 'Enter' && handleSend()}
-                            sx={{
-                                '& .MuiOutlinedInput-root': {
-                                        borderRadius: '8px',
-                                        
-                                        color:'#878787',
-                                        backgroundColor: '#FFD95C1A',
-                                        padding: 0,
-                                    '& fieldset': {
-                                        borderColor: '#51515133',
-                                    },
-                                    '&:hover fieldset': {
-                                        borderColor: '#51515133',
-                                    },
-                                    '&.Mui-focused fieldset': {
-                                        borderColor: '#515151',
-                                    },
-                                    '& textarea': {
-                                        overflowY: 'auto',
-
-                                        '&::-webkit-scrollbar': {
-                                            width: '4px',
-                                        },
-                                        '&::-webkit-scrollbar-track': {
-                                            background: 'transparent',
-                                        },
-                                        '&::-webkit-scrollbar-thumb': {
-                                            backgroundColor: '#0088d7',
-                                            borderRadius: '3px',
-                                        },
-                                        scrollbarWidth: 'thin',
-                                        scrollbarColor: '#0088d7 transparent',
+                                fullWidth
+                                multiline
+                                minRows={1}
+                                maxRows={3}
+                                variant="outlined"
+                                placeholder="Ask or search anything..."
+                                value={message}
+                                onChange={(e) => setMessage(e.target.value)}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' && !e.shiftKey) {
+                                        e.preventDefault();
+                                        handleSend();
                                     }
-                                },
-                                '& .MuiOutlinedInput-input': {
-                                    padding: '8px 14px',
-                                    fontSize: '0.875rem',
-                                },
-                            }}
-                        />
+                                }}
+                                sx={{
+                                    '& .MuiOutlinedInput-root': {
+                                            borderRadius: '8px',
+                                            
+                                            color:'#878787',
+                                            backgroundColor: '#FFD95C1A',
+                                            padding: 0,
+                                        
+                                        '& fieldset': {
+                                            borderColor: '#51515133',
+                                        },
+                                        '&:hover fieldset': {
+                                            borderColor: '#51515133',
+                                        },
+                                        '&.Mui-focused fieldset': {
+                                            borderColor: '#515151',
+                                        },
+                                        '& textarea': {
+                                            overflowY: 'auto',
+
+                                            '&::-webkit-scrollbar': {
+                                                width: '4px',
+                                            },
+                                            '&::-webkit-scrollbar-track': {
+                                                background: 'transparent',
+                                            },
+                                            '&::-webkit-scrollbar-thumb': {
+                                                backgroundColor: '#0088d7',
+                                                borderRadius: '3px',
+                                            },
+                                            scrollbarWidth: 'thin',
+                                            scrollbarColor: '#0088d7 transparent',
+                                        }
+                                    },
+                                    '& .MuiOutlinedInput-input': {
+                                        padding: '8px 14px',
+                                        fontSize: '0.875rem',
+                                    },
+                                }}
+                            />
 
                                 {/* <Box sx={{ width: 280, ml: 1, mr: 1, display: "flex", gap: 1 }}>
                                 <TextField
