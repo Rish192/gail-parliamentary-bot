@@ -506,7 +506,8 @@ const SavedNotes = ({
                                     width: 200,
                                     borderRadius: 999,
                                     }}
-                                    onClick={() => setOpenDeleteDialog(false)}>Cancel</Button>
+                                    onClick={() => setOpenDeleteDialog(false)}>Cancel
+                                </Button>
                                 <Button
                                 variant="contained"
                                 sx={{
@@ -535,37 +536,37 @@ const SavedNotes = ({
                             mx: 2,
                         }}
                         >
-                        {hasOverflow[index] && !expandedNotes[index] ? (
-                        <Typography
-                            variant="body2"
-                            onClick={() => toggleExpand(index)}
-                            sx={{ cursor: 'pointer', fontWeight: 500, display: 'flex', alignItems: 'center' }}
-                            >
-                            Read More <ExpandMoreIcon fontSize="small" />
-                            </Typography>
-                        ) : hasOverflow[index] && expandedNotes[index] ? (
+                            {hasOverflow[index] && !expandedNotes[index] ? (
                             <Typography
                                 variant="body2"
                                 onClick={() => toggleExpand(index)}
                                 sx={{ cursor: 'pointer', fontWeight: 500, display: 'flex', alignItems: 'center' }}
-                            >
-                            Read Less <ExpandLessIcon fontSize="small" />
-                            </Typography>
-                        ) : <Box />} 
+                                >
+                                Read More <ExpandMoreIcon fontSize="small" />
+                                </Typography>
+                            ) : hasOverflow[index] && expandedNotes[index] ? (
+                                <Typography
+                                    variant="body2"
+                                    onClick={() => toggleExpand(index)}
+                                    sx={{ cursor: 'pointer', fontWeight: 500, display: 'flex', alignItems: 'center' }}
+                                >
+                                Read Less <ExpandLessIcon fontSize="small" />
+                                </Typography>
+                            ) : <Box />} 
 
-                        <IconButton
-                            size="small"
-                            onClick={e => {
-                                e.stopPropagation();
-                                setDialogNoteIndex(index);
-                                setOpenDeleteDialog(true);
-                            }}
-                            sx={{ py: 0.5 }}
-                        >
-                            <Tooltip title="Delete" placement="bottom" arrow>
-                            <Delete sx={{ fontSize: '1rem', color: '#f08a8a' }} />
-                            </Tooltip>
-                        </IconButton>
+                            <IconButton
+                                size="small"
+                                onClick={e => {
+                                    e.stopPropagation();
+                                    setDialogNoteIndex(index);
+                                    setOpenDeleteDialog(true);
+                                }}
+                                sx={{ py: 0.5 }}
+                            >
+                                <Tooltip title="Delete" placement="bottom" arrow>
+                                    <Delete sx={{ fontSize: '1rem', color: '#f08a8a' }} />
+                                </Tooltip>
+                            </IconButton>
                         </Box>
                     </ListItem>
                 ))}

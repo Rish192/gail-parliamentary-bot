@@ -536,11 +536,11 @@ const MainContent = ({
                     : layoutMode === 'fullscreenFormulate'
                     ? '2.2vw'
                         : layoutMode === 'expand'
-                        ? (leftSidebarOpen? 'calc(100% - 28vw)':'calc(100% - 37.5vw)' )
+                        ? (leftSidebarOpen? 'calc(100% - 26vw)':'calc(100% - 28.5vw)' )
                         : layoutMode === 'collapse'
-                            ? (leftSidebarOpen? 'calc(100% - 64.5vw)':'calc(100% - 74vw)' )
+                            ? (leftSidebarOpen? 'calc(100% - 64.5vw)':'calc(100% - 70vw)' )
                             : layoutMode === 'fiftyfifty'
-                            ? (leftSidebarOpen? 'calc(100% - 43.7vw)':'calc(100% - 52.2vw)' ): '97%',
+                            ? (leftSidebarOpen? 'calc(100% - 43.7vw)':'calc(100% - 49.7vw)' ): '97%',
                 },
                 transition: 'max-width 0.3s ease',
                 filter: dimMainContent ? 'grayscale(0.5) brightness(0.5)' : 'none',

@@ -367,11 +367,11 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
             : layoutMode === 'fullscreenMain'
                 ? '2.2vw'
                 : layoutMode === 'collapse' 
-                    ? (leftOpen ?  '62.5vw': '72vw' )
+                    ? (leftOpen ?  '62.5vw': '68vw' )
                     : layoutMode === 'expand'
-                        ? (leftOpen ?  '26vw': '35.5vw' )
+                        ? (leftOpen ?  '24vw': '26.5vw' )
                         : layoutMode === 'fiftyfifty'?
-                            (leftOpen ?  '41.7vw': '50.2vw' ) : '44.2vw',
+                            (leftOpen ?  '41.7vw': '47.7vw' ) : '44.2vw',
         height: '88.5vh',
         position: 'fixed',
         right: '1vw',
