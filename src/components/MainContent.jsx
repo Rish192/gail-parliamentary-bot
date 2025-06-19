@@ -1318,75 +1318,95 @@ const MainContent = ({
                 }}
             >
                 {/* Similarity Panel */}
-                <Box sx={{display: 'flex', gap: 1}}>
-                    <Tooltip title="Similarity Score" placement="top" arrow>
-                        <IconButton
-                        onClick={() => setShowSimilarityPanel(prev => !prev)}
-                        sx={{
-                            color: '#FFD95C',
-                            backgroundColor: '#fff',
-                            width: '36px',
-                            height: '36px',
-                            borderRadius: '8px',
-                            ml: 2,
-                            mb: 1,
-                            boxShadow: '2px 2px 8px #9A9A9A40',
-                        }}>
-                            <SpeedIcon sx={{ fontSize: 18 }}/>
-                        </IconButton>
-                    </Tooltip>
-
-                    <Box sx={{
-                        width: 150,
-                        height: '36px',
-                        px: 0.5,
+                <Box sx= {{ display: 'flex', gap: 1}}>
+                <ClickAwayListener onClickAway={() => setShowSimilarityPanel(false)}>
+                    <Box sx={{display: 'flex', gap: 1}}>
+                        <Tooltip title="Similarity Score" placement="top" arrow>
+                            <IconButton
+                            onClick={() => setShowSimilarityPanel(prev => !prev)}
+                            sx={{
+                                color: '#FFD95C',
+                                backgroundColor: '#fff',
+                                width: '36px',
+                                height: '36px',
+                                borderRadius: '8px',
+                                ml: 2,
+                                mb: 1,
+                                boxShadow: '2px 2px 8px #9A9A9A40',
+                            }}>
+                                <SpeedIcon sx={{ fontSize: 18 }}/>
+                            </IconButton>
+                        </Tooltip>
                         
-                        backgroundColor: '#fff',
-                        borderRadius: '8px',
-                        boxShadow: '2px 2px 8px #9A9A9A40',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        // flex: 1,
-                        // width: '10%',
-                        // maxHeight: showSimilarityPanel ? 50 : 0,
-                        // overflow: 'hidden',
-                         visibility: showSimilarityPanel ? 'visible' : 'hidden'
-                    }}>
-                        <Box 
-                        sx={{ 
-                            display: 'flex', justifyContent: 'space-between', 
-                            alignItems: 'center', mt: 0.3,mb: -1 }}
-                        >
-                            <Typography sx={{ fontSize: '10px' }} variant="caption">Similarity Score</Typography>
-                            <TextField type="number" value={cutoff.toFixed(2)} 
-                                onChange={(e) => {
-                                let value = parseFloat(e.target.value)
-                                if (!isNaN(value)) {
-                                    value= Math.min(Math.max(value, 0), 1)
-                                    setCutoff(value)
-                                }
-                            }}
+                        
+                        <Box sx={{
+                            width: 150,
+                            height: '36px',
+                            px: 0.5,
+                            
+                            backgroundColor: '#fff',
+                            borderRadius: '8px',
+                            boxShadow: '2px 2px 8px #9A9A9A40',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            // flex: 1,
+                            // width: '10%',
+                            // maxHeight: showSimilarityPanel ? 50 : 0,
+                            // overflow: 'hidden',
+                            visibility: showSimilarityPanel ? 'visible' : 'hidden'
+                        }}>
+                            <Box 
+                            sx={{ 
+                                display: 'flex', justifyContent: 'space-between', 
+                                alignItems: 'center', mt: 0.3,mb: -1 }}
+                            >
+                                <Typography sx={{ fontSize: '10px' }} variant="caption">Similarity Score</Typography>
+                                <TextField type="number" value={cutoff.toFixed(2)} 
+                                    onChange={(e) => {
+                                    let value = parseFloat(e.target.value)
+                                    if (!isNaN(value)) {
+                                        value= Math.min(Math.max(value, 0), 1)
+                                        setCutoff(value)
+                                    }
+                                }}
+                                size="small"
                                 inputProps={{ 
                                     step: 0.01, min: 0, max: 1, 
                                     style: { padding: '0px 1px', width: '40px', fontSize: '10px' } }}
                                 InputProps={{ 
                                     sx: {fontSize: '10px', } }}
-                                size="small"
+                                sx={{
+                                    '& .MuiOutlinedInput-root': {
+                                        borderRadius: '4px',
+                                        backgroundColor: '#fff',
+                                        '& fieldset': {
+                                            borderColor: '#515151',
+                                        },
+                                        '&:hover fieldset': {
+                                            borderColor: '#515151',
+                                        },
+                                        '& .Mui-focused fieldset': {
+                                            borderColor: '#515151',
+                                        },
+                                    },
+                                }}
+                                />
+                            </Box>
+                            <Slider value={cutoff} min={0} max={1} step={0.01} 
+                                    // valueLabelDisplay="auto" 
+                                    onChange={(_, v) => setCutoff(v)}
+                                sx={{
+                                    height: 4,
+                                    width: '90%',
+                                    px: 0.5,
+                                    '& .MuiSlider-thumb': { width: 10, height: 10 },
+                                    '& .MuiSlider-track': { height: 4 },
+                                    '& .MuiSlider-rail': { height: 4 }
+                                }}
                             />
                         </Box>
-                        <Slider value={cutoff} min={0} max={1} step={0.01} 
-                                // valueLabelDisplay="auto" 
-                                onChange={(_, v) => setCutoff(v)}
-                            sx={{
-                                height: 4,
-                                width: '90%',
-                                px: 0.5,
-                                '& .MuiSlider-thumb': { width: 10, height: 10 },
-                                '& .MuiSlider-track': { height: 4 },
-                                '& .MuiSlider-rail': { height: 4 }
-                            }}
-                        />
                     </Box>
+                </ClickAwayListener>
                 </Box>
 
                 {/* Input + Below Buttons */}
