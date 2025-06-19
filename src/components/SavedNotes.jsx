@@ -439,7 +439,7 @@ const SavedNotes = ({
                             <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>
                                 {note.content}
                             </ReactMarkdown>
-                            </Box>
+                        </Box>
                         
                         {/* Bottom Bar: Delete Icon */}
                         <Dialog
@@ -533,7 +533,7 @@ const SavedNotes = ({
                             justifyContent: 'space-between',
                             alignItems: 'center',
                             mt: 1,
-                            mx: 2,
+                            mx: 0,
                         }}
                         >
                             {hasOverflow[index] && !expandedNotes[index] ? (
