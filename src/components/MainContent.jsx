@@ -1730,7 +1730,12 @@ const MainContent = ({
                                 placeholder="Ask or search anything..."
                                 value={message}
                                 onChange={(e) => setMessage(e.target.value)}
-                                onKeyPress={(e) => e.key === 'Enter' && handleSend()}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' && !e.shiftKey) {
+                                        e.preventDefault();
+                                        handleSend();
+                                    }
+                                }}
                                 sx={{
                                     '& .MuiOutlinedInput-root': {
                                             borderRadius: '8px',
