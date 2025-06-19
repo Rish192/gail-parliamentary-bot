@@ -429,8 +429,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                 }}
             >
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                    <img src={formulateIcon} alt="Collapse" style={{ width: 24, height: 24, color: "#081A33"  }} />
-                    <Typography variant="h6" sx={{ fontWeight: 600, fontSize: 16, color: "#081A33" }}>
+                    <img src={formulateIcon} alt="Collapse" style={{ width: '1.25vw', height: '1.25vw', color: "#081A33"  }} />
+                    <Typography variant="h6" sx={{ fontWeight: 600, fontSize: '0.85vw', color: "#081A33" }}>
                         Generate Response
                     </Typography>
                 </Box>
@@ -563,7 +563,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
             justifyItems: 'center',
             height: '100%',
             textAlign: 'center',
-            mt:-8,
+            mt:-4,
             ml: 2, 
             mr: 2,
             }}
@@ -1122,7 +1122,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                         border: 'none',
                         minWidth: 'auto',
                         fontWeight: 500,
-                        mb: 1,
+                        mt: 0.5,
+                        mb: 0.5,
                         '&:hover': {
                             bgcolor: '#ffd95c',
                         },

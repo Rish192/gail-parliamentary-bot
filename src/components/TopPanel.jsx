@@ -40,7 +40,7 @@ return (
                     elevation={1}
                     sx={{
                         flex: 1,
-                        height: '100%',
+                        height: '6vh',
                         borderRadius: '15px',
                         bgcolor: '#FFFFFF',
                         display: 'flex',
@@ -50,7 +50,7 @@ return (
                 >
                     <Typography
                         variant="subtitle1"
-                        sx={{ fontWeight: 600, fontSize: 16, color: '#081A33' }}
+                        sx={{ fontWeight: 600, fontSize: '0.85vw', color: '#081A33' }}
                     >
                         Parliamentary Bot
                     </Typography>
@@ -60,7 +60,7 @@ return (
                 <Paper
                     elevation={1}
                     sx={{
-                        height: '100%',
+                        height: '6vh',
                         borderRadius: '15px',
                         bgcolor: '#FFFFFF',
                         display: 'flex',
@@ -74,21 +74,21 @@ return (
                     {showLayoutIcons && (
                         <Box sx={{ display: 'flex', gap: leftSidebarOpen ? 0.5 : 1, mr: leftSidebarOpen ? 1 : 1.5 }}>
                             <IconButton size="small" onClick={() => setLayoutMode('fullscreenMain')}>
-                                <img src={mainFullIcon} alt="Expand Main" style={{ width: 20, height: 20 }} />
+                                <img src={mainFullIcon} alt="Expand Main" style={{ width: '1.05vw', height: '1.05vw',}} />
                             </IconButton>
                             <IconButton size="small" onClick={() => setLayoutMode('expand')}>
-                                <img src={expandIcon} alt="Expand" style={{ width: 20, height: 20 }} />
+                                <img src={expandIcon} alt="Expand" style={{ width: '1.05vw', height: '1.05vw', }} />
                             </IconButton>
                             <IconButton size="small" 
                             onClick={() => setLayoutMode('fiftyfifty')}
                             >
-                                <img src={fiftyfiftyIcon} alt="50-50" style={{ width: 17, height: 17 }} />
+                                <img src={fiftyfiftyIcon} alt="50-50" style={{ width: '0.89vw', height: '0.89vw', }} />
                             </IconButton>
                             <IconButton size="small" onClick={() => setLayoutMode('collapse')}>
-                                <img src={collapseIcon} alt="Collapse" style={{ width: 20, height: 20 }} />
+                                <img src={collapseIcon} alt="Collapse" style={{width: '1.05vw', height: '1.05vw', }} />
                             </IconButton>
                             <IconButton size="small" onClick={() => setLayoutMode('fullscreenFormulate')}>
-                                <img src={formulateFullIcon} alt="Fullscreen Formulate" style={{ width: 20, height: 20 }} />
+                                <img src={formulateFullIcon} alt="Fullscreen Formulate" style={{ width: '1.05vw', height: '1.05vw', }} />
                             </IconButton>
                         </Box>
                     )}

@@ -172,7 +172,7 @@ const Sidebar = ({
                 <Box component="img"
                  src="/gail_logo.png" alt="Logo"
                  onClick={!open ? handleDrawerToggle : undefined}
-                 sx={{ width: 40, height: 40,
+                 sx={{ width: 36, height: 36,
                     cursor: !open ? 'pointer' : 'default',
                     transition: 'transform 0.2s ease-in-out',
                     '&:hover':{
@@ -185,11 +185,9 @@ const Sidebar = ({
                             variant="h6"
                             sx={{
                                 fontWeight: 600,
-                                fontSize: '16px',
+                                fontSize: '14px',
                                 //Darker_theme 
                                 color: '#FFFFFF',
-                                //Lighter theme
-                                //color: '#000000',
                                 whiteSpace: 'nowrap',
                             }}
                         >
@@ -207,7 +205,7 @@ const Sidebar = ({
                                 //color: '#081a33',
                             }}
                         >
-                            <ChevronLeft />
+                            <ChevronLeft sx={{fontSize: '20px',}}/>
                         </IconButton>
                     </>
                 )}
