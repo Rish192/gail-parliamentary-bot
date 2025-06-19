@@ -584,11 +584,11 @@ const MainContent = ({
                 >
                     {/* Left title */}
                     <Box sx={{display: 'flex', alignItems: 'center', gap: 1}}>
-                        <img src={RetrieveResponseIcon} alt='Retrieve' style={{ width: 24, height: 24, color: '#081A33' }} />
+                        <img src={RetrieveResponseIcon} alt='Retrieve' style={{ width: '1.25vw', height: '1.25vw', color: '#081A33' }} />
                         <Typography 
                         //variant="subtitle1" 
                         variant="h6"
-                        sx={{ fontWeight: 600, fontSize: 16, color: '#081A33'}}>
+                        sx={{ fontWeight: 600, fontSize: '0.85vw', color: '#081A33'}}>
                             Retrieve Response
                         </Typography>
                     </Box>
