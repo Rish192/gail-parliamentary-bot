@@ -563,6 +563,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
             justifyItems: 'center',
             height: '100%',
             textAlign: 'center',
+            fontSize: '0.9375vw',
             mt:-4,
             ml: 2, 
             mr: 2,
