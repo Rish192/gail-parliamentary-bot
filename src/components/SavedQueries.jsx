@@ -146,7 +146,7 @@ const SavedQueries = ({ open, onToggle }) => {
         <Paper
             ref={panelRef}
             sx={{
-                width: open ? (isWide ? 900 : 500) : 0,
+                width: open ? (isWide ? '46.88vw' : '26.04vw') : 0,
                 height: '87.5vh',
                     position: 'fixed',
                     right: '1.4vw',
