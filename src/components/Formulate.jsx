@@ -114,9 +114,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         try {
             // directly generate a draft response
             const resp = await axios.post(`${BASE_URL}/draft-response`, {
-                query,
-                draft_response_bool: true,
-                user_id: userId,
+                session_id: sessionId,
+                message: query,
             });
             const draftedText = resp.data?.answer || "Couldn't generate a draft.";
             const sources     = resp.data?.sources || [];
@@ -260,9 +259,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         setLoading(true);
         try {
         const resp = await axios.post(`${BASE_URL}/draft-response`, {
-            query: originalQuery,
-            draft_response_bool: true,
-            user_id: userId,
+            session_id: sessionId,
+            message: originalQuery,
         });
         const draftedText = resp.data?.answer || "Couldn't generate a draft.";
         const aiDraftedMessage = {
@@ -858,8 +856,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                         }}
                                         >
                                         {msg.content.sources.map((src, i) => {
-                                            // strip query params, then append #page= if available
-                                            const base = src.document.split('?')[0];
+                                            // strip query params, then append #page= if available and guarding against null doc case
+                                            const base = src.document ? src.document.split('?')[0] : "#";
                                             const href = src.page != null
                                             ? `${base}#page=${src.page}`
                                             : base;
