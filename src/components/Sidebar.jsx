@@ -1,3 +1,4 @@
+import React from 'react'
 import {
     Drawer,
     List,
@@ -127,14 +128,14 @@ const Sidebar = ({
                                 display: 'flex',
                                 justifyContent: 'center',
                                 alignItems: 'center',
-                                width: 32,
-                                height: 32,
+                                width: '1.666vw',
+                                height: '1.666vw',
                             }}
                         >
-                            <EditNoteIcon fontSize="small" />
+                            <EditNoteIcon sx={{fontSize: '1vw'}} />
                         </Box>
                     ) : (
-                        item.icon
+                        React.cloneElement(item.icon, {sx: {fontSize: '1vw', ml: '0.045vw'}})
                     )}
                 </ListItemIcon>
                 {open && (
@@ -156,6 +157,7 @@ const Sidebar = ({
                                         : '#081A3366',*/
 
                                 fontWeight: item.type === 'TOGGLE_NOTEPAD' || activeMenu === item.type ? 600 : 300,
+                                fontSize: '0.833vw',
                             },
                         }}
                     />
@@ -172,7 +174,7 @@ const Sidebar = ({
                 <Box component="img"
                     src="/gail_logo.png" alt="Logo"
                     onClick={!open ? handleDrawerToggle : undefined}
-                    sx={{ width: 36, height: 36,
+                    sx={{ width: '2.083vw', height: '2.083vw',
                     cursor: !open ? 'pointer' : 'default',
                     transition: 'transform 0.2s ease-in-out',
                     '&:hover':{
@@ -185,7 +187,7 @@ const Sidebar = ({
                             variant="h6"
                             sx={{
                                 fontWeight: 600,
-                                fontSize: '14px',
+                                fontSize: '0.833vw',
                                 //Darker_theme 
                                 color: '#FFFFFF',
                                 whiteSpace: 'nowrap',
@@ -205,7 +207,7 @@ const Sidebar = ({
                                 //color: '#081a33',
                             }}
                         >
-                            <ChevronLeft sx={{fontSize: '20px',}}/>
+                            <ChevronLeft sx={{fontSize: '1.041vw'}}/>
                         </IconButton>
                     </>
                 )}
@@ -283,6 +285,9 @@ const Sidebar = ({
                                     minWidth: 0,
                                     mr: open ? 2 : 'auto',
                                     justifyContent: 'center',
+                                    '& svg': {
+                                        fontSize: '1vw',
+                                    },
                                     //Darker theme
                                     color: activeMenu === item.type ? '#fff' : '#678092',
                                     //Lighter theme
@@ -294,13 +299,11 @@ const Sidebar = ({
                                 {open && (
                                     <ListItemText
                                     primary={item.text}
-                                    sx={{
-                                        '& .MuiListItemText-primary': {
-                                        //Darker theme
+                                    primaryTypographyProps={{
+                                    sx: {
+                                        fontSize: '1vw',
                                         color: activeMenu === item.type ? '#fff' : '#678092',
-                                        //Lighter theme
-                                        //color: '#081A3366',
-                                        },
+                                    }
                                     }}
                                     />
                                 )}
