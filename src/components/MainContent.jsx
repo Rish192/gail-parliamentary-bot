@@ -1445,7 +1445,7 @@ const MainContent = ({
                         modifiers={[
                             {name: 'offset',
                                 options: {
-                                    offset: [-160, 20]
+                                    offset: [-180, 20]
                                 },
                             },
                         ]}
@@ -1475,7 +1475,7 @@ const MainContent = ({
                                 alignItems: 'center',
                                 gap: 1.5,
                                 borderRadius: 2,
-                                width: '350px',
+                                width: '400px',
                                 backgroundColor: 'rgba(250, 250, 250, 0.95',
                                 //backgroundColor: 'transparent',
                                 boxShadow: '2px 2px 8px #9A9A9A40',
@@ -1491,9 +1491,9 @@ const MainContent = ({
                                     }}> */}
                                         <Box sx={{display: 'flex', gap: 1}}>
                                             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
-                                                <Typography variant="caption" sx={{ fontSize: '8px', ml: 0.5 }}>From</Typography>
+                                                <Typography variant="caption" sx={{ fontSize: '0.4167vw', ml: 0.5 }}>From</Typography>
                                                 <Box sx={{ display: 'flex', gap: 0.5, backgroundColor: '#fff', 
-                                                borderRadius: 1, px: 0.5, height: 28, alignItems: 'center' }}>
+                                                borderRadius: 1, px: 0.5, height: '2.59vh', alignItems: 'center' }}>
                                                     {/* Day */}
                                                     <Select value={fromDay} 
                                                     onChange={(e) => setFromDay(e.target.value)} 
@@ -1505,14 +1505,14 @@ const MainContent = ({
                                                                     mt: -1.5,
                                                                     maxHeight: 100,
                                                                     minWidth: 'unset',
-                                                                    fontSize: '10px',
+                                                                    fontSize: '0.5208vw',
                                                                     '& .MuiMenuItem-root': {
-                                                                        fontSize: '10px',
+                                                                        fontSize: '0.5208vw',
                                                                         padding: '4px 8px'
                                                                     }
                                                                 } } }}
                                                         sx={{
-                                                            fontSize: '10px', width: 30, height: '24px',
+                                                            fontSize: '0.5208vw', width: 30, height: '1.25vw',
                                                             backgroundColor:'#f5f5f5', borderRadius: '4px',
                                                             display: 'flex', justifyContent: 'center',
                                                             alignItems: 'center',textAlign: 'center',
@@ -1532,14 +1532,14 @@ const MainContent = ({
                                                                     mt: -1.5,
                                                                     maxHeight: 100,
                                                                     minWidth: 'unset',
-                                                                    fontSize: '10px',
+                                                                    fontSize: '0.5208vw',
                                                                     '& .MuiMenuItem-root': {
-                                                                        fontSize: '10px',
+                                                                        fontSize: '0.5208vw',
                                                                         padding: '4px 8px'
                                                                     }
                                                                 } } }}
                                                         sx={{
-                                                            fontSize: '10px', width: 30, height: '24px',
+                                                            fontSize: '0.5208vw', width: 30, height: '1.25vw',
                                                             backgroundColor:'#f5f5f5', borderRadius: '4px',
                                                             display: 'flex', justifyContent: 'center',
                                                             alignItems: 'center',textAlign: 'center',
@@ -1559,14 +1559,14 @@ const MainContent = ({
                                                                     mt: -1.5,
                                                                     maxHeight: 100,
                                                                     minWidth: 'unset',
-                                                                    fontSize: '10px',
+                                                                    fontSize: '0.5208vw',
                                                                     '& .MuiMenuItem-root': {
-                                                                        fontSize: '10px',
+                                                                        fontSize: '0.5208vw',
                                                                         padding: '4px 8px'
                                                                     }
                                                                 } } }}
                                                         sx={{
-                                                            fontSize: '10px', height: '24px',
+                                                            fontSize: '0.5208vw', height: '1.25vw',
                                                             backgroundColor:'#f5f5f5', borderRadius: '4px',
                                                             display: 'flex', justifyContent: 'center',
                                                             alignItems: 'center',textAlign: 'center',
@@ -1578,12 +1578,12 @@ const MainContent = ({
                                                 </Box>
                                             </Box>
 
-                                            <Typography sx={{ marginTop: 2.3 }}>:</Typography>
+                                            <Typography sx={{ fontSize: '0.5208vw', mt: '2vh' }}>:</Typography>
 
                                             <Box sx={{display: 'flex', flexDirection:'column',gap: 0.5}}>
-                                                <Typography variant='caption' sx={{ fontSize: '8px', ml: 0.5 }}>To</Typography>
+                                                <Typography variant='caption' sx={{ fontSize: '0.4167vw', ml: 0.5 }}>To</Typography>
                                                 <Box sx={{ display: 'flex', gap: 0.5, backgroundColor: '#fff', 
-                                                borderRadius: 1, px: 0.5, height: 28, alignItems: 'center' }}>
+                                                borderRadius: 1, px: 0.5, height: '2.59vh', alignItems: 'center' }}>
                                                     {/* Day */}
                                                     <Select value={toDay} 
                                                     onChange={(e) => setToDay(e.target.value)} 
@@ -1595,14 +1595,14 @@ const MainContent = ({
                                                                     mt: -1.5,
                                                                     maxHeight: 100,
                                                                     minWidth: 'unset',
-                                                                    fontSize: '10px',
+                                                                    fontSize: '0.5208vw',
                                                                     '& .MuiMenuItem-root': {
-                                                                        fontSize: '10px',
+                                                                        fontSize: '0.5208vw',
                                                                         padding: '4px 8px'
                                                                     }
                                                                 } } }}
                                                         sx={{
-                                                            fontSize: '10px', width: 30, height: '24px',
+                                                            fontSize: '0.5208vw', width: 30, height: '1.25vw',
                                                             backgroundColor:'#f5f5f5', borderRadius: '4px',
                                                             display: 'flex', justifyContent: 'center',
                                                             alignItems: 'center',textAlign: 'center',
@@ -1622,13 +1622,13 @@ const MainContent = ({
                                                                     mt: -1.5,
                                                                     maxHeight: 100,
                                                                     minWidth: 'unset',
-                                                                    fontSize: '10px',
+                                                                    fontSize: '0.5208vw',
                                                                     '& .MuiMenuItem-root': {
-                                                                        fontSize: '10px',
+                                                                        fontSize: '0.5208vw',
                                                                         padding: '4px 8px'
                                                                     }
                                                                 } } }}
-                                                        sx={{fontSize: '10px', width: 30, height: '24px',
+                                                        sx={{fontSize: '0.5208vw', width: 30, height: '1.25vw',
                                                             backgroundColor:'#f5f5f5', borderRadius: '4px',
                                                             display: 'flex', justifyContent: 'center',
                                                             alignItems: 'center',textAlign: 'center',
@@ -1648,13 +1648,13 @@ const MainContent = ({
                                                                 sx:{
                                                                     mt: -1.5,
                                                                     maxHeight: 100,
-                                                                    fontSize: '10px',
+                                                                    fontSize: '0.5208vw',
                                                                     '& .MuiMenuItem-root': {
-                                                                        fontSize: '10px',
+                                                                        fontSize: '0.5208vw',
                                                                         padding: '4px 8px',
                                                                     }
                                                                 } } }}
-                                                        sx={{fontSize: '10px', height: '24px',
+                                                        sx={{fontSize: '0.5208vw', height: '1.25vw',
                                                             backgroundColor:'#f5f5f5', borderRadius: '4px',
                                                             display: 'flex', justifyContent: 'left',
                                                             alignItems: 'center', textAlign: 'left',
