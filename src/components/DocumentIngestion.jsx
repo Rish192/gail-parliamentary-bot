@@ -195,8 +195,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
 
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                            <FilePresentIcon sx={{color: '#081A33'}}/>
-                            <Typography variant="h6" sx={{ fontWeight: 600, color: '#081A33' }}>
+                            <FilePresentIcon sx={{color: '#081A33', fontSize: '1.25vw'}}/>
+                            <Typography variant="h6" sx={{ fontWeight: 600, color: '#081A33', fontSize: '1.25vw' }}>
                                 Data Manager
                             </Typography>
                         </Box>
@@ -211,10 +211,10 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 >
                                     {isWide ?
                                     <Tooltip title="Collapse" placement="left" arrow> 
-                                    <CloseFullscreenIcon sx={{color: '#081A33'}}/> 
+                                    <CloseFullscreenIcon sx={{color: '#081A33', fontSize: '1.25vw'}}/> 
                                     </Tooltip>: 
                                     <Tooltip title="Expand" placement="left" arrow>
-                                    <AspectRatioIcon sx={{color: '#081A33'}}/>
+                                    <AspectRatioIcon sx={{color: '#081A33', fontSize: '1.25vw'}}/>
                                     </Tooltip>}
                                 </IconButton>
                                 <IconButton
@@ -227,7 +227,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                     }}
                                 >
                                     <Tooltip title="Close" placement="bottom" arrow>
-                                    <ChevronRight />
+                                    <ChevronRight sx={{fontSize: '1.25vw'}}/>
                                     </Tooltip>
                                 </IconButton>
                             </Box>
@@ -252,10 +252,10 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         transform: 'translateZ(0)',
                     }}>
                         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 0.5 }}>
-                            <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                            <Typography variant="subtitle2" sx={{ fontWeight: 600, fontSize: '0.7292vw' }}>
                                 Upload a file
                             </Typography>
-                            <InsertDriveFileIcon sx={{ color: '#081A33', fontWeight: 600, fontSize: 16  }} />
+                            <InsertDriveFileIcon sx={{ color: '#081A33', fontWeight: 600, fontSize: '0.833vw'  }} />
                         </Box>
 
                         {uploadSnackOpen && (
@@ -383,7 +383,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 alignItems: 'center',
                                 gap: 0.5,
                             }}
-                            >
+                        >
                             
                             {/* --- CATEGORY DROPDOWN FOR UPLOAD --- */}
                             <TextField
@@ -391,33 +391,34 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             label="Select the Category"
                             value={uploadSource}
                             onChange={e => setUploadSource(e.target.value)}
-                            size="small"
+                            size="medium"
                             sx={{
                                 mt: 1,
                                 mb:1,
                                 width: '90%',
                                 '& label': {
-                                color: '#081A33', // Label color
-                                fontWeight: 500,
+                                    color: '#081A33', // Label color
+                                    fontWeight: 500,
+                                    fontSize: '0.7292vw' // 14px at 1920px screen
                                 },
                                 '& label.Mui-focused': {
-                                color: '#081A33', // Focused label color
+                                    color: '#081A33', // Focused label color
                                 },
                                 '& .MuiOutlinedInput-root': {
-                                bgcolor: '#fff', // Background of dropdown
-                                borderRadius: 2,
-                                '& fieldset': {
-                                    borderColor: '#FFD95C', // Default border
-                                },
-                                '&:hover fieldset': {
-                                    borderColor: '#FEC636', // Hover border
-                                },
-                                '&.Mui-focused fieldset': {
-                                    borderColor: '#EDCC09', // Focus border
-                                },
-                                '& .MuiSelect-icon': {
-                                    color: '#081A33', // your desired icon color
-                                },
+                                    bgcolor: '#fff', // Background of dropdown
+                                    borderRadius: 2,
+                                    '& fieldset': {
+                                        borderColor: '#FFD95C', // Default border
+                                    },
+                                    '&:hover fieldset': {
+                                        borderColor: '#FEC636', // Hover border
+                                    },
+                                    '&.Mui-focused fieldset': {
+                                        borderColor: '#EDCC09', // Focus border
+                                    },
+                                    '& .MuiSelect-icon': {
+                                        color: '#081A33', // your desired icon color
+                                    },
                                 },
                             }}
                             SelectProps={{
@@ -438,19 +439,19 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 }
                             }}
                             >
-                            {categoryOptions.slice(1).map(cat => (
-                                <MenuItem
-                                key={cat}
-                                value={cat.toLowerCase().replace(/ /g,'_')}
-                                sx={{
-                                    display: 'block',           // Force block layout
-                                    textAlign: 'left',  }}
-                                >
-                                <Typography variant="body2" sx={{ textAlign: 'left' }}>
-                                    {cat}
-                                </Typography>
-                                </MenuItem>
-                            ))}
+                                {categoryOptions.slice(1).map(cat => (
+                                    <MenuItem
+                                    key={cat}
+                                    value={cat.toLowerCase().replace(/ /g,'_')}
+                                    sx={{
+                                        display: 'block',           // Force block layout
+                                        textAlign: 'left',  }}
+                                    >
+                                    <Typography variant="body2" sx={{ textAlign: 'left', fontSize: '0.7292vw' }}>
+                                        {cat}
+                                    </Typography>
+                                    </MenuItem>
+                                ))}
                             </TextField>
 
                             {/* hidden file input + upload handler */}
@@ -462,14 +463,14 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             onChange={handleUploadFiles}
                             />
 
-                            <CloudUpload sx={{ fontSize: 40, color: '#081A33' }} /> 
+                            <CloudUpload sx={{ fontSize: '2.0833vw', color: '#081A33' }} /> 
                             
                             <Typography variant="caption" display="block" color="#515151"
-                            sx={{ fontWeight: 500, fontSize: 12, mt: -1}}>
+                            sx={{ fontWeight: 500, fontSize: '0.625vw', mt: -1}}>
                                 Choose a file
                             </Typography>
                             <Typography variant="caption" display="block" color="#515151"
-                            sx={{ fontWeight: 500, fontSize: 12, mt: -1}}>
+                            sx={{ fontWeight: 500, fontSize: '0.625vw', mt: -1}}>
                                 DOCX format, up to 10MB
                             </Typography>
                             {stats?.last_upload_date && (
@@ -477,7 +478,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                     variant="caption"
                                     display="block"
                                     color="#515151"
-                                    sx={{ fontWeight: 500, fontSize: 12, mt:-1, mb: 1 }}
+                                    sx={{ fontWeight: 500, fontSize: '0.625vw', mt:-1, mb: 1 }}
                                 >
                                     Last updated on {stats.last_upload_date}
                                 </Typography>
@@ -494,6 +495,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 px: 3,
                                 py: 0.5,
                                 fontWeight: 500,
+                                fontSize: '0.7292vw',
                                 mb:1,
                                 }}
                             >
@@ -516,10 +518,10 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     }}
                 >
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                        <Typography variant="subtitle2" sx={{ fontWeight: 600, fontSize: '0.7292vw' }}>
                             Last Updated File
                         </Typography>
-                        <HistoryIcon sx={{ color: '#081A33', fontWeight: 600, fontSize: 16  }} />
+                        <HistoryIcon sx={{ color: '#081A33', fontWeight: 600, fontSize: '0.833vw'  }} />
                     </Box>
                     <Box
                     sx={{
@@ -529,14 +531,14 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     }}
                     >
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <Typography sx={{ fontSize: 12,fontWeight: 500 }}>
+                        <Typography sx={{ fontSize: '0.625vw',fontWeight: 500 }}>
                         {stats.latest_document.document_name} 
                         </Typography>
-                        <Typography variant="caption" sx={{ fontWeight: 500 }}>
+                        <Typography variant="caption" sx={{ fontSize: '0.52vw', fontWeight: 500 }}>
                         • {sentenceCase(stats.latest_document.document_type)}
                         </Typography>
                     </Box>
-                    <Typography variant="caption" sx={{ color: '#515151' }}>
+                    <Typography variant="caption" sx={{ color: '#515151', fontSize: '0.52vw' }}>
                         {stats.latest_document.date}
                     </Typography>
                     </Box>
@@ -555,7 +557,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     boxShadow: '0px 2px 4px rgba(0,0,0,0.1)',
                     }}
                 >
-                    <Stack direction="row" spacing={0} sx={{  flexWrap: 'wrap', gap:1, rowGap: 0.5, columnGap: 0.5 }}>
+                    <Stack direction="row" sx={{  flexWrap: 'wrap', gap: '0.2083vw' }}>
                         {categoryOptions.map((cat) => (
                         <Chip
                             key={cat}
@@ -564,12 +566,14 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             variant="filled"
                             size="small"
                             sx={{
-                            px: 0.25,
-                            fontWeight: 500,
-                            color: '#081A33',
-                            borderRadius: '16px',
-                            bgcolor: selectedCategory === cat ? '#edcc09' : '#FFD95C',
-                            '&:hover': { backgroundColor: '#FEC636' },
+                                px: '0.3vw',
+                                py: '0.5vw',
+                                fontWeight: 500,
+                                fontSize: '0.625vw',
+                                color: '#081A33',
+                                borderRadius: '16px',
+                                bgcolor: selectedCategory === cat ? '#edcc09' : '#FFD95C',
+                                '&:hover': { backgroundColor: '#FEC636' },
                             }}
                         />
                         ))}
@@ -593,10 +597,10 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     bgcolor: '#e9f5fc',
                 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1, }}>
-                        <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                        <Typography variant="subtitle2" sx={{ fontWeight: 600, fontSize: '0.7292vw' }}>
                             Document Repository
                         </Typography>
-                        <FolderCopyIcon sx={{ color: '#081A33', fontWeight: 600, fontSize: 16 }} />
+                        <FolderCopyIcon sx={{ color: '#081A33', fontWeight: 600, fontSize: '0.833vw' }} />
                     </Box>
                     <TextField
                         fullWidth
@@ -612,7 +616,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 boxShadow: '0px 2px 8px #76767640',
                                 borderRadius: 2,
                                 color: '#BABABA',
-                                fontSize: '15.61px',
+                                fontSize: '0.8333vw',
                                 fontWeight: 300,
                                 '& fieldset': {
                                     borderColor: 'rgba(255, 255, 255, 0.2)', // Default border
@@ -631,7 +635,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         InputProps={{
                             startAdornment: (
                                 <InputAdornment position="start">
-                                    <SearchIcon sx={{ color: '#67676799' }} />
+                                    <SearchIcon sx={{ color: '#67676799', fontSize: '0.833vw' }} />
                                 </InputAdornment>
                             ),
                             endAdornment: (
@@ -650,7 +654,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         overflowY: 'auto !important',
                         overflowX: 'hidden',
                         '&::-webkit-scrollbar': { 
-                            width: '4px' 
+                            width: '0.2083vw' 
                         },
                         '&::-webkit-scrollbar-track': { 
                             background: 'transparent'
@@ -689,7 +693,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 sx={{
                                     bgcolor: '#A9C7FF0D',
                                     borderRadius: 2,
-                                    mb: 0.5,
+                                    mb: '0.2083vw',
                                     px: 2,
                                     py: 0.5,
                                     display: 'flex',
@@ -698,123 +702,123 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                     border: '0.5px solid #00000033',
                                 }}
                                 >
-                                <Typography
-                                    sx={{
-                                    fontWeight: 600,
-                                    color: '#515151',
-                                    whiteSpace: 'nowrap',
-                                    overflow: 'hidden',
-                                    textOverflow: 'ellipsis',
-                                    }}
-                                >
-                                    {isWide
-                                    ? name
-                                    : (() => {
-                                        const dotIdx = name.lastIndexOf('.');
-                                        const ext    = dotIdx >= 0 ? name.slice(dotIdx) : '';
-                                        const base   = dotIdx >= 0 ? name.slice(0, dotIdx) : name;
-                                        return base.length > 20
-                                        ? `${base.slice(0,20)}...${ext}`
-                                        : name;
-                                    })()
-                                }
-                                </Typography>
-                                {/* --- Delete Confirmation Dialog --- */}
-                            <Dialog
-                                open={openDeleteDialog}
-                                onClose={() => setOpenDeleteDialog(false)}
-                                container={() => panelRef.current}
-                                disablePortal
-                                BackdropProps={{ sx: { backgroundColor: 'rgba(255, 255, 255, 0)' , backdropFilter: 'blur(1px)',
-                                    position: 'absolute',
-                                    inset: 0,
-                                } }}
-                                PaperProps={{
-                                    sx: {
-                                        borderRadius: 2,
-                                        width: '80%',
-                                        maxWidth: 400,
-                                        px: 1,
-                                        bgcolor: '#F5F7FA',        // or whatever light grey
-                                        boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
-                                    }
-                                }}  
-                                >
-                                <DialogTitle
-                                sx={{
-                                    display: 'flex',
-                                    flexDirection: 'row',
-                                    alignItems: 'center',
-                                    textAlign: 'center',
-                                    justifyContent: 'center',
-                                    pb: 0.5,
-                                    color: '#687382',
-                                }}>
-                                    <Delete/> Delete Document?</DialogTitle>
-                                <DialogContent
-                                sx={{
-                                    display: 'flex',
-                                    flexDirection: 'row',
-                                    alignItems: 'center',
-                                    textAlign: 'center',
-                                    justifyContent: 'center',
-                                    color: '#687382',
-                                    }}>
-                                    <Typography>Are you sure you want to delete this document?</Typography>
-                                </DialogContent>
-                                <DialogActions
-                                sx={{
-                                    display: 'flex',
-                                    flexDirection: 'row',
-                                    alignItems: 'center',
-                                    textAlign: 'center',
-                                    justifyContent: 'center',
-                                    mt:-2,
-                                    mb:1,
-                                    }}>
-                                    <Button 
+                                    <Typography
                                         sx={{
-                                        color: '#687382',
-                                        width: 200,
-                                        borderRadius: 999,
+                                        fontWeight: 600,
+                                        color: '#515151',
+                                        whiteSpace: 'nowrap',
+                                        overflow: 'hidden',
+                                        textOverflow: 'ellipsis',
+                                        fontSize: '0.8333vw'
                                         }}
-                                        onClick={() => setOpenDeleteDialog(false)}>Cancel</Button>
-                                    <Button
-                                    variant="contained"
-                                    sx={{
-                                        backgroundColor: '#0088d7',
-                                        py: 1,
-                                        width: 200,
-                                        borderRadius: 999,
-                                        color: '#fff',
-                                        '&:hover': {
-                                        backgroundColor: '#0072b1',
-                                        }
-                                    }}
-                                    onClick={confirmDeleteDoc}
                                     >
-                                    Delete
-                                    </Button>
-                                </DialogActions>
-                            </Dialog>
-                                <IconButton 
-                                size="small"
-                                onClick={e => {
-                                        e.stopPropagation();
-                                        setDialogDocName(name);
-                                        setOpenDeleteDialog(true);
+                                        {isWide
+                                        ? name
+                                        : (() => {
+                                            const dotIdx = name.lastIndexOf('.');
+                                            const ext    = dotIdx >= 0 ? name.slice(dotIdx) : '';
+                                            const base   = dotIdx >= 0 ? name.slice(0, dotIdx) : name;
+                                            return base.length > 20
+                                            ? `${base.slice(0,20)}...${ext}`
+                                            : name;
+                                        })()
+                                    }
+                                    </Typography>
+                                    {/* --- Delete Confirmation Dialog --- */}
+                                    <Dialog
+                                        open={openDeleteDialog}
+                                        onClose={() => setOpenDeleteDialog(false)}
+                                        container={() => panelRef.current}
+                                        disablePortal
+                                        BackdropProps={{ sx: { backgroundColor: 'rgba(255, 255, 255, 0)' , backdropFilter: 'blur(1px)',
+                                            position: 'absolute',
+                                            inset: 0,
+                                        } }}
+                                        PaperProps={{
+                                            sx: {
+                                                borderRadius: 2,
+                                                width: '80%',
+                                                maxWidth: 400,
+                                                px: 1,
+                                                bgcolor: '#F5F7FA',        // or whatever light grey
+                                                boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
+                                            }
+                                        }}  
+                                        >
+                                        <DialogTitle
+                                        sx={{
+                                            display: 'flex',
+                                            flexDirection: 'row',
+                                            alignItems: 'center',
+                                            textAlign: 'center',
+                                            justifyContent: 'center',
+                                            pb: 0.5,
+                                            color: '#687382',
+                                        }}>
+                                            <Delete/> Delete Document?</DialogTitle>
+                                        <DialogContent
+                                        sx={{
+                                            display: 'flex',
+                                            flexDirection: 'row',
+                                            alignItems: 'center',
+                                            textAlign: 'center',
+                                            justifyContent: 'center',
+                                            color: '#687382',
+                                            }}>
+                                            <Typography>Are you sure you want to delete this document?</Typography>
+                                        </DialogContent>
+                                        <DialogActions
+                                        sx={{
+                                            display: 'flex',
+                                            flexDirection: 'row',
+                                            alignItems: 'center',
+                                            textAlign: 'center',
+                                            justifyContent: 'center',
+                                            mt:-2,
+                                            mb:1,
+                                            }}>
+                                            <Button 
+                                                sx={{
+                                                color: '#687382',
+                                                width: 200,
+                                                borderRadius: 999,
+                                                }}
+                                                onClick={() => setOpenDeleteDialog(false)}>Cancel</Button>
+                                            <Button
+                                            variant="contained"
+                                            sx={{
+                                                backgroundColor: '#0088d7',
+                                                py: 1,
+                                                width: 200,
+                                                borderRadius: 999,
+                                                color: '#fff',
+                                                '&:hover': {
+                                                backgroundColor: '#0072b1',
+                                                }
+                                            }}
+                                            onClick={confirmDeleteDoc}
+                                            >
+                                            Delete
+                                            </Button>
+                                        </DialogActions>
+                                    </Dialog>
+                                    <IconButton 
+                                    size="small"
+                                    onClick={e => {
+                                            e.stopPropagation();
+                                            setDialogDocName(name);
+                                            setOpenDeleteDialog(true);
                                     }}>
-                                    <Tooltip title='Delete' placement='bottom' arrow>
-                                    <Delete sx={{ fontSize: 16, color: '#f08a8a' }} />
-                                    </Tooltip>
-                                </IconButton>
+                                        <Tooltip title='Delete' placement='bottom' arrow>
+                                            <Delete sx={{ fontSize: '0.8333vw', color: '#f08a8a' }} />
+                                        </Tooltip>
+                                    </IconButton>
                                 </ListItem>
                             ))}
                         </List>
-                        )
+                    )
                     })()}
                     </Box>
-
                 </Box>
             </Paper>
         </>
