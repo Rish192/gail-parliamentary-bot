@@ -1117,8 +1117,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                         color: '#515151',
                         bgcolor: '#FFD95C33',
                         textTransform: 'none',
-                        fontSize: '0.875rem',
-                        padding: '6px 12px',
+                        fontSize: '0.7292vw',
+                        padding: '0.3125vw 0.625vw',
                         borderRadius: '12px',
                         border: 'none',
                         minWidth: 'auto',
@@ -1129,7 +1129,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                             bgcolor: '#ffd95c',
                         },
                         '& .MuiSvgIcon-root': {
-                            fontSize: '1.125rem',
+                            fontSize: '0.9375vw',
                             marginRight: '6px',
                         },
                     }
@@ -1198,8 +1198,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                             <IconButton
                                 sx={{
                                     bgcolor: '#FFD95C',
-                                    width: '36px',
-                                    height: '36px',
+                                    width: '1.875vw',
+                                    height: '1.875vw',
                                     borderRadius: '8px',
                                     boxShadow: '2px 2px 8px #9A9A9A40',
                                     color: '#515151',
@@ -1210,8 +1210,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                 onClick={toggleMic} 
                                 >
                                 {isRecording
-                                ? <StopCircleOutlined  sx={{ fontSize: 18 }} />
-                                : <Mic   sx={{ fontSize: 18 }}/>}
+                                ? <StopCircleOutlined  sx={{ fontSize: '0.9375vw' }} />
+                                : <Mic   sx={{ fontSize: '0.9375vw' }}/>}
                             </IconButton>
                         </Tooltip>
 
@@ -1266,13 +1266,13 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                 backgroundColor: '#0088d7',
                                                 borderRadius: '3px',
                                             },
-                                            scrollbarWidth: 'thin',
+                                            scrollbarWidth: '0.3125vw',
                                             scrollbarColor: '#0088d7 transparent',
                                         }
                                     },
                                     '& .MuiOutlinedInput-input': {
-                                        padding: '8px 14px',
-                                        fontSize: '0.875rem',
+                                        padding: '0.4167vw 0.7292vw',
+                                        fontSize: '0.7292vw',
                                     },
                                 }}
                             />
@@ -1317,8 +1317,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                             <IconButton
                                 sx={{
                                     bgcolor: '#FFD95C',
-                                    width: '36px',
-                                    height: '36px',
+                                    width: '1.875vw',
+                                    height: '1.875vw',
                                     borderRadius: '8px',
                                     color: '#515151',
                                     boxShadow: '2px 2px 8px #9A9A9A40',
@@ -1328,7 +1328,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                 }}
                                 onClick={handleSend}
                                 >
-                                <Send sx={{ fontSize: 18 }} />
+                                <Send sx={{ fontSize: '0.9375vw' }} />
                             </IconButton>
                         </Tooltip>
                     </Box>
