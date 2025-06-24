@@ -857,11 +857,10 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                         }}
                                         >
                                         {msg.content.sources.map((src, i) => {
-                                            // strip query params, then append #page= if available and guarding against null doc case
-                                            const base = src.document ? src.document.split('?')[0] : "#";
-                                            const href = src.page != null
-                                            ? `${base}#page=${src.page}`
-                                            : base;
+                                        const url = src.document_link;
+                                        const href = src.page != null
+                                        ? `${url}#page=${src.page}`
+                                        : url;
 
                                             return (
                                             <li key={i}>
