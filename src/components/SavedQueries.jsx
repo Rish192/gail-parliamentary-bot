@@ -253,8 +253,10 @@ const SavedQueries = ({ open, onToggle }) => {
                             variant="filled"
                             size="small"
                             sx={{
-                                p: '0.4vw',
+                                px: '0.5vw',
+                                py: '0.6vw',
                                 fontWeight: 500,
+                                fontSize: '0.7292vw',
                                 color: '#081A33',
                                 borderRadius: '16px',
                                 bgcolor: selectedCategory === category ? '#edcc09' : '#FFD95C',
@@ -361,9 +363,9 @@ const SavedQueries = ({ open, onToggle }) => {
                             alignItems: 'center',
                             justifyContent: 'space-between',
                             mb: 0.5,
-                            mt: 0.5
+                            mt: '0.2083vw'
                         }}>
-                            <Typography variant="subtitle2" sx={{ flexGrow: 1, fontWeight: 600, fontSize: 'large' }}>
+                            <Typography sx={{ flexGrow: 1, fontWeight: 600, fontSize: '0.9375vw' }}>
                                 {note.title}
                             </Typography>
                             <IconButton size="small" >
@@ -371,6 +373,7 @@ const SavedQueries = ({ open, onToggle }) => {
                                     transform: expanded[note.key] ? 'rotate(90deg)' : 'rotate(0deg)',
                                     transition: 'transform 0.2s ease',
                                     color: '#000',
+                                    fontSize: '0.9375vw'
                                 }} />
                             </IconButton>
                         </Box>
@@ -466,7 +469,7 @@ const SavedQueries = ({ open, onToggle }) => {
                             mt: 0,
                             mr: 0.5
                         }}>
-                            <Typography variant="caption" sx={{ color: '#aaa' }}>
+                            <Typography variant="caption" sx={{ color: '#aaa', fontSize: '0.625vw' }}>
                                 {note.date}
                             </Typography>
                             <IconButton
@@ -477,8 +480,8 @@ const SavedQueries = ({ open, onToggle }) => {
                                     handleDelete(note.key);
                                 }}
                             >
-                                <Tooltip title="Delete" placement="bottom" arrow>
-                                <Delete sx={{ fontSize: '1rem', color: '#f08a8a' }} />
+                                <Tooltip title="Delete" placement='bottom' arrow>
+                                <Delete sx={{ fontSize: '0.8333vw', color: '#f08a8a' }} />
                                 </Tooltip>
                             </IconButton>
                         </Box>

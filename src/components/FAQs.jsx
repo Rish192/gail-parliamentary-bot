@@ -82,8 +82,8 @@ const FAQs = ({ open, onToggle }) => {
             }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <QuestionAnswer sx={{color: '#081A33'}} />
-                        <Typography variant="h6" sx={{ fontWeight: 600, color: '#081A33' }}>
+                        <QuestionAnswer sx={{color: '#081A33', fontSize: '1.25vw'}} />
+                        <Typography variant="h6" sx={{ fontWeight: 600, color: '#081A33', fontSize: '1.25vw' }}>
                             FAQs
                         </Typography>
                     </Box>
@@ -98,10 +98,10 @@ const FAQs = ({ open, onToggle }) => {
                             >
                                 {isWide ?
                                 <Tooltip title="Collapse" placement="left" arrow> 
-                                <CloseFullscreenIcon sx={{color: '#081A33'}}/> 
+                                <CloseFullscreenIcon sx={{color: '#081A33', fontSize: '1.25vw'}}/> 
                                 </Tooltip>: 
                                 <Tooltip title="Expand" placement="left" arrow>
-                                <AspectRatioIcon sx={{color: '#081A33'}}/>
+                                <AspectRatioIcon sx={{color: '#081A33', fontSize: '1.25vw'}}/>
                                 </Tooltip>}
                             </IconButton>
                             <IconButton
@@ -113,8 +113,8 @@ const FAQs = ({ open, onToggle }) => {
                                     },
                                 }}
                             >
-                                <Tooltip title="Close" placement="bottom" arrow>
-                                <ChevronRight />
+                                <Tooltip title="Close" placement='bottom' arrow>
+                                <ChevronRight sx={{fontSize: '1.25vw'}}/>
                                 </Tooltip>
                             </IconButton>
                         </Box>
@@ -132,12 +132,14 @@ const FAQs = ({ open, onToggle }) => {
                         '& .MuiOutlinedInput-root': {
                             bgcolor: '#0088D614',
                             borderRadius: 10,
+                            height: '4.1667vh',
+                            fontSize: '0.9375vw'
                         },
                     }}
                     InputProps={{
                         startAdornment: (
                             <InputAdornment position="start">
-                                <SearchIcon sx={{ color: '#b1b8bb' }} />
+                                <SearchIcon sx={{ color: '#b1b8bb', fontSize: '1.4vw' }} />
                             </InputAdornment>
                         ),
                         endAdornment: (
@@ -148,29 +150,36 @@ const FAQs = ({ open, onToggle }) => {
                     }}
                 />
 
-                <Stack direction="row" spacing={0.5} sx={{ mb: -2 }}>
-                    {categories.map((category) => (
-                        <Chip
-                            key={category}
-                            label={category}
-                            variant='filled'
-                            sx={{
-                                px: 0.5,
-                                fontSize: '10px',
-                                bgcolor: '#FFD95C',
-                                color: '#081A33',
-                                '&:hover': {
-                                    backgroundColor: '#FEC636',
-                                }
-                            }}
-                        />
-                    ))}
+                <Stack direction="row" sx={{ mb: -2, gap: '0.41vw' }}>
+                    <Box sx={{
+                        display: 'flex', flexWrap: 'wrap',
+                        gap: 1, flexGrow: 1}}>
+                        {categories.map((category) => (
+                            <Chip
+                                key={category}
+                                label={category}
+                                variant='filled'
+                                size="small"
+                                sx={{
+                                    px: '0.5vw',
+                                    py: '0.6vw',
+                                    fontWeight: 500,
+                                    fontSize: '0.7292vw',
+                                    bgcolor: '#FFD95C',
+                                    color: '#081A33',
+                                    '&:hover': {
+                                        backgroundColor: '#FEC636',
+                                    }
+                                }}
+                            />
+                        ))}
+                    </Box>
                 </Stack>
             </Box>
 
             <List sx={{ flexGrow: 1, overflow: 'auto', px: 2, py: 1 }}>
                 {faqs.map((faq, index) => (
-                    <Box key={index} sx={{ mb: 1, borderRadius: 3, overflow: 'hidden' }}>
+                    <Box key={index} sx={{ mb: '0.416vw', borderRadius: 3, overflow: 'hidden' }}>
                         <ListItemButton
                             onClick={() => handleToggle(index)}
                             sx={{
@@ -182,7 +191,7 @@ const FAQs = ({ open, onToggle }) => {
                                 primary={faq.question}
                                 primaryTypographyProps={{
                                     variant: 'body2',
-                                    sx: { color: 'text.primary', fontWeight: 600 },
+                                    sx: { color: 'text.primary', fontWeight: 600, fontSize: '0.73vw'},
                                 }}
                             />
                             <KeyboardArrowRight
@@ -195,7 +204,7 @@ const FAQs = ({ open, onToggle }) => {
                         </ListItemButton>
                         <Collapse in={faq.isExpanded} timeout="auto" unmountOnExit>
                             <Box sx={{ p: 2, bgcolor: '#ffffff' }}>
-                                <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                                <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.73vw' }}>
                                     {faq.answer}
                                 </Typography>
                             </Box>
