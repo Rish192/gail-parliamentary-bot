@@ -619,7 +619,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                             mb: 3,
                             justifyContent: 'flex-start',
                             alignItems: 'flex-start',
-                            maxWidth: '1400px',
+                            maxWidth: '72.92vw',
                             //mx: 'auto',
                             width: '100%',
                         }}
@@ -629,14 +629,14 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                 background: msg.type === 'user'
                                 ? '#FFD95C'                                                   // user: yellow
                                 : 'conic-gradient(from 180deg at 50% 50%, #FFD95C 0deg, #FF715E 360deg)',  
-                                width: 40,
-                                height: 40,
+                                width: '2.0833vw',
+                                height: '2.0833vw',
                                 mt: 0.5,
                                 flexShrink: 0,
                             }}
                             >
                             {msg.type === 'user' 
-                                ? <Person sx={{ color: '#081A33', fontSize: 20 }} />       // user icon
+                                ? <Person sx={{ color: '#081A33', fontSize: '1.041vw' }} />       // user icon
                                 : <></>      // AI icon
                             }
                         </Avatar>
@@ -687,7 +687,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                 <Typography
                                                     {...props}
                                                     sx={{
-                                                        fontSize: '1rem',
+                                                        fontSize: '0.833vw',
                                                         lineHeight: 1.6,
                                                         letterSpacing: '0.01em',
                                                         mb: 2,
@@ -915,7 +915,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                     onClick={() => handleCopy(answerText, referencePage)}
                                                     sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}
                                                 >
-                                                    <ContentCopy sx={{ fontSize: 16 }} />
+                                                    <ContentCopy sx={{ fontSize: '0.833vw' }} />
                                                 </IconButton>
                                                 </Tooltip>
                                                 <Tooltip title="Download" arrow>
@@ -939,7 +939,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                     window.dispatchEvent(new Event('saved-query'));
                                                 }}
                                                 >
-                                                    <Download sx={{ fontSize: 16 }} />
+                                                    <Download sx={{ fontSize: '0.833vw' }} />
                                                 </IconButton>
                                                 </Tooltip>
                                             </Box>
@@ -949,12 +949,12 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                 <IconButton size="small" 
                                                 sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}
                                                 >
-                                                    <BookmarkBorderIcon sx={{ fontSize: 16 }} />
+                                                    <BookmarkBorderIcon sx={{ fontSize: '0.833vw' }} />
                                                 </IconButton>
                                                 </Tooltip>
                                                 <Tooltip title="Speaker" arrow>
                                                 <IconButton size="small" sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}>
-                                                    <VolumeUp sx={{ fontSize: 16 }} />
+                                                    <VolumeUp sx={{ fontSize: '0.833vw' }} />
                                                 </IconButton>
                                                 </Tooltip>
                                             </Box>
@@ -982,7 +982,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                             sx={{
                                             color: '#000',
                                             backgroundColor: '#FFD95C',
-                                            fontSize: '0.8rem',
+                                            fontSize: '0.667vw',
                                             textTransform: 'none',
                                             px: 2,
                                             py: 1,
@@ -991,7 +991,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                             },
                                             }}
                                             >
-                                            Previous Response
+                                            Prev Response
                                             </Button>
                                             ) : (
                                             <Box sx={{ width: '160px', visibility: 'hidden' }} />
@@ -1006,6 +1006,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                             transform: 'translateX(-50%)',
                                             color: '#fff',
                                             fontWeight: 500,
+                                            fontSize: '0.667vw'
                                             }}
                                             >
                                                 {msg.currentPage + 1}/{msg.pages.length}
@@ -1020,7 +1021,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                             sx={{
                                             color: '#000',
                                             backgroundColor: '#FFD95C',
-                                            fontSize: '0.8rem',
+                                            fontSize: '0.667vw',
                                             textTransform: 'none',
                                             px: 2,
                                             py: 1,
@@ -1054,7 +1055,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                         >
                                         <Typography
                                             sx={{
-                                            fontSize: '1rem',
+                                            fontSize: '0.833vw',
                                             lineHeight: 1.6,
                                             letterSpacing: '0.01em',
                                             overflowWrap: 'break-word',
@@ -1115,8 +1116,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                         color: '#515151',
                         bgcolor: '#FFD95C33',
                         textTransform: 'none',
-                        fontSize: '0.875rem',
-                        padding: '6px 12px',
+                        fontSize: '0.7292vw',
+                        padding: '0.3125vw 0.625vw',
                         borderRadius: '12px',
                         border: 'none',
                         minWidth: 'auto',
@@ -1127,7 +1128,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                             bgcolor: '#ffd95c',
                         },
                         '& .MuiSvgIcon-root': {
-                            fontSize: '1.125rem',
+                            fontSize: '0.9375vw',
                             marginRight: '6px',
                         },
                     }
@@ -1196,8 +1197,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                             <IconButton
                                 sx={{
                                     bgcolor: '#FFD95C',
-                                    width: '36px',
-                                    height: '36px',
+                                    width: '1.875vw',
+                                    height: '1.875vw',
                                     borderRadius: '8px',
                                     boxShadow: '2px 2px 8px #9A9A9A40',
                                     color: '#515151',
@@ -1208,8 +1209,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                 onClick={toggleMic} 
                                 >
                                 {isRecording
-                                ? <StopCircleOutlined  sx={{ fontSize: 18 }} />
-                                : <Mic   sx={{ fontSize: 18 }}/>}
+                                ? <StopCircleOutlined  sx={{ fontSize: '0.9375vw' }} />
+                                : <Mic   sx={{ fontSize: '0.9375vw' }}/>}
                             </IconButton>
                         </Tooltip>
 
@@ -1264,13 +1265,13 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                 backgroundColor: '#0088d7',
                                                 borderRadius: '3px',
                                             },
-                                            scrollbarWidth: 'thin',
+                                            scrollbarWidth: '0.3125vw',
                                             scrollbarColor: '#0088d7 transparent',
                                         }
                                     },
                                     '& .MuiOutlinedInput-input': {
-                                        padding: '8px 14px',
-                                        fontSize: '0.875rem',
+                                        padding: '0.4167vw 0.7292vw',
+                                        fontSize: '0.7292vw',
                                     },
                                 }}
                             />
@@ -1315,8 +1316,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                             <IconButton
                                 sx={{
                                     bgcolor: '#FFD95C',
-                                    width: '36px',
-                                    height: '36px',
+                                    width: '1.875vw',
+                                    height: '1.875vw',
                                     borderRadius: '8px',
                                     color: '#515151',
                                     boxShadow: '2px 2px 8px #9A9A9A40',
@@ -1326,7 +1327,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                 }}
                                 onClick={handleSend}
                                 >
-                                <Send sx={{ fontSize: 18 }} />
+                                <Send sx={{ fontSize: '0.9375vw' }} />
                             </IconButton>
                         </Tooltip>
                     </Box>

@@ -1331,21 +1331,21 @@ const MainContent = ({
                             sx={{
                                 color: '#FFD95C',
                                 backgroundColor: '#fff',
-                                width: '36px',
-                                height: '36px',
+                                width: '1.875vw',
+                                height: '1.875vw',
                                 borderRadius: '8px',
                                 ml: 2,
                                 mb: 1,
                                 boxShadow: '2px 2px 8px #9A9A9A40',
                             }}>
-                                <SpeedIcon sx={{ fontSize: 18 }}/>
+                                <SpeedIcon sx={{ fontSize: '0.9375vw' }}/>
                             </IconButton>
                         </Tooltip>
                         
                         
                         <Box sx={{
-                            width: 150,
-                            height: '36px',
+                            width: '7.8125vw',
+                            height: '1.875vw',
                             px: 0.5,
                             
                             backgroundColor: '#fff',
@@ -1364,7 +1364,7 @@ const MainContent = ({
                                 display: 'flex', justifyContent: 'space-between', 
                                 alignItems: 'center', mt: 0.3,mb: -1 }}
                             >
-                                <Typography sx={{ fontSize: '10px' }} variant="caption">Similarity Score</Typography>
+                                <Typography sx={{ fontSize: '0.520vw' }} variant="caption">Similarity Score</Typography>
                                 <TextField type="number" value={cutoff.toFixed(2)} 
                                     onChange={(e) => {
                                     let value = parseFloat(e.target.value)
@@ -1376,9 +1376,9 @@ const MainContent = ({
                                 size="small"
                                 inputProps={{ 
                                     step: 0.01, min: 0, max: 1, 
-                                    style: { padding: '0px 1px', width: '40px', fontSize: '10px' } }}
+                                    style: { padding: '0vw 0.052vw', width: '2.0833vw', fontSize: '0.520vw' } }}
                                 InputProps={{ 
-                                    sx: {fontSize: '10px', } }}
+                                    sx: {fontSize: '0.520vw', } }}
                                 sx={{
                                     '& .MuiOutlinedInput-root': {
                                         borderRadius: '4px',
@@ -1403,9 +1403,9 @@ const MainContent = ({
                                     height: 4,
                                     width: '90%',
                                     px: 0.5,
-                                    '& .MuiSlider-thumb': { width: 10, height: 10 },
-                                    '& .MuiSlider-track': { height: 4 },
-                                    '& .MuiSlider-rail': { height: 4 }
+                                    '& .MuiSlider-thumb': { width: '0.5208vw', height: '0.5208vw' },
+                                    '& .MuiSlider-track': { height: '0.2083vw' },
+                                    '& .MuiSlider-rail': { height: '0.2083vw' }
                                 }}
                             />
                         </Box>
@@ -1707,8 +1707,8 @@ const MainContent = ({
                                 <IconButton
                                     sx={{
                                         bgcolor: '#FFD95C',
-                                        width: '36px',
-                                        height: '36px',
+                                        width: '1.875vw',
+                                        height: '1.875vw',
                                         borderRadius: '8px',
                                         boxShadow: '2px 2px 8px #9A9A9A40',
                                         color: '#515151',
@@ -1719,8 +1719,8 @@ const MainContent = ({
                                     onClick={toggleMic} 
                                 >
                                     {isRecording
-                                ? <StopCircleOutlined  sx={{ fontSize: 18 }} />
-                                : <Mic   sx={{ fontSize: 18 }}/>}
+                                ? <StopCircleOutlined  sx={{ fontSize: '0.9375vw' }} />
+                                : <Mic   sx={{ fontSize: '0.9375vw' }}/>}
                                 </IconButton>
                             </Tooltip>
 
@@ -1736,7 +1736,7 @@ const MainContent = ({
                                     }
                                 }}
                                 variant="outlined"
-                                placeholder="Ask anything..."
+                                placeholder="Ask or search anything..."
                                 value={message}
                                 onChange={(e) => setMessage(e.target.value)}
                                 onKeyDown={(e) => {
@@ -1775,13 +1775,13 @@ const MainContent = ({
                                                 backgroundColor: '#0088d7',
                                                 borderRadius: '3px',
                                             },
-                                            scrollbarWidth: 'thin',
+                                            scrollbarWidth: '0.3125vw',
                                             scrollbarColor: '#0088d7 transparent',
                                         }
                                     },
                                     '& .MuiOutlinedInput-input': {
-                                        padding: '8px 14px',
-                                        fontSize: '0.875rem',
+                                        padding: '0.4167vw 0.7292vw',
+                                        fontSize: '0.7292vw',
                                     },
                                 }}
                             />
@@ -1791,8 +1791,8 @@ const MainContent = ({
                                     ref={filterButtonRef}
                                     onClick={handleFilterIconClick}
                                     sx={{
-                                        width: '36px',
-                                        height: '36px',
+                                        width: '1.875vw',
+                                        height: '1.875vw',
                                         borderRadius: '8px',
                                         color: '#FFD95C',  
                                         boxShadow: '2px 2px 8px #9A9A9A40',                                  
@@ -1802,7 +1802,7 @@ const MainContent = ({
                                         },
                                     }}
                                     >
-                                    <CalendarMonthIcon sx={{ fontSize: 18 }} />
+                                    <CalendarMonthIcon sx={{ fontSize: '0.9375vw' }} />
                                 </IconButton>
                             </Tooltip>
                             <Box sx={{ position: 'relative', display: 'inline-block' }}>
@@ -1829,8 +1829,8 @@ const MainContent = ({
                                     <IconButton
                                         sx={{
                                             bgcolor: '#FFD95C',
-                                            width: '36px',
-                                            height: '36px',
+                                            width: '1.875vw',
+                                            height: '1.875vw',
                                             borderRadius: '8px',
                                             boxShadow: '2px 2px 8px #9A9A9A40',
                                             color: '#515151',
@@ -1838,7 +1838,7 @@ const MainContent = ({
                                         }}
                                         onClick={handleSend}
                                         >
-                                        <Send sx={{ fontSize: 18 }} />
+                                        <Send sx={{ fontSize: '0.9375vw' }} />
                                     </IconButton>
                                 </Tooltip>
                             </Box>
