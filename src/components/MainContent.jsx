@@ -309,9 +309,8 @@ const MainContent = ({
         setLoading(true);
         try {
         const resp = await axios.post(`${BASE_URL}/draft-response`, {
-            query: originalQuery,
-            draft_response_bool: true,
-            user_id: userId,
+            session_id: activeSessionID,
+            message: originalQuery,
         });
         const draftedText = resp.data?.answer || "Couldn't generate a draft.";
         const sources     = resp.data?.sources || [];
