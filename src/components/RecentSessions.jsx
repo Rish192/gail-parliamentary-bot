@@ -107,13 +107,15 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                     primary={session.name}
                         primaryTypographyProps={{
                     fontWeight: isActive ? 600 : 400,
+                    fontSize: '0.8333vw',
                     color: isActive
                         ? (session.name === 'Session 1' ? '#fff' : '#fff')
                         : '#fff',
                     }}
                 />
-                <IconButton size="small" onClick={e => handleMenuClick(e, session.id)} sx={{ color: isActive ? '#fff' : '#fff' }}>
-                    <MoreVert />
+                <IconButton size="small" onClick={e => handleMenuClick(e, session.id)} 
+                    sx={{ color: isActive ? '#fff' : '#fff' }}>
+                    <MoreVert sx={{fontSize: '0.8333vw'}}/>
                 </IconButton>
                 <Menu
                     anchorEl={anchorEl}

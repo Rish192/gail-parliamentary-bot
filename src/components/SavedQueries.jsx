@@ -172,8 +172,8 @@ const SavedQueries = ({ open, onToggle }) => {
             }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <Download sx={{color: '#081A33'}}/> 
-                        <Typography variant="h6" sx={{ fontWeight: 600, color: '#081A33' }}>
+                        <Download sx={{color: '#081A33', fontSize: '1.25vw'}}/> 
+                        <Typography variant="h6" sx={{ fontWeight: 600, color: '#081A33', fontSize: '1.25vw' }}>
                             Saved Queries
                         </Typography>
                     </Box>
@@ -188,10 +188,10 @@ const SavedQueries = ({ open, onToggle }) => {
                             >
                                 {isWide ?
                                 <Tooltip title="Collapse" placement="left" arrow> 
-                                <CloseFullscreenIcon sx={{color: '#081A33'}}/> 
+                                <CloseFullscreenIcon sx={{color: '#081A33', fontSize: '1.25vw'}}/> 
                                 </Tooltip>: 
                                 <Tooltip title="Expand" placement="left" arrow>
-                                <AspectRatioIcon sx={{color: '#081A33'}}/>
+                                <AspectRatioIcon sx={{color: '#081A33', fontSize: '1.25vw'}}/>
                                 </Tooltip>}
                             </IconButton>
                             <IconButton
@@ -204,7 +204,7 @@ const SavedQueries = ({ open, onToggle }) => {
                                 }}
                             >
                                 <Tooltip title="Close" placement="bottom" arrow>
-                                <ChevronRight />
+                                <ChevronRight sx={{fontSize: '1.25vw'}}/>
                                 </Tooltip>
                             </IconButton>
                         </Box>
@@ -223,12 +223,14 @@ const SavedQueries = ({ open, onToggle }) => {
                         '& .MuiOutlinedInput-root': {
                             bgcolor: '#0088D614',   //later
                             borderRadius: 10,
+                            height: '4.1667vh',
+                            fontSize: '0.9375vw'
                         }
                     }}
                     InputProps={{
                         startAdornment: (
                             <InputAdornment position="start">
-                                <SearchIcon sx={{ color: '#b1b8bb' }} />
+                                <SearchIcon sx={{ color: '#b1b8bb', fontSize: '1.4vw' }} />
                             </InputAdornment>
                         ),
                         endAdornment: (
@@ -239,7 +241,7 @@ const SavedQueries = ({ open, onToggle }) => {
                     }}
                 />
 
-                <Stack direction="row" spacing={1} sx={{ mb: -1, flexWrap: 'wrap', gap: 1 }}>
+                <Stack direction="row" sx={{ mb: -1, flexWrap: 'wrap', gap: '0.41vw' }}>
                     <Box sx={{
                         display: 'flex', flexWrap: 'wrap',
                         gap: 1, flexGrow: 1}}>
@@ -251,7 +253,7 @@ const SavedQueries = ({ open, onToggle }) => {
                             variant="filled"
                             size="small"
                             sx={{
-                                px: 1,
+                                p: '0.4vw',
                                 fontWeight: 500,
                                 color: '#081A33',
                                 borderRadius: '16px',
@@ -292,7 +294,7 @@ const SavedQueries = ({ open, onToggle }) => {
                             '&:hover': { bgcolor: '#FFFFFFE6' },
                             boxShadow: '2px 8px 16px #DDEFFF',
                             borderRadius: 3,
-                            mb: 1,
+                            mb: '0.4167vw',
                             px: 2,
                             pt: 1,
                             pb: 0.5,
@@ -311,7 +313,7 @@ const SavedQueries = ({ open, onToggle }) => {
                                 <Tooltip title="Pin" placement='right' arrow>
                                 <PushPinIcon
                                     sx={{
-                                        fontSize: '1rem',
+                                        fontSize: '0.8333vw',
                                         fill: note.pinned ? 'black' : 'none',
                                         stroke: 'black',
                                         strokeWidth: 1.5,
@@ -323,33 +325,33 @@ const SavedQueries = ({ open, onToggle }) => {
                         </Box> 
                         <Box sx={{ position: 'absolute', top: 8, right: 20 }}>
                             <Stack direction="row" spacing={1}>
-                                <Tooltip title="Copy" placement="top" arrow>
+                                <Tooltip title="Copy" placement='top' arrow>
                                 <IconButton
                                     size="small"
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         handleCopy(note.content)}}
                                     sx={{ 
-                                        height: 24, width: 24, bgcolor: '#FFD95C', borderRadius: 1,
+                                        height: '1.25vw', width: '1.25vw', bgcolor: '#FFD95C', borderRadius: 1,
                                         '&:hover': {
                                             bgcolor: '#FEC636', 
                                         }, 
                                     }}>
-                                    <ContentCopy sx={{ fontSize: '0.8rem', color: '#000000' }} />
+                                    <ContentCopy sx={{ fontSize: '0.6667vw', color: '#000000' }} />
                                 </IconButton>
                                 </Tooltip>
-                                <Tooltip title="Download" placement="top" arrow>
+                                <Tooltip title="Download" placement='top' arrow>
                                 <IconButton
                                     size="small"
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         handleDownload(note)}}
-                                    sx={{ height: 24, width: 24, bgcolor: '#FFD95C', borderRadius: 1,
+                                    sx={{ height: '1.25vw', width: '1.25vw', bgcolor: '#FFD95C', borderRadius: 1,
                                         '&:hover': {
                                             bgcolor: '#FEC636', 
                                         }, 
                                     }}>
-                                    <Download sx={{ fontSize: '0.8rem', color: '#000000' }} />
+                                    <Download sx={{ fontSize: '0.6667vw', color: '#000000' }} />
                                 </IconButton>
                                 </Tooltip>
                             </Stack>

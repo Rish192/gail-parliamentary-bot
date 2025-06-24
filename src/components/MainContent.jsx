@@ -777,6 +777,7 @@ const MainContent = ({
                     justifyItems: 'center',
                     height: '100%',
                     textAlign: 'center',
+                    fontSize: '0.9375vw',
                     ml: '0.104vw', 
                     mr: '0.104vw',
                     }}
