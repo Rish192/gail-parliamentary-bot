@@ -1346,13 +1346,14 @@ const MainContent = ({
                         <Box sx={{
                             width: '7.8125vw',
                             height: '1.875vw',
-                            px: 0.5,
+                            px: '0.2083vw',
                             
                             backgroundColor: '#fff',
                             borderRadius: '8px',
                             boxShadow: '2px 2px 8px #9A9A9A40',
                             display: 'flex',
                             flexDirection: 'column',
+                            alignItems: 'center',
                             // flex: 1,
                             // width: '10%',
                             // maxHeight: showSimilarityPanel ? 50 : 0,
@@ -1361,8 +1362,8 @@ const MainContent = ({
                         }}>
                             <Box 
                             sx={{ 
-                                display: 'flex', justifyContent: 'space-between', 
-                                alignItems: 'center', mt: 0.3,mb: -1 }}
+                                display: 'flex', justifyContent: 'space-between', width: '100%', 
+                                alignItems: 'center', mt: 0.3,mb: -1.5 }}
                             >
                                 <Typography sx={{ fontSize: '0.520vw' }} variant="caption">Similarity Score</Typography>
                                 <TextField type="number" value={cutoff.toFixed(2)} 
@@ -1400,7 +1401,6 @@ const MainContent = ({
                                     // valueLabelDisplay="auto" 
                                     onChange={(_, v) => setCutoff(v)}
                                 sx={{
-                                    height: 4,
                                     width: '90%',
                                     px: 0.5,
                                     '& .MuiSlider-thumb': { width: '0.5208vw', height: '0.5208vw' },
