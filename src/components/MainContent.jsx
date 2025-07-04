@@ -257,7 +257,9 @@ const MainContent = ({
             ``,
             `**References:**`,
             document_link ? `<span style="font-size: 0.625vw;">Document Link: [View Document](${document_link})</span>` : '',
-            document_formattype ? `<span style="font-size: 0.625vw;">Document Format Type: ${document_formattype}</span>` : '',
+            document_formattype ? `<span style="font-size: 0.625vw;">
+            Document Format Type: ${document_formattype.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}
+            </span>` : '',
         ].join('  \n')
     }
 
