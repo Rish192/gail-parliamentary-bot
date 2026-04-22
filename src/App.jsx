@@ -27,6 +27,7 @@ import { MenuType } from './constants/menuTypes'
 import Text from './components/Text'
 import LoadingScreen from './components/LoadingScreen'
 import TopPanel from './components/TopPanel'
+import Login from './components/Login'
 import { v4 as uuidv4 } from 'uuid'
 
 const darkTheme = createTheme({
@@ -98,6 +99,9 @@ function App() {
   const [activeRightMenu, setActiveRightMenu] = useState(MenuType.FORMULATE)
 
   const [savedNotes, setSavedNotes] = useState([])
+
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [appLoading, setAppLoading] = useState(false);
 
   const [userId] = useState(() => uuidv4())
 
@@ -287,16 +291,26 @@ function App() {
     setRightSidebarOpen(true)
   }
 
-  const [appLoading, setAppLoading] = useState(true);
-  useEffect(() => {
-    const timer = setTimeout(() => setAppLoading(false), 1500);
-    return () => clearTimeout(timer);
-  }, []);
+  const handleLogin = () => {
+    setAppLoading(true);
+    setTimeout(() => {
+      setIsAuthenticated(true);
+      setAppLoading(false);
+    }, 1500);
+  };
 
   if (appLoading) {
     return <LoadingScreen />;
   }
-
+  if (!isAuthenticated) {
+    return (
+      <ThemeProvider theme={darkTheme}>
+        <CssBaseline />
+        <Login onLogin={handleLogin} />
+      </ThemeProvider>
+    );
+  }
+  
   return (
     <ThemeProvider theme={darkTheme}>
       <CssBaseline />
