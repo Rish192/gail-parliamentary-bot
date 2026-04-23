@@ -73,8 +73,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
     const toggleLayoutIcons = () => setShowLayoutIcons(v => !v)
 
     const actionButtons = [
-        { icon: <Summarize />, label: 'Summarize' },
-        { icon: <FormatColorText />, label: 'Highlight' },
+        //{ icon: <Summarize />, label: 'Summarize' },
+        //{ icon: <FormatColorText />, label: 'Highlight' },
         //{ icon: <AutoFixHigh />, label: 'Simplify' },
         // { icon: <AutoGraph />, label: 'Graph' },
     ]
