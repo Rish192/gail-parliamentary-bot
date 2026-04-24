@@ -100,7 +100,7 @@ function App() {
 
   const [savedNotes, setSavedNotes] = useState([])
 
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [appLoading, setAppLoading] = useState(false);
 
   const [userId] = useState(() => uuidv4())

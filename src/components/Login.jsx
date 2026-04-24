@@ -14,25 +14,28 @@ import {
   PersonOutlineRounded,
   SecurityOutlined,
   StorageRounded,
-  TaskAltRounded,
   VerifiedUserOutlined,
   VisibilityOffOutlined,
   VisibilityOutlined,
+  Grading,
+  ShieldMoonOutlined,
+  PeopleAltOutlined,
 } from '@mui/icons-material';
 import background from '../assets/background.jpeg';
 
 const featureItems = [
-  { icon: <VerifiedUserOutlined sx={{ fontSize: 24 }} />, label: 'AI-Assisted Drafting' },
-  { icon: <StorageRounded sx={{ fontSize: 24 }} />, label: 'Multi-Source Data Integration' },
-  { icon: <TaskAltRounded sx={{ fontSize: 24 }} />, label: 'Ministry-Ready Responses' },
-  { icon: <SecurityOutlined sx={{ fontSize: 24 }} />, label: 'Audit & Traceability' },
+  { icon: <ShieldMoonOutlined sx={{ fontSize: '2.0833vw' }} />, label: 'AI-Assisted Fetching & Drafting' },
+  { icon: <StorageRounded sx={{ fontSize: '2.0833vw' }} />, label: 'Multi-Source Data' },
+  { icon: <Grading sx={{ fontSize: '2.0833vw' }} />, label: 'Ministry-Ready Responses' },
+  { icon: <LockOutlined sx={{ fontSize: '2.0833vw' }} />, label: 'Audit & Traceability' },
 ];
 
 const fieldStyles = {
   '& .MuiOutlinedInput-root': {
-    borderRadius: '14px',
+    height: '6vh',
+    borderRadius: '0.8vw',
     backgroundColor: '#ffffff',
-    fontSize: '0.98rem',
+    fontSize: '0.9vw',
     color: '#152238',
     '& fieldset': {
       borderColor: '#d9e3ef',
@@ -47,9 +50,43 @@ const fieldStyles = {
   },
   '& .MuiInputLabel-root': {
     color: '#6b7a90',
-    fontSize: '0.95rem',
+    fontSize: '0.9vw',
     '&.Mui-focused': {
       color: '#1e4a89',
+    },
+  },
+};
+
+const roleMenuProps = {
+  PaperProps: {
+    sx: {
+      mt: '0.8vh',
+      borderRadius: '1vw',
+      minWidth: '16vw',
+      overflow: 'hidden',
+      border: '0.08vw solid rgba(37, 63, 102, 0.3)',
+      background: 'linear-gradient(180deg, rgba(19, 40, 71, 0.98) 0%, rgba(14, 30, 53, 0.98) 100%)',
+      boxShadow: '0 1.8vh 3.6vh rgba(4, 17, 34, 0.35)',
+      backdropFilter: 'blur(0.5vw)',
+      '& .MuiList-root': {
+        py: '0.6vh',
+      },
+      '& .MuiMenuItem-root': {
+        minHeight: '5.2vh',
+        fontSize: '0.92vw',
+        color: 'rgba(244, 248, 255, 0.96)',
+        transition: 'background-color 0.2s ease, color 0.2s ease',
+        '&:hover': {
+          backgroundColor: 'rgba(48, 89, 148, 0.42)',
+        },
+        '&.Mui-selected': {
+          backgroundColor: 'rgba(57, 104, 173, 0.55)',
+          color: '#ffffff',
+        },
+        '&.Mui-selected:hover': {
+          backgroundColor: 'rgba(69, 119, 193, 0.68)',
+        },
+      },
     },
   },
 };
@@ -68,11 +105,12 @@ const Login = ({ onLogin }) => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        px: { xs: 2, md: 3 },
-        py: { xs: 2, md: 3 },
+        px: '1.5vw',
+        py: '2vh',
         position: 'relative',
         overflow: 'hidden',
-        backgroundImage: `linear-gradient(135deg, rgba(7, 27, 52, 0.82), rgba(8, 23, 48, 0.46)), url(${background})`,
+        //backgroundImage: `linear-gradient(135deg, rgba(7, 27, 52, 0.82), rgba(8, 23, 48, 0.46)), url(${background})`,
+        backgroundImage: `url(${background})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
@@ -80,17 +118,16 @@ const Login = ({ onLogin }) => {
       <Box
         sx={{
           width: '100%',
-          maxWidth: 1540,
-          minHeight: { xs: 'auto', lg: '92vh' },
+          maxWidth: '98vw',
+          minHeight: '94vh',
           display: 'grid',
           gridTemplateColumns: { xs: '1fr', lg: '1.4fr 0.86fr' },
-          borderRadius: { xs: '28px', md: '34px' },
+          borderRadius: '1.5vw',
           overflow: 'hidden',
           border: '1px solid rgba(255,255,255,0.16)',
-          boxShadow: '0 30px 80px rgba(0, 0, 0, 0.32)',
-          backdropFilter: 'blur(10px)',
-          background:
-            'linear-gradient(180deg, rgba(6, 29, 56, 0.52) 0%, rgba(6, 24, 46, 0.68) 100%)',
+          //boxShadow: '0 30px 80px rgba(0, 0, 0, 0.32)',
+          backdropFilter: 'blur(1px)',
+          background: 'linear-gradient(180deg, rgba(6, 29, 56, 0.52) 0%, rgba(6, 24, 46, 0.68) 100%)',
         }}
       >
         <Box
@@ -99,38 +136,23 @@ const Login = ({ onLogin }) => {
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
-            p: { xs: 3, sm: 4, md: 5.5 },
-            minHeight: { xs: 420, lg: '92vh' },
+            p: '4vw',
+            minHeight: '92vh',
             color: '#f7fbff',
-            background:
-              'linear-gradient(90deg, rgba(9, 28, 53, 0.82) 0%, rgba(9, 28, 53, 0.48) 55%, rgba(9, 28, 53, 0.14) 100%)',
+            //background: 'linear-gradient(90deg, rgba(9, 28, 53, 0.82) 0%, rgba(9, 28, 53, 0.48) 55%, rgba(9, 28, 53, 0.14) 100%)',
           }}
         >
-          <Box sx={{ maxWidth: 600 }}>
-            <Box
-              sx={{
-                width: 88,
-                height: 88,
-                borderRadius: '50%',
-                background: 'radial-gradient(circle at 30% 30%, #ffe26e 0%, #ffcf36 52%, #ff9e1a 100%)',
-                border: '5px solid #ce2b27',
-                boxShadow: '0 10px 25px rgba(0,0,0,0.18)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                mb: 4,
-              }}
-            >
-              <Typography sx={{ fontSize: '1rem', fontWeight: 900, color: '#111827', letterSpacing: '0.06em' }}>
-                GAIL
-              </Typography>
-            </Box>
+          <Box sx={{ maxWidth: '36vw' }}>
+            <Box component="img"
+              src="/gail_logo.png" alt="Logo"
+              sx={{ width: '6.771vw', height: '5.729vw'}} 
+            />
 
             <Typography
               sx={{
-                fontSize: { xs: '3.05rem', md: '4.5rem' },
-                fontWeight: 800,
-                lineHeight: 0.96,
+                fontSize: '4.1vw',
+                fontWeight: 600,
+                lineHeight: 1.2,
                 color: '#ffd13d',
               }}
             >
@@ -138,39 +160,39 @@ const Login = ({ onLogin }) => {
             </Typography>
             <Typography
               sx={{
-                fontSize: { xs: '2rem', md: '3.45rem' },
-                fontWeight: 300,
+                fontSize: '3.2vw',
+                fontWeight: 500,
                 lineHeight: 1.02,
-                letterSpacing: '-0.02em',
               }}
             >
-              Parliamentary Bot
+              Parliamentary Queries Assistant
             </Typography>
 
-            <Box sx={{ display: 'flex', gap: 0.8, mt: 3, mb: 3.2, maxWidth: 260 }}>
-              <Box sx={{ flex: 1, height: 5, borderRadius: 999, backgroundColor: '#f59e0b' }} />
-              <Box sx={{ flex: 1, height: 5, borderRadius: 999, backgroundColor: '#f8fafc' }} />
-              <Box sx={{ flex: 1.4, height: 5, borderRadius: 999, backgroundColor: '#17a34a' }} />
+            <Box sx={{ display: 'flex', mt: '3vh', mb: '3vh', maxWidth: '21vw' }}>
+              <Box sx={{ flex: 1.4, height: '0.5vh', borderRadius: '2vw 0vw 0vw 2vw', backgroundColor: '#f59e0b' }} />
+              <Box sx={{ flex: 1, height: '0.5vh', backgroundColor: '#f8fafc' }} />
+              <Box sx={{ flex: 1.4, height: '0.5vh', borderRadius: '0vw 2vw 2vw 0vw', backgroundColor: '#17a34a' }} />
             </Box>
 
-            <Typography sx={{ fontSize: { xs: '1.15rem', md: '1.7rem' }, fontWeight: 700 }}>
+            {/* <Typography sx={{ fontSize: '1.25vw', fontWeight: 600 }}>
               Ministry of Petroleum & Natural Gas
             </Typography>
-            <Typography sx={{ mt: 0.5, fontSize: { xs: '1rem', md: '1.2rem' }, color: 'rgba(255,255,255,0.82)' }}>
+            <Typography sx={{ mt: '0.6vh', fontSize: '1.2vw', color: 'rgba(255,255,255,0.82)' }}>
               Government of India
-            </Typography>
+            </Typography> */}
+            
+            {/* <Box sx={{mt: '2vh', height: '0.1vh', maxWidth: '26vw', backgroundColor: '#868582'}} /> */}
 
             <Typography
               sx={{
-                mt: 3.2,
-                maxWidth: 525,
-                fontSize: { xs: '1rem', md: '1.25rem' },
+                mt: '3vh',
+                maxWidth: '25.5vw',
+                fontSize: '1.15vw',
                 lineHeight: 1.8,
                 color: 'rgba(245, 249, 255, 0.86)',
               }}
             >
-              Secure AI-powered platform for parliamentary query management, response drafting,
-              and cross-department coordination across GAIL operations.
+              Secure AI-powered platform for parliamentary query management and response drafting.
             </Typography>
           </Box>
 
@@ -178,25 +200,28 @@ const Login = ({ onLogin }) => {
             sx={{
               display: 'grid',
               gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, minmax(0, 1fr))' },
-              gap: 1.5,
-              mt: { xs: 4, md: 5 },
-              maxWidth: 760,
+              gap: '0.4167vw',
+              mt: '4vh',
+              maxWidth: '46vw',
             }}
           >
             {featureItems.map((item) => (
               <Box
                 key={item.label}
                 sx={{
-                  p: 2,
-                  minHeight: 112,
-                  borderRadius: '18px',
+                  p: '1vw',
+                  minHeight: '12vh',
+                  borderRadius: '1vw',
                   border: '1px solid rgba(255,255,255,0.12)',
                   backgroundColor: 'rgba(9, 28, 53, 0.2)',
                   backdropFilter: 'blur(12px)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center'
                 }}
               >
-                <Box sx={{ color: '#f0c44e', mb: 1.5 }}>{item.icon}</Box>
-                <Typography sx={{ fontSize: '0.95rem', lineHeight: 1.45, color: 'rgba(255,255,255,0.9)' }}>
+                <Box sx={{ color: '#f0c44e' }}>{item.icon}</Box>
+                <Typography sx={{ maxWidth: '7vw', textAlign: 'center', fontSize: '0.9vw', lineHeight: 1.45, color: 'rgba(255,255,255,0.9)' }}>
                   {item.label}
                 </Typography>
               </Box>
@@ -207,33 +232,35 @@ const Login = ({ onLogin }) => {
         <Box
           sx={{
             display: 'flex',
-            alignItems: 'center',
+            //alignItems: 'center',
             justifyContent: 'center',
-            p: { xs: 2, sm: 4, lg: 5 },
-            background: { xs: 'rgba(255,255,255,0.92)', lg: 'transparent' },
+            p: '4vw',
+            background: { xs: 'rgba(255,255,255,0.92)', lg: 'transparent' }
           }}
         >
           <Box
             sx={{
               width: '100%',
-              maxWidth: 430,
-              borderRadius: '28px',
-              px: { xs: 3, sm: 4.5 },
-              py: { xs: 3.5, sm: 4.5 },
+              maxWidth: '26vw',
+              display: 'flex', 
+              flexDirection: 'column',
+              borderRadius: '1.6vw',
+              px: '2.2vw',
+              py: '4vh',
               backgroundColor: '#ffffff',
-              boxShadow: '0 26px 60px rgba(14, 31, 53, 0.2)',
+              boxShadow: '0 26px 60px rgba(14, 31, 53, 0.2)'
             }}
           >
-            <Typography sx={{ fontSize: { xs: '2.3rem', sm: '2.7rem' }, fontWeight: 800, color: '#12233d' }}>
+            <Typography sx={{ fontSize: '2.4vw', fontWeight: 800, color: '#12233d' }}>
               Sign In
             </Typography>
-            <Typography sx={{ mt: 0.8, color: '#7a879a', fontSize: '1rem' }}>
+            <Typography sx={{ mt: '0.8vh', color: '#7a879a', fontSize: '0.95vw' }}>
               Authorized access only
             </Typography>
 
-            <Box sx={{ mt: 4, display: 'grid', gap: 2.5 }}>
+            <Box sx={{ mt: '4vh', display: 'grid', gap: '2.2vh' }}>
               <Box>
-                <Typography sx={{ mb: 0.9, fontSize: '0.8rem', fontWeight: 800, color: '#27364a' }}>
+                <Typography sx={{ mb: '0.8vh', fontSize: '0.72vw', fontWeight: 800, color: '#27364a' }}>
                   USERNAME / OFFICIAL EMAIL
                 </Typography>
                 <TextField
@@ -255,7 +282,7 @@ const Login = ({ onLogin }) => {
               </Box>
 
               <Box>
-                <Typography sx={{ mb: 0.9, fontSize: '0.8rem', fontWeight: 800, color: '#27364a' }}>
+                <Typography sx={{ mb: '0.8vh', fontSize: '0.72vw', fontWeight: 800, color: '#27364a' }}>
                   PASSWORD
                 </Typography>
                 <TextField
@@ -299,7 +326,7 @@ const Login = ({ onLogin }) => {
               </Box>
 
               <Box>
-                <Typography sx={{ mb: 0.9, fontSize: '0.8rem', fontWeight: 800, color: '#27364a' }}>
+                <Typography sx={{ mb: '0.8vh', fontSize: '0.72vw', fontWeight: 800, color: '#27364a' }}>
                   ROLE
                 </Typography>
                 <TextField
@@ -313,13 +340,14 @@ const Login = ({ onLogin }) => {
                     select: {
                       displayEmpty: true,
                       IconComponent: KeyboardArrowDownRounded,
+                      MenuProps: roleMenuProps,
                       renderValue: (selected) =>
                         selected || <Box component="span" sx={{ color: '#8fa0b3' }}>Select Role</Box>,
                     },
                     input: {
                       startAdornment: (
                         <InputAdornment position="start">
-                          <VerifiedUserOutlined sx={{ color: '#a3b1c2' }} />
+                          <PeopleAltOutlined sx={{ color: '#a3b1c2' }} />
                         </InputAdornment>
                       ),
                     },
@@ -335,16 +363,16 @@ const Login = ({ onLogin }) => {
 
             <Typography
               sx={{
-                mt: 2.2,
+                mt: '2.2vh',
                 display: 'flex',
                 alignItems: 'center',
-                gap: 0.8,
+                gap: '0.6vw',
                 color: '#7e8b9e',
-                fontSize: '0.85rem',
+                fontSize: '0.78vw',
                 lineHeight: 1.5,
               }}
             >
-              <SecurityOutlined sx={{ fontSize: 18, color: '#8fc4a0' }} />
+              <SecurityOutlined sx={{ fontSize: '0.9375vw', color: '#8fc4a0' }} />
               Use your GAIL network credentials to access the system.
             </Typography>
 
@@ -353,12 +381,12 @@ const Login = ({ onLogin }) => {
               onClick={onLogin}
               fullWidth
               sx={{
-                mt: 3,
-                height: 56,
-                borderRadius: '12px',
+                mt: '3vh',
+                height: '6vh',
+                borderRadius: '0.7vw',
                 background: 'linear-gradient(180deg, #234d89 0%, #1a427b 100%)',
                 color: '#ffffff',
-                fontSize: '1.3rem',
+                fontSize: '1.2vw',
                 fontWeight: 700,
                 boxShadow: 'none',
                 '&:hover': {
@@ -370,11 +398,11 @@ const Login = ({ onLogin }) => {
               Login
             </Button>
 
-            <Box sx={{ mt: 3.2, display: 'flex', alignItems: 'center', gap: 1.5, color: '#93a1b2' }}>
-              <SecurityOutlined sx={{ fontSize: 18 }} />
-              <Typography sx={{ fontSize: '0.84rem' }}>Secure. Compliant. Trusted.</Typography>
+            <Box sx={{ mt: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.8333vw', color: '#93a1b2' }}>
+              <SecurityOutlined sx={{ fontSize: '0.9375vw' }} />
+              <Typography sx={{ fontSize: '0.78vw' }}>Secure. Compliant. Trusted.</Typography>
               <Divider orientation="vertical" flexItem sx={{ borderColor: '#e5ecf3' }} />
-              <Typography sx={{ fontSize: '0.95rem', fontWeight: 800, color: '#3d8b5a' }}>GAIL</Typography>
+              <Typography sx={{ fontSize: '0.9vw', fontWeight: 800, color: '#3d8b5a' }}>GAIL</Typography>
             </Box>
           </Box>
         </Box>
