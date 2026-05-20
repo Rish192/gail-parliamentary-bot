@@ -391,15 +391,15 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             label="Select the Category"
                             value={uploadSource}
                             onChange={e => setUploadSource(e.target.value)}
-                            size="medium"
+                            //size="medium"
                             sx={{
-                                mt: 1,
-                                mb:1,
+                                mt: '0.4167vw',
+                                mb: '0.4167vw',
                                 width: '90%',
                                 '& label': {
                                     color: '#081A33', // Label color
                                     fontWeight: 500,
-                                    fontSize: '0.7292vw' // 14px at 1920px screen
+                                    fontSize: '0.875rem',
                                 },
                                 '& label.Mui-focused': {
                                     color: '#081A33', // Focused label color
@@ -407,6 +407,15 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 '& .MuiOutlinedInput-root': {
                                     bgcolor: '#fff', // Background of dropdown
                                     borderRadius: 2,
+                                    '& .MuiSelect-select': {
+                                        fontSize: '0.875rem',
+                                        paddingTop: '12px',
+                                        paddingBottom: '12px',
+                                        '@media (max-width: 1366px)': {
+                                            paddingTop: '8px',
+                                            paddingBottom: '8px',
+                                        },
+                                    },
                                     '& fieldset': {
                                         borderColor: '#FFD95C', // Default border
                                     },
@@ -418,6 +427,11 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                     },
                                     '& .MuiSelect-icon': {
                                         color: '#081A33', // your desired icon color
+                                        right: '7px',
+                                        '@media (max-width: 1366px)': {
+                                            fontSize: '1.25rem', // Shrinks the arrow block slightly
+                                            top: 'calc(50% - 10px)', // Keeps it perfectly centered vertical
+                                        },
                                     },
                                 },
                             }}
