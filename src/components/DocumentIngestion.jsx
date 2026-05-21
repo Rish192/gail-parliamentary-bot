@@ -235,292 +235,291 @@ const DocumentIngestion = ({ open, onToggle }) => {
 
                     </Box>
                     <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} /> 
-
                 </Box>    
                 <Box
-                    ref={uploadBoxRef}
-                    sx={{
-                        position: 'relative', 
-                        p: 2,
-                        mb: 1,
-                        ml: 3,
-                        mr: 3,
-                        bgcolor: '#e9f5fc',
-                        border: '1px solid #008cff',
-                        borderRadius: 2,
-                        boxShadow: '0px 2px 4px rgba(0,0,0,0.1)',
-                        transform: 'translateZ(0)',
-                    }}>
-                        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 0.5 }}>
-                            <Typography variant="subtitle2" sx={{ fontWeight: 600, fontSize: '0.7292vw' }}>
-                                Upload a file
-                            </Typography>
-                            <InsertDriveFileIcon sx={{ color: '#081A33', fontWeight: 600, fontSize: '0.833vw'  }} />
-                        </Box>
+                ref={uploadBoxRef}
+                sx={{
+                    position: 'relative', 
+                    p: 1.5,
+                    mb: 1,
+                    ml: 3,
+                    mr: 3,
+                    bgcolor: '#e9f5fc',
+                    border: '1px solid #008cff',
+                    borderRadius: 2,
+                    boxShadow: '0px 2px 4px rgba(0,0,0,0.1)',
+                    transform: 'translateZ(0)',
+                }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 0.5 }}>
+                        <Typography variant="subtitle2" sx={{ fontWeight: 600, fontSize: '0.7292vw' }}>
+                            Upload a file
+                        </Typography>
+                        <InsertDriveFileIcon sx={{ color: '#081A33', fontWeight: 600, fontSize: '0.833vw'  }} />
+                    </Box>
 
-                        {uploadSnackOpen && (
-                            <Backdrop
-                            open
-                            container={() => uploadBoxRef.current}
-                            sx={{
-                                position: 'absolute',
-                                top: 0, left: 0,
-                                width: '100%', height: '100%',
-                                backdropFilter: 'blur(2px)',
-                                backgroundColor: 'rgba(255,255,255,0)',
-                                zIndex: theme => theme.zIndex.snackbar - 1,
-                            }}
-                            />
-                        )}
-                        {/* upload notification */}
-                        <Snackbar
-                        open={uploadSnackOpen}
+                    {uploadSnackOpen && (
+                        <Backdrop
+                        open
                         container={() => uploadBoxRef.current}
-                        anchorOrigin={{ vertical: 'center', horizontal: 'center' }}
-                        TransitionComponent={Fade}
-                        key={uploadProgressKey}
-                        sx={{ position: 'absolute',
-                            top: '0%',
-                            }} 
-                        >
-                        <SnackbarContent
-                            sx={{
-                                position: 'relative',
-                                overflow: 'hidden',
-                                mr: 1,
-                                mt: 1,
-                            backgroundColor:
-                                uploadStatus === 'success'
-                                ? '#e6f4ea'
-                                : uploadStatus === 'error'
-                                ? '#fce8e6'
-                                : '#f0f0f0',
-                            color: '#081A33',
-                            border: `1px solid ${
-                                uploadStatus === 'success'
-                                ? '#137333'
-                                : uploadStatus === 'error'
-                                ? '#d93025'
-                                : '#999'
-                            }`,
-                            borderRadius: 2,
-                            boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
-                            width: 360,
-                            px: 2,
-                            pt: 1,
-                            pb: 0.5,
-                            fontFamily: 'Inter, sans-serif',
-                            }}
-                            message={
-                            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
-                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                                {uploadStatus === 'success' && (
-                                    <CheckCircleIcon sx={{ color: '#137333', fontSize: 20 }} />
-                                )}
-                                {uploadStatus === 'error' && (
-                                    <ErrorIcon sx={{ color: '#d93025', fontSize: 20 }} />
-                                )}
-                                <Typography fontWeight={600} fontSize={14} sx={{ color: '#081A33' }}>
-                                    {uploadStatus === 'success' && 'Upload successful'}
-                                    {uploadStatus === 'error' && 'Upload failed'}
-                                    {uploadStatus === 'loading' && 'Uploading document...'}
-                                </Typography>
-                                </Box>
-
-                                {uploadStatus === 'loading' && (
-                                    <Box
-                                        sx={{
-                                        position: 'absolute',
-                                        bottom: 0,
-                                        left: 0,
-                                        width: '100%',
-                                        height: 4,
-                                        bgcolor: '#f0f0f0',
-                                        overflow: 'hidden',
-                                        }}
-                                    >
-                                        <Box
-                                        sx={{
-                                            height: '100%',
-                                            bgcolor: '#0088D6',
-                                            animation: `toastProgress ${uploadDuration}s linear forwards`,
-                                        }}
-                                        />
-                                    </Box>
-                                )}
-                                {uploadStatus !== 'loading' && (
-                                <Typography variant="caption" sx={{ color: '#081A33' }}>
-                                    This message will close in 4 seconds.
-                                </Typography>
-                                )}
-                            </Box>
-                            }
-                            action={
-                                <>
-                                    <NotificationsIcon sx={{ color: '#081A33', mr: 1, fontSize: 20 }} />
-                                    <IconButton
-                                        size="small"
-                                        onClick={() => setUploadSnackOpen(false)}
-                                        sx={{ color: '#081A33' }}
-                                    >
-                                        <CloseIcon sx={{ fontSize: 16 }} />
-                                    </IconButton>
-                                </>
-                            }
+                        sx={{
+                            position: 'absolute',
+                            top: 0, left: 0,
+                            width: '100%', height: '100%',
+                            backdropFilter: 'blur(2px)',
+                            backgroundColor: 'rgba(255,255,255,0)',
+                            zIndex: theme => theme.zIndex.snackbar - 1,
+                        }}
                         />
-                        </Snackbar>
-                        <Box
-                            sx={{
-                                border: 'none',
-                                borderColor: 'primary.main',
+                    )}
+                    {/* upload notification */}
+                    <Snackbar
+                    open={uploadSnackOpen}
+                    container={() => uploadBoxRef.current}
+                    anchorOrigin={{ vertical: 'center', horizontal: 'center' }}
+                    TransitionComponent={Fade}
+                    key={uploadProgressKey}
+                    sx={{ position: 'absolute',
+                        top: '0%',
+                        }} 
+                    >
+                    <SnackbarContent
+                        sx={{
+                            position: 'relative',
+                            overflow: 'hidden',
+                            mr: 1,
+                            mt: 1,
+                        backgroundColor:
+                            uploadStatus === 'success'
+                            ? '#e6f4ea'
+                            : uploadStatus === 'error'
+                            ? '#fce8e6'
+                            : '#f0f0f0',
+                        color: '#081A33',
+                        border: `1px solid ${
+                            uploadStatus === 'success'
+                            ? '#137333'
+                            : uploadStatus === 'error'
+                            ? '#d93025'
+                            : '#999'
+                        }`,
+                        borderRadius: 2,
+                        boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
+                        width: 360,
+                        px: 2,
+                        pt: 1,
+                        pb: 0.5,
+                        fontFamily: 'Inter, sans-serif',
+                        }}
+                        message={
+                        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                            {uploadStatus === 'success' && (
+                                <CheckCircleIcon sx={{ color: '#137333', fontSize: 20 }} />
+                            )}
+                            {uploadStatus === 'error' && (
+                                <ErrorIcon sx={{ color: '#d93025', fontSize: 20 }} />
+                            )}
+                            <Typography fontWeight={600} fontSize={14} sx={{ color: '#081A33' }}>
+                                {uploadStatus === 'success' && 'Upload successful'}
+                                {uploadStatus === 'error' && 'Upload failed'}
+                                {uploadStatus === 'loading' && 'Uploading document...'}
+                            </Typography>
+                            </Box>
+
+                            {uploadStatus === 'loading' && (
+                                <Box
+                                    sx={{
+                                    position: 'absolute',
+                                    bottom: 0,
+                                    left: 0,
+                                    width: '100%',
+                                    height: 4,
+                                    bgcolor: '#f0f0f0',
+                                    overflow: 'hidden',
+                                    }}
+                                >
+                                    <Box
+                                    sx={{
+                                        height: '100%',
+                                        bgcolor: '#0088D6',
+                                        animation: `toastProgress ${uploadDuration}s linear forwards`,
+                                    }}
+                                    />
+                                </Box>
+                            )}
+                            {uploadStatus !== 'loading' && (
+                            <Typography variant="caption" sx={{ color: '#081A33' }}>
+                                This message will close in 4 seconds.
+                            </Typography>
+                            )}
+                        </Box>
+                        }
+                        action={
+                            <>
+                                <NotificationsIcon sx={{ color: '#081A33', mr: 1, fontSize: 20 }} />
+                                <IconButton
+                                    size="small"
+                                    onClick={() => setUploadSnackOpen(false)}
+                                    sx={{ color: '#081A33' }}
+                                >
+                                    <CloseIcon sx={{ fontSize: 16 }} />
+                                </IconButton>
+                            </>
+                        }
+                    />
+                    </Snackbar>
+                    <Box
+                        sx={{
+                            border: 'none',
+                            borderColor: 'primary.main',
+                            borderRadius: 2,
+                            p: 1,
+                            textAlign: 'center',
+                            bgcolor: '#FFD95C1A',   //later
+                            boxShadow: '0px 2px 8px #76767640',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            gap: 0.5,
+                        }}
+                    >
+                        
+                        {/* --- CATEGORY DROPDOWN FOR UPLOAD --- */}
+                        <TextField
+                        select
+                        label="Select the Category"
+                        value={uploadSource}
+                        onChange={e => setUploadSource(e.target.value)}
+                        //size="medium"
+                        sx={{
+                            mt: '0.4167vw',
+                            //mb: '0.4167vw',
+                            width: '90%',
+                            '& label': {
+                                color: '#081A33', // Label color
+                                fontWeight: 500,
+                                fontSize: '0.875rem',
+                            },
+                            '& label.Mui-focused': {
+                                color: '#081A33', // Focused label color
+                            },
+                            '& .MuiOutlinedInput-root': {
+                                bgcolor: '#fff', // Background of dropdown
                                 borderRadius: 2,
-                                p: 1,
-                                textAlign: 'center',
-                                bgcolor: '#FFD95C1A',   //later
-                                boxShadow: '0px 2px 8px #76767640',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                alignItems: 'center',
-                                gap: 0.5,
+                                '& .MuiSelect-select': {
+                                    fontSize: '0.875rem',
+                                    paddingTop: '12px',
+                                    paddingBottom: '12px',
+                                    '@media (max-width: 1366px)': {
+                                        paddingTop: '8px',
+                                        paddingBottom: '8px',
+                                    },
+                                },
+                                '& fieldset': {
+                                    borderColor: '#FFD95C', // Default border
+                                },
+                                '&:hover fieldset': {
+                                    borderColor: '#FEC636', // Hover border
+                                },
+                                '&.Mui-focused fieldset': {
+                                    borderColor: '#EDCC09', // Focus border
+                                },
+                                '& .MuiSelect-icon': {
+                                    color: '#081A33', // your desired icon color
+                                    right: '7px',
+                                    '@media (max-width: 1366px)': {
+                                        fontSize: '1.25rem', // Shrinks the arrow block slightly
+                                        top: 'calc(50% - 10px)', // Keeps it perfectly centered vertical
+                                    },
+                                },
+                            },
+                        }}
+                        SelectProps={{
+                            MenuProps: {
+                            PaperProps: {
+                                sx: {
+                                bgcolor: '#FFFBEF', // Dropdown menu background
+                                color: '#081A33',   // Text color
+                                '& .MuiMenuItem-root:hover': {
+                                    bgcolor: '#FFD95C', // Hover effect on items
+                                },
+                                '& .Mui-selected': {
+                                    bgcolor: '#FFD95C !important', // Selected item background
+                                    fontWeight: 600,
+                                },
+                                }
+                            }
+                            }
+                        }}
+                        >
+                            {categoryOptions.slice(1).map(cat => (
+                                <MenuItem
+                                key={cat}
+                                value={cat.toLowerCase().replace(/ /g,'_')}
+                                sx={{
+                                    display: 'block',           // Force block layout
+                                    textAlign: 'left',  }}
+                                >
+                                <Typography variant="body2" sx={{ textAlign: 'left', fontSize: '0.7292vw' }}>
+                                    {cat}
+                                </Typography>
+                                </MenuItem>
+                            ))}
+                        </TextField>
+
+                        {/* hidden file input + upload handler */}
+                        <input
+                        type="file"
+                        multiple
+                        hidden
+                        ref={fileInputRef}
+                        onChange={handleUploadFiles}
+                        />
+
+                        <CloudUpload sx={{ fontSize: '2.0833vw', color: '#081A33' }} /> 
+                        
+                        <Typography variant="caption" display="block" color="#515151"
+                        sx={{ fontWeight: 500, fontSize: '0.625vw', mt: -1}}>
+                            Choose a file
+                        </Typography>
+                        <Typography variant="caption" display="block" color="#515151"
+                        sx={{ fontWeight: 500, fontSize: '0.625vw', mt: -1}}>
+                            DOCX format, up to 10MB
+                        </Typography>
+                        {stats?.last_upload_date && (
+                            <Typography
+                                variant="caption"
+                                display="block"
+                                color="#515151"
+                                sx={{ fontWeight: 500, fontSize: '0.625vw', mt: -1}}
+                            >
+                                Last updated on {stats.last_upload_date}
+                            </Typography>
+                        )}
+                        
+                        <Button
+                            variant="contained"
+                            onClick={() => fileInputRef.current.click()}
+                            sx={{
+                            borderRadius: 2,
+                            bgcolor: '#FFD95C',
+                            color: '#515151',
+                            textTransform: 'none',
+                            px: 3,
+                            py: 0.5,
+                            fontWeight: 500,
+                            fontSize: '0.7292vw',
+                            mb:1,
                             }}
                         >
-                            
-                            {/* --- CATEGORY DROPDOWN FOR UPLOAD --- */}
-                            <TextField
-                            select
-                            label="Select the Category"
-                            value={uploadSource}
-                            onChange={e => setUploadSource(e.target.value)}
-                            //size="medium"
-                            sx={{
-                                mt: '0.4167vw',
-                                mb: '0.4167vw',
-                                width: '90%',
-                                '& label': {
-                                    color: '#081A33', // Label color
-                                    fontWeight: 500,
-                                    fontSize: '0.875rem',
-                                },
-                                '& label.Mui-focused': {
-                                    color: '#081A33', // Focused label color
-                                },
-                                '& .MuiOutlinedInput-root': {
-                                    bgcolor: '#fff', // Background of dropdown
-                                    borderRadius: 2,
-                                    '& .MuiSelect-select': {
-                                        fontSize: '0.875rem',
-                                        paddingTop: '12px',
-                                        paddingBottom: '12px',
-                                        '@media (max-width: 1366px)': {
-                                            paddingTop: '8px',
-                                            paddingBottom: '8px',
-                                        },
-                                    },
-                                    '& fieldset': {
-                                        borderColor: '#FFD95C', // Default border
-                                    },
-                                    '&:hover fieldset': {
-                                        borderColor: '#FEC636', // Hover border
-                                    },
-                                    '&.Mui-focused fieldset': {
-                                        borderColor: '#EDCC09', // Focus border
-                                    },
-                                    '& .MuiSelect-icon': {
-                                        color: '#081A33', // your desired icon color
-                                        right: '7px',
-                                        '@media (max-width: 1366px)': {
-                                            fontSize: '1.25rem', // Shrinks the arrow block slightly
-                                            top: 'calc(50% - 10px)', // Keeps it perfectly centered vertical
-                                        },
-                                    },
-                                },
-                            }}
-                            SelectProps={{
-                                MenuProps: {
-                                PaperProps: {
-                                    sx: {
-                                    bgcolor: '#FFFBEF', // Dropdown menu background
-                                    color: '#081A33',   // Text color
-                                    '& .MuiMenuItem-root:hover': {
-                                        bgcolor: '#FFD95C', // Hover effect on items
-                                    },
-                                    '& .Mui-selected': {
-                                        bgcolor: '#FFD95C !important', // Selected item background
-                                        fontWeight: 600,
-                                    },
-                                    }
-                                }
-                                }
-                            }}
-                            >
-                                {categoryOptions.slice(1).map(cat => (
-                                    <MenuItem
-                                    key={cat}
-                                    value={cat.toLowerCase().replace(/ /g,'_')}
-                                    sx={{
-                                        display: 'block',           // Force block layout
-                                        textAlign: 'left',  }}
-                                    >
-                                    <Typography variant="body2" sx={{ textAlign: 'left', fontSize: '0.7292vw' }}>
-                                        {cat}
-                                    </Typography>
-                                    </MenuItem>
-                                ))}
-                            </TextField>
-
-                            {/* hidden file input + upload handler */}
-                            <input
-                            type="file"
-                            multiple
-                            hidden
-                            ref={fileInputRef}
-                            onChange={handleUploadFiles}
-                            />
-
-                            <CloudUpload sx={{ fontSize: '2.0833vw', color: '#081A33' }} /> 
-                            
-                            <Typography variant="caption" display="block" color="#515151"
-                            sx={{ fontWeight: 500, fontSize: '0.625vw', mt: -1}}>
-                                Choose a file
-                            </Typography>
-                            <Typography variant="caption" display="block" color="#515151"
-                            sx={{ fontWeight: 500, fontSize: '0.625vw', mt: -1}}>
-                                DOCX format, up to 10MB
-                            </Typography>
-                            {stats?.last_upload_date && (
-                                <Typography
-                                    variant="caption"
-                                    display="block"
-                                    color="#515151"
-                                    sx={{ fontWeight: 500, fontSize: '0.625vw', mt:-1, mb: 1 }}
-                                >
-                                    Last updated on {stats.last_upload_date}
-                                </Typography>
-                            )}
-                            
-                            <Button
-                                variant="contained"
-                                onClick={() => fileInputRef.current.click()}
-                                sx={{
-                                borderRadius: 2,
-                                bgcolor: '#FFD95C',
-                                color: '#515151',
-                                textTransform: 'none',
-                                px: 3,
-                                py: 0.5,
-                                fontWeight: 500,
-                                fontSize: '0.7292vw',
-                                mb:1,
-                                }}
-                            >
-                                Browse File
-                            </Button>
-                        </Box>
-                    </Box> 
+                            Browse File
+                        </Button>
+                    </Box>
+                </Box> 
                 {stats && (
                 <Box
                     sx={{
-                    px: 2,
+                    px: 1.5,
                     py:0.5,
                     ml: 3,
                     mr: 3,
@@ -597,7 +596,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                 <Box
                 ref={panelRef}
                 sx={{
-                    px: 2,
+                    px: 1.5,
                     py: 0.5,
                     ml:3, mr:3,
                     mb:2,
