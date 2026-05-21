@@ -36,6 +36,7 @@ import {
     Add,
     Flag,
     VolumeUp,
+    VolumeOff,
     Source,
     IosShare,
     Person,
@@ -97,6 +98,12 @@ const MainContent = ({
     const filterButtonRef = useRef(null)
     const [showCalendarPanel, setShowCalendarPanel] = useState(false);
     const [showSimilarityPanel, setShowSimilarityPanel] = useState(false);
+    const [speakingMessageKey, setSpeakingMessageKey] = useState(null)
+    const speechUtteranceRef = useRef(null)
+    const speechChunksRef = useRef([])
+    const speechChunkIndexRef = useRef(0)
+    const speechMessageKeyRef = useRef(null)
+    const speechKeepAliveRef = useRef(null)
 
     const [fromDay, setFromDay] = useState(1);
     const [fromMonth, setFromMonth] = useState(6);
@@ -107,6 +114,19 @@ const MainContent = ({
 
 
     const BASE_URL = import.meta.env.VITE_CHAT_API_URL;
+
+    const ttsOptions = {
+        lang: 'en-GB',
+        rate: 1,
+        pitch: 1.2,
+        volume: 1,
+        voiceName: 'Microsoft Zira - English (United States)', 
+        // To get list of all available voice names :
+        // speechSynthesis.getVoices().map(v => ({
+        //     name: v.name,
+        //     lang: v.lang
+        // }))
+    }
 
     //const [showLayoutIcons, setShowLayoutIcons] = useState(false)
     
@@ -263,6 +283,153 @@ const MainContent = ({
         ].join('  \n')
     }
 
+    const getSpeechText = (response) => {
+        if (response && typeof response === 'object' && response.answer) {
+            return String(response.answer)
+                .replace(/[‘’]/g, "'")
+                .replace(/[“”]/g, '"')
+                .replace(/\s+/g, ' ')
+                .trim()
+        }
+
+        const formatted = String(formatResponse(response) || '')
+        const answerOnly = formatted.match(/(?:\*\*)?Answer:(?:\*\*)?\s*([\s\S]*?)(?:\n\s*(?:\*\*)?References:|$)/i)?.[1] || formatted
+
+        return answerOnly
+            .replace(/<[^>]*>/g, ' ')
+            .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+            .replace(/[*_`>#|~]/g, ' ')
+            .replace(/&emsp;|&nbsp;/g, ' ')
+            .replace(/[‘’]/g, "'")
+            .replace(/[“”]/g, '"')
+            .replace(/\s+/g, ' ')
+            .trim()
+    }
+
+    const splitSpeechText = (text) => {
+        const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text]
+        const chunks = []
+        let chunk = ''
+
+        sentences.forEach(sentence => {
+            const nextChunk = `${chunk} ${sentence}`.trim()
+
+            if (nextChunk.length <= 180) {
+                chunk = nextChunk
+                return
+            }
+
+            if (chunk) {
+                chunks.push(chunk)
+            }
+
+            if (sentence.length <= 180) {
+                chunk = sentence.trim()
+                return
+            }
+
+            const words = sentence.trim().split(/\s+/)
+            chunk = ''
+            words.forEach(word => {
+                const nextWordChunk = `${chunk} ${word}`.trim()
+                if (nextWordChunk.length > 180 && chunk) {
+                    chunks.push(chunk)
+                    chunk = word
+                } else {
+                    chunk = nextWordChunk
+                }
+            })
+        })
+
+        if (chunk) {
+            chunks.push(chunk)
+        }
+
+        return chunks
+    }
+
+    const getSelectedVoice = () => {
+        const voices = window.speechSynthesis.getVoices()
+        return voices.find(voice => voice.name === ttsOptions.voiceName)
+            || voices.find(voice => voice.lang === ttsOptions.lang)
+            || voices.find(voice => voice.lang?.startsWith(ttsOptions.lang.split('-')[0]))
+            || null
+    }
+
+    const speakNextChunk = () => {
+        if (!('speechSynthesis' in window)) return
+
+        const chunk = speechChunksRef.current[speechChunkIndexRef.current]
+        if (!chunk) {
+            stopSpeech()
+            return
+        }
+
+        const selectedVoice = getSelectedVoice()
+        const utterance = new SpeechSynthesisUtterance(chunk)
+
+        if (selectedVoice) {
+            utterance.voice = selectedVoice
+        }
+
+        utterance.lang = selectedVoice?.lang || ttsOptions.lang
+        utterance.rate = ttsOptions.rate
+        utterance.pitch = ttsOptions.pitch
+        utterance.volume = ttsOptions.volume
+        utterance.onend = () => {
+            speechChunkIndexRef.current += 1
+            speakNextChunk()
+        }
+        utterance.onerror = () => stopSpeech()
+
+        speechUtteranceRef.current = utterance
+        window.speechSynthesis.speak(utterance)
+        window.speechSynthesis.resume()
+    }
+
+    const stopSpeech = () => {
+        if (!('speechSynthesis' in window)) return
+        if (speechKeepAliveRef.current) {
+            clearInterval(speechKeepAliveRef.current)
+            speechKeepAliveRef.current = null
+        }
+        window.speechSynthesis.cancel()
+        speechUtteranceRef.current = null
+        speechChunksRef.current = []
+        speechChunkIndexRef.current = 0
+        speechMessageKeyRef.current = null
+        setSpeakingMessageKey(null)
+    }
+
+    const handleSpeak = (messageKey, response) => {
+        if (!('speechSynthesis' in window)) {
+            alert('Text to speech is not supported in this browser.')
+            return
+        }
+
+        if (speakingMessageKey === messageKey) {
+            stopSpeech()
+            return
+        }
+
+        stopSpeech()
+
+        const speechText = getSpeechText(response)
+        if (!speechText) return
+
+        speechChunksRef.current = splitSpeechText(speechText)
+        speechChunkIndexRef.current = 0
+        speechMessageKeyRef.current = messageKey
+        setSpeakingMessageKey(messageKey)
+        speakNextChunk()
+
+        speechKeepAliveRef.current = setInterval(() => {
+            if (window.speechSynthesis.paused) {
+                window.speechSynthesis.resume()
+            }
+        }, 5000)
+    }
+
     const actionButtons = [
         { icon: <Summarize />, label: 'Summarize' },
         { icon: <FormatColorText />, label: 'Highlight' },
@@ -276,6 +443,17 @@ const MainContent = ({
             block: 'start'
         })
     }, [messages])
+
+    useEffect(() => {
+        return () => {
+            if ('speechSynthesis' in window) {
+                if (speechKeepAliveRef.current) {
+                    clearInterval(speechKeepAliveRef.current)
+                }
+                window.speechSynthesis.cancel()
+            }
+        }
+    }, [])
 
     const goToPage = (msgIndex, delta) => {
         setMessages(prev =>
@@ -818,6 +996,8 @@ const MainContent = ({
                                 msg.type === 'ai' && msg.content && msg.content.answers
                                 ? msg.content.answers
                                 : msg.content;
+                            const speechMessageKey = `${index}-${msg.currentPage ?? 0}`
+                            const isSpeakingThisMessage = speakingMessageKey === speechMessageKey
                             const isLast = index === messages.length - 1
                             return (
                                 <Box
@@ -1163,9 +1343,16 @@ const MainContent = ({
                                                                     <Download sx={{ fontSize: '0.833vw' }} />
                                                             </IconButton>
                                                             </Tooltip> 
-                                                            <Tooltip title="Speaker" arrow>
-                                                                <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
-                                                                    <VolumeUp sx={{ fontSize: '0.833vw' }} />
+                                                            <Tooltip title={isSpeakingThisMessage ? 'Stop speaker' : 'Speaker'} arrow>
+                                                                <IconButton
+                                                                    size="small"
+                                                                    onClick={() => handleSpeak(speechMessageKey, content)}
+                                                                    sx={{ p: '2px', color: '#003366' }}
+                                                                >
+                                                                    {isSpeakingThisMessage
+                                                                        ? <VolumeOff sx={{ fontSize: '0.833vw' }} />
+                                                                        : <VolumeUp sx={{ fontSize: '0.833vw' }} />
+                                                                    }
                                                                 </IconButton>
                                                             </Tooltip>
                                                         </Box>
@@ -1925,4 +2112,4 @@ const MainContent = ({
     )
 }
 
-export default MainContent 
+export default MainContent
