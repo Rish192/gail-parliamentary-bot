@@ -25,6 +25,7 @@ import {
     Download,
     Flag,
     VolumeUp,
+    VolumeOff,
     Source,
     IosShare,
     NavigateBefore,
@@ -58,6 +59,7 @@ import AspectRatioIcon from '@mui/icons-material/AspectRatio'
 import StopCircleOutlined from '@mui/icons-material/StopCircleOutlined';
 
 import useSpeechToText from 'react-hook-speech-to-text'
+import { useTextToSpeech } from './useTextToSpeech'
 
 const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode, sessionId, dimFormulate, setLayoutMode, originalQuery,userId  }) => {
 
@@ -205,6 +207,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
 
         return markdown
     }
+
+    const { speakingMessageKey, handleSpeak } = useTextToSpeech({ formatResponse })
 
     const goToPage = (idx, delta) => {
         setMessages(prev =>
@@ -601,6 +605,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                     msg.type === 'ai' && msg.content && msg.content.answers
                     ? msg.content.answers
                     : msg.content;
+                const speechMessageKey = `formulate-${index}-${msg.currentPage ?? 0}`
+                const isSpeakingThisMessage = speakingMessageKey === speechMessageKey
                 const isLast = index === messages.length - 1
                 return (
                     <Box
@@ -951,9 +957,16 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                     <BookmarkBorderIcon sx={{ fontSize: '0.833vw' }} />
                                                 </IconButton>
                                                 </Tooltip>
-                                                <Tooltip title="Speaker" arrow>
-                                                <IconButton size="small" sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}>
-                                                    <VolumeUp sx={{ fontSize: '0.833vw' }} />
+                                                <Tooltip title={isSpeakingThisMessage ? 'Stop speaker' : 'Speaker'} arrow>
+                                                <IconButton
+                                                    size="small"
+                                                    onClick={() => handleSpeak(speechMessageKey, content)}
+                                                    sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}
+                                                >
+                                                    {isSpeakingThisMessage
+                                                        ? <VolumeOff sx={{ fontSize: '0.833vw' }} />
+                                                        : <VolumeUp sx={{ fontSize: '0.833vw' }} />
+                                                    }
                                                 </IconButton>
                                                 </Tooltip>
                                             </Box>
