@@ -45,8 +45,6 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
 import axios from 'axios'
-import jsPDF from 'jspdf'
-import html2canvas from 'html2canvas'
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
 
 import Linkify from 'react-linkify'
@@ -60,6 +58,7 @@ import StopCircleOutlined from '@mui/icons-material/StopCircleOutlined';
 
 import useSpeechToText from 'react-hook-speech-to-text'
 import { useTextToSpeech } from './useTextToSpeech'
+import { downloadAnswerAsPdf } from './downloadResponse'
 
 const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode, sessionId, dimFormulate, setLayoutMode, originalQuery,userId  }) => {
 
@@ -167,7 +166,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
             return response.answers;
         }
 
-        // Known fields 
+        // Known fields
         const knownFields = [
             'document_name',
             'question',
@@ -195,7 +194,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
             })
             .join('')
 
-        // additional fields 
+        // additional fields
         const additionalFields = Object.keys(response)
             .filter(field => !knownFields.includes(field) && field !== 'error')
             .map(field => `**${field.replace(/_/g, ' ').toUpperCase()}:** ${response[field]}\n\n`)
@@ -310,24 +309,6 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         });
     };
 
-    const handleDownload = async idx => {
-        const el = messageRefs.current[idx]
-        if (!el) return
-        const wrapper = document.createElement('div')
-        wrapper.style.backgroundColor = '#fff'
-        wrapper.appendChild(el.cloneNode(true))
-        document.body.appendChild(wrapper)
-        const canvas = await html2canvas(wrapper, { backgroundColor: '#fff', scale: 2, useCORS: true })
-        document.body.removeChild(wrapper)
-        const img = canvas.toDataURL('image/png')
-        const pdf = new jsPDF()
-        const props = pdf.getImageProperties(img)
-        const width = pdf.internal.pageSize.getWidth()
-        const height = (props.height * width) / props.width
-        pdf.addImage(img, 'PNG', 0, 0, width, height)
-        pdf.save('response.pdf')
-    }
-
    // ─── Speech-to-Text hook──────────────────────────────
     const {
         error: sttError,
@@ -368,7 +349,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
             ? (leftOpen ?  `calc(100vw - 16.75vw)`: `calc(100vw - 7.2vw)`)
             : layoutMode === 'fullscreenMain'
                 ? '2.2vw'
-                : layoutMode === 'collapse' 
+                : layoutMode === 'collapse'
                     ? (leftOpen ?  '62.5vw': '68vw' )
                     : layoutMode === 'expand'
                         ? (leftOpen ?  '24vw': '26.5vw' )
@@ -389,29 +370,29 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         //borderLeft: '1px solid ',
         //borderColor: 'divider',
         zIndex: 1050,
-        borderRadius: layoutMode === 'expand' || layoutMode === 'collapse' 
+        borderRadius: layoutMode === 'expand' || layoutMode === 'collapse'
             || layoutMode === 'fullscreenFormulate' || layoutMode === 'fullscreenMain' || layoutMode === 'fiftyfifty'
-            ? '0 15px 15px 0'  
-            : '15px',          
+            ? '0 15px 15px 0'
+            : '15px',
         }}
     >
 
         {layoutMode === 'fullscreenMain' ? (
             <Box sx={{width: '100%', height: '100%', position: 'relative'}}>
-                <Typography variant="h6" sx={{ 
-                    fontWeight: 600, fontSize: '0.823vw', color: "#081A33", 
+                <Typography variant="h6" sx={{
+                    fontWeight: 600, fontSize: '0.823vw', color: "#081A33",
                     transform: 'rotate(-90deg) ', whiteSpace: 'nowrap',
                     mt: '14vh'
                     }}>
                     Generate Response
                 </Typography>
 
-                <img src={formulateIcon} alt="Formulate" 
-                    style={{ width: '1.25vw', height: '1.25vw', color: "#081A33", 
-                    position: 'absolute', bottom: 10, left: '50%', 
+                <img src={formulateIcon} alt="Formulate"
+                    style={{ width: '1.25vw', height: '1.25vw', color: "#081A33",
+                    position: 'absolute', bottom: 10, left: '50%',
                     transform: 'translateX(-50%)'}} />
             </Box>
-        ) : 
+        ) :
         ( <>
         {/* Top Bar */}
         <Box
@@ -451,9 +432,9 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                         </IconButton>
                         </>
                     )}
-                    <IconButton 
-                        size="small" 
-                        onClick={toggleLayoutIcons} 
+                    <IconButton
+                        size="small"
+                        onClick={toggleLayoutIcons}
                         sx={{
                             backgroundColor: '#ffd24e',
                             color: '#081A33',
@@ -482,8 +463,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
             </Box>
             <Divider sx={{ my: 1, mx: -3, borderColor: '#e0e0e0' }} />
         </Box>
-        
-        
+
+
         {/* <Box
         sx={{
             flexGrow: 1,
@@ -557,7 +538,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
         {messages.length === 0
         ? (
         <Box
-            sx={{    
+            sx={{
             color: 'grey',
             display: 'flex',
             alignItems: 'center',
@@ -567,7 +548,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
             textAlign: 'center',
             fontSize: '0.9375vw',
             mt:-4,
-            ml: 2, 
+            ml: 2,
             mr: 2,
             }}
         >
@@ -596,7 +577,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
             }}
         >
             {messages.map((msg, index) => {
-                const isPagedAI = msg.type === 'ai' && Array.isArray(msg.pages) && msg.pages.length > 1 
+                const isPagedAI = msg.type === 'ai' && Array.isArray(msg.pages) && msg.pages.length > 1
                 const content = isPagedAI
                     ? msg.pages[msg.currentPage]       // only show the current page
                     : msg.content
@@ -634,14 +615,14 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                             sx={{
                                 background: msg.type === 'user'
                                 ? '#FFD95C'                                                   // user: yellow
-                                : 'conic-gradient(from 180deg at 50% 50%, #FFD95C 0deg, #FF715E 360deg)',  
+                                : 'conic-gradient(from 180deg at 50% 50%, #FFD95C 0deg, #FF715E 360deg)',
                                 width: '2.0833vw',
                                 height: '2.0833vw',
                                 mt: 0.5,
                                 flexShrink: 0,
                             }}
                             >
-                            {msg.type === 'user' 
+                            {msg.type === 'user'
                                 ? <Person sx={{ color: '#081A33', fontSize: '1.041vw' }} />       // user icon
                                 : <></>      // AI icon
                             }
@@ -842,7 +823,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                     {...props}
                                                 />
                                             ),
-                                        
+
                                         }}
                                         children={String(formatResponse(content))}
                                     >
@@ -909,7 +890,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                             </Button>
                                         </Box>
                                     )}
-                                        {msg.type === 'ai' && ( 
+                                        {msg.type === 'ai' && (
                                             ((Array.isArray(msg.pages) && msg.pages.length > 0) || (msg.content && msg.content.answers)) && (
                                             <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                                             {/* Left: Flag & Volume */}
@@ -950,8 +931,20 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                             </Box>
                                             {/* Right Icons*/}
                                             <Box sx={{ display: 'flex', gap: 1 }}>
-                                                <Tooltip title="Bookmark" arrow>
-                                                <IconButton size="small" 
+                                                <Tooltip title="Download PDF" arrow>
+                                                <IconButton size="small"
+                                                onClick={() => {
+                                                    const title = lastLocalQuery
+                                                        || originalQuery
+                                                        || messages[index - 1]?.content
+                                                        || 'GAIL Response'
+                                                    downloadAnswerAsPdf({
+                                                        response: content,
+                                                        formatResponse,
+                                                        title,
+                                                        filename: `${title || 'gail-answer'}.pdf`,
+                                                    })
+                                                }}
                                                 sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}
                                                 >
                                                     <BookmarkBorderIcon sx={{ fontSize: '0.833vw' }} />
@@ -1171,7 +1164,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                     More
                 </Button>
             </ButtonGroup>
-            
+
             <Box
                 sx={{
                     maxWidth: 'auto',
@@ -1193,8 +1186,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                         padding: '1px',
                     }}
                 >
-                
-                
+
+
                 {/* Wrapper for Input + Below Buttons */}
                 <Box
                     sx={{
@@ -1218,7 +1211,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                         bgcolor: '#FFCB42',
                                     },
                                 }}
-                                onClick={toggleMic} 
+                                onClick={toggleMic}
                                 >
                                 {isRecording
                                 ? <StopCircleOutlined  sx={{ fontSize: '0.9375vw' }} />
@@ -1250,11 +1243,11 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                 sx={{
                                     '& .MuiOutlinedInput-root': {
                                             borderRadius: '8px',
-                                            
+
                                             color:'#878787',
                                             backgroundColor: '#FFD95C1A',
                                             padding: 0,
-                                        
+
                                         '& fieldset': {
                                             borderColor: '#51515133',
                                         },

@@ -59,6 +59,7 @@ import StopCircleOutlined from '@mui/icons-material/StopCircleOutlined';
 
 import useSpeechToText from 'react-hook-speech-to-text'
 import { useTextToSpeech } from './useTextToSpeech'
+import { downloadAnswerAsPdf } from './downloadResponse'
 
 import Linkify from 'react-linkify'
 
@@ -66,8 +67,6 @@ import axios from 'axios'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeRaw from 'rehype-raw';
-import jsPDF from 'jspdf'
-import html2canvas from 'html2canvas'
 import { MenuType } from '../constants/menuTypes'
 
 import { v4 as uuidv4 } from 'uuid'
@@ -77,17 +76,17 @@ import fullscreenIcon from '../assets/full.png'
 //import collapseIcon from '../assets/collapse.png'
 //import expandIcon from '../assets/expand.png'
 
-const MainContent = ({ 
-    sessions, 
-    rightSidebarOpen, 
-    leftSidebarOpen, activeRightMenu, 
-    activeSessionID, onDraftGenerated, 
-    onMenuClick, 
-    messages, setMessages, 
+const MainContent = ({
+    sessions,
+    rightSidebarOpen,
+    leftSidebarOpen, activeRightMenu,
+    activeSessionID, onDraftGenerated,
+    onMenuClick,
+    messages, setMessages,
     layoutMode, setLayoutMode,
     showNotepad,  onNotepadToggle,
     dimMainContent,
-    userId, 
+    userId,
     }) => {
     const messageRefs = useRef({})
     const [message, setMessage] = useState('')
@@ -111,7 +110,7 @@ const MainContent = ({
     const BASE_URL = import.meta.env.VITE_CHAT_API_URL;
 
     //const [showLayoutIcons, setShowLayoutIcons] = useState(false)
-    
+
     //const toggleLayoutIcons = () => {
     //    setShowLayoutIcons(prev => !prev)
     //}
@@ -143,7 +142,7 @@ const MainContent = ({
         // 2) call API
         const resp = await axios.post(`${BASE_URL}/query`, {
         query,
-        cutoff,   
+        cutoff,
         })
 
         // 3) extract the `results` array
@@ -152,12 +151,12 @@ const MainContent = ({
 
 
         if (results.length === 0) {
-        // “no results” error 
+        // “no results” error
         setMessages(prev => [
             ...prev,
             {
             type: 'ai',
-            content: { error: false, 
+            content: { error: false,
                 text: message || 'No similar query was found in the historical parliamentary records. Would you like me to draft a response?',},
             needsDraft: true,               // show “Yes” button
             originalQuery: query,           // store for /draft-response
@@ -234,7 +233,7 @@ const MainContent = ({
             return response.answers;
         }
 
-        // Known fields 
+        // Known fields
         const {
             document_name,
             question,
@@ -319,7 +318,7 @@ const MainContent = ({
         });
         const draftedText = resp.data?.answer || "Couldn't generate a draft.";
         const sources     = resp.data?.sources || [];
-    
+
         //const aiDraftedMessage = {
           //  type: 'ai',
             //content: { error: false, answers: draftedText },
@@ -330,8 +329,8 @@ const MainContent = ({
                 onDraftGenerated(draftedText, originalQuery, sources);
         }
         if (layoutMode === 'fullscreen') {
-            setLayoutMode('expand');                  
-            onMenuClick(MenuType.FORMULATE);          
+            setLayoutMode('expand');
+            onMenuClick(MenuType.FORMULATE);
         }
         } catch (error) {
         console.error('Error fetching draft response:', error);
@@ -350,78 +349,6 @@ const MainContent = ({
         }
     };
   // ────────────────────────────────────────────────────────────────────────────
-
-    const handleDownload = async (msgIndex) => {
-        const element = messageRefs.current[msgIndex]
-        if (!element) return
-
-    // 1) Convert the DOM node to canvas (white background)
-    const clone = element.cloneNode(true)
-    const wrapper = document.createElement('div')
-    wrapper.style.padding = '20px'
-    wrapper.style.backgroundColor = '#ffffff'
-    wrapper.appendChild(clone)
-
-    document.body.appendChild(wrapper)
-    const canvas = await html2canvas(wrapper, {
-        backgroundColor: '#ffffff',
-        scale: 2,
-        useCORS: true,
-    })
-    document.body.removeChild(wrapper)
-
-    // 2) Generate a PDF blob
-    const imgData = canvas.toDataURL('image/png')
-    const pdf = new jsPDF()
-    const imgProps = pdf.getImageProperties(imgData)
-    const pdfWidth = pdf.internal.pageSize.getWidth()
-    const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width
-    pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight)
-    const pdfBlob = pdf.output('blob')
-
-    // 3) If File System Access API is available, show a native “Save As…” dialog
-    if (window.showSaveFilePicker) {
-        try {
-        // Let user pick a location + filename (MIME is application/pdf)
-        const handle = await window.showSaveFilePicker({
-            suggestedName: 'response.pdf',
-            types: [
-                {
-                description: 'PDF Document',
-                accept: { 'application/pdf': ['.pdf'] },
-                },
-            ],
-        })
-
-        // Create a writable stream, write the blob, and close
-        const writable = await handle.createWritable()
-        await writable.write(pdfBlob)
-        await writable.close()
-        } catch (fsError) {
-        // If user cancels or an error occurs, silently fall back to the <a> fallback
-        console.warn('File System Access API save canceled or failed:', fsError)
-        const blobUrl = URL.createObjectURL(pdfBlob)
-        const a = document.createElement('a')
-        a.href = blobUrl
-        a.download = 'response.pdf'
-        document.body.appendChild(a)
-        a.click()
-        document.body.removeChild(a)
-        URL.revokeObjectURL(blobUrl)
-    }
-    } else {
-      // 4) Fallback for browsers that do not support showSaveFilePicker:
-        const blobUrl = URL.createObjectURL(pdfBlob)
-        const a = document.createElement('a')
-        a.href = blobUrl
-        a.download = 'response.pdf'
-        document.body.appendChild(a)
-        a.click()
-        document.body.removeChild(a)
-        URL.revokeObjectURL(blobUrl)
-    }
-    }
-
     const handleCopy = (answerText, referencePage) => {
         let textToCopy = '';
         if (referencePage) {
@@ -496,13 +423,13 @@ const MainContent = ({
             useLegacyResults: false,
             timeout: 30000,
         });
-    
+
         useEffect(() => {
             if (results.length > 0) {
             setMessage(results[results.length - 1].transcript);
             }
         }, [results]);
-    
+
         const toggleMic = async () => {
             try {
             await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -523,11 +450,11 @@ const MainContent = ({
                 boxShadow: '2px 0px 8px #50505040',
                 bgcolor:'#FFFFFF',
                 border: '1px solid #E0E7F0',
-                borderRadius: layoutMode === 'expand' || layoutMode === 'collapse' 
+                borderRadius: layoutMode === 'expand' || layoutMode === 'collapse'
                     || layoutMode === 'fullscreenFormulate' || layoutMode === 'fullscreenMain' || layoutMode === 'fiftyfifty'
-                    ? '15px 0 0 15px'  
-                    : '15px',          
-                overflow: 'hidden', 
+                    ? '15px 0 0 15px'
+                    : '15px',
+                overflow: 'hidden',
                 flexGrow: 1,
                 display: 'flex',
                 flexDirection: 'column',
@@ -554,7 +481,7 @@ const MainContent = ({
         >
             {layoutMode === 'fullscreenFormulate' ? (
                 <Box sx={{width: '100%', height: '100%', position: 'relative'}}>
-                    <Typography variant="h6" 
+                    <Typography variant="h6"
                     sx={{ fontWeight: 600, fontSize: '0.823vw', color: '#081A33',
                         transform: 'rotate(-90deg) ', whiteSpace: 'nowrap',
                         mt: '14vh'
@@ -568,11 +495,11 @@ const MainContent = ({
                         transform: 'translateX(-50%)'}}/>
                 </Box>
             ) : ( <>
-                
-            
+
+
             {/* Top Bar */}
-            <Box sx={{ 
-                minHeight: '64px !important', 
+            <Box sx={{
+                minHeight: '64px !important',
                 p: 2,
                 position: 'relative',
                 borderBottom: '1px solid',
@@ -589,8 +516,8 @@ const MainContent = ({
                     {/* Left title */}
                     <Box sx={{display: 'flex', alignItems: 'center', gap: 1}}>
                         <img src={RetrieveResponseIcon} alt='Retrieve' style={{ width: '1.25vw', height: '1.25vw', color: '#081A33' }} />
-                        <Typography 
-                        //variant="subtitle1" 
+                        <Typography
+                        //variant="subtitle1"
                         variant="h6"
                         sx={{ fontWeight: 600, fontSize: '0.85vw', color: '#081A33'}}>
                             Retrieve Response
@@ -602,7 +529,7 @@ const MainContent = ({
                         {(() => {
                         const current = sessions.find(s => s.id === activeSessionID);
                         return (
-                        <Typography variant="subtitle1" 
+                        <Typography variant="subtitle1"
                         sx={{ fontWeight: 600, color: '#081A33',
                             ml: -10 ,textAlign: 'center', flex: 1, display: 'none'
                         }}>
@@ -697,7 +624,7 @@ const MainContent = ({
                     {/* ─── Layout Controls ──────────────────────────────────────────── */}
                         {/* {showLayoutIcons && (
                             <>
-                            <IconButton size="small" sx={{ color: '#081A33' }} 
+                            <IconButton size="small" sx={{ color: '#081A33' }}
                                 onClick={() => {
                                     setLayoutMode('collapse')
                                     setShowFilterOptions(false)
@@ -705,14 +632,14 @@ const MainContent = ({
                                 >
                                 <img src={collapseIcon} alt="Collapse" style={{ width: 20, height: 20 }} />
                             </IconButton>
-                            <IconButton size="small" sx={{ color: '#081A33' }} 
+                            <IconButton size="small" sx={{ color: '#081A33' }}
                             onClick={() => {
                                 setLayoutMode('expand')
                                 setShowFilterOptions(false)
                             }}>
                                 <img src={expandIcon} alt="Expand" style={{ width: 20, height: 20 }} />
                             </IconButton>
-                            <IconButton size="small" sx={{ color: '#081A33' }} 
+                            <IconButton size="small" sx={{ color: '#081A33' }}
                             onClick={() => {
                                 setLayoutMode('fullscreenMain')
                                 setShowFilterOptions(false)
@@ -750,7 +677,7 @@ const MainContent = ({
                         }}
                         />
                     )}
-                    </IconButton> later*/} 
+                    </IconButton> later*/}
                         {/* <IconButton
                             size="small"
                             onClick={toggleLayoutIcons}
@@ -783,7 +710,7 @@ const MainContent = ({
                     height: '100%',
                     textAlign: 'center',
                     fontSize: '0.9375vw',
-                    ml: '0.104vw', 
+                    ml: '0.104vw',
                     mr: '0.104vw',
                     }}
                 >
@@ -812,7 +739,7 @@ const MainContent = ({
                         }}
                     >
                         {messages.map((msg, index) => {
-                            const isPagedAI = msg.type === 'ai' && Array.isArray(msg.pages) && msg.pages.length > 1 
+                            const isPagedAI = msg.type === 'ai' && Array.isArray(msg.pages) && msg.pages.length > 1
                             const content = isPagedAI
                                 ? msg.pages[msg.currentPage]       // only show the current page
                                 : msg.content
@@ -850,14 +777,14 @@ const MainContent = ({
                                         sx={{
                                             background: msg.type === 'user'
                                             ? '#FFD95C'                                                   // user: yellow
-                                            : 'conic-gradient(from 180deg at 50% 50%, #FFD95C 0deg, #FF715E 360deg)',  
+                                            : 'conic-gradient(from 180deg at 50% 50%, #FFD95C 0deg, #FF715E 360deg)',
                                             width: '2.083vw',
                                             height: '2.083vw',
                                             mt: 0.5,
                                             flexShrink: 0,
                                         }}
                                         >
-                                        {msg.type === 'user' 
+                                        {msg.type === 'user'
                                             ? <Person sx={{ color: '#081A33', fontSize: '1.041vw' }} />       // user icon
                                             : <></>      // AI icon
                                         }
@@ -1059,7 +986,7 @@ const MainContent = ({
                                                                 {...props}
                                                             />
                                                         ),
-                                                    
+
                                                     }}
                                                     children={String(formatResponse(content))}
                                                 >
@@ -1112,7 +1039,7 @@ const MainContent = ({
                                                         </Button>
                                                     </Box>
                                                 )}
-                                                    {msg.type === 'ai' && ( 
+                                                    {msg.type === 'ai' && (
                                                         ((Array.isArray(msg.pages) && msg.pages.length > 0) || (msg.content && msg.content.answers)) && (
                                                         <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                                                         {/* Left: Flag & Volume */}
@@ -1130,24 +1057,34 @@ const MainContent = ({
                                                                 >
                                                                     <ContentCopy sx={{ fontSize: '0.833vw' }} />
                                                                 </IconButton>
-                                                            </Tooltip> 
+                                                            </Tooltip>
                                                             <Tooltip title="Share" arrow>
                                                                 <IconButton size="small" sx={{ p: '2px', color: '#003366' }}>
                                                                     <IosShare sx={{ fontSize: '0.833vw'}} />
                                                                 </IconButton>
-                                                            </Tooltip> 
+                                                            </Tooltip>
                                                         </Box>
                                                         {/* Right: Source, Copy, Share, Download */}
                                                         <Box sx={{ display: 'flex', gap: 1 }}>
-                                                            <Tooltip title="Bookmark" arrow>
+                                                            <Tooltip title="Download PDF" arrow>
                                                                 <IconButton
                                                                     size="small"
+                                                                    onClick={() => {
+                                                                        const prev = messages[index - 2] || messages[index - 1]
+                                                                        const title = prev?.content || 'GAIL Response'
+                                                                        downloadAnswerAsPdf({
+                                                                            response: content,
+                                                                            formatResponse,
+                                                                            title,
+                                                                            filename: `${title || 'gail-answer'}.pdf`,
+                                                                        })
+                                                                    }}
                                                                     sx={{ p: '2px', color: '#003366' }}
                                                                 >
                                                                     <BookmarkBorderIcon sx={{ fontSize: '0.833vw' }} />
                                                                 </IconButton>
-                                                            </Tooltip> 
-                                                            <Tooltip title="Save" arrow>                                                   
+                                                            </Tooltip>
+                                                            <Tooltip title="Save" arrow>
                                                                 <IconButton
                                                                     size="small"
                                                                     onClick={() => {
@@ -1167,7 +1104,7 @@ const MainContent = ({
                                                                 >
                                                                     <Download sx={{ fontSize: '0.833vw' }} />
                                                             </IconButton>
-                                                            </Tooltip> 
+                                                            </Tooltip>
                                                             <Tooltip title={isSpeakingThisMessage ? 'Stop speaker' : 'Speaker'} arrow>
                                                                 <IconButton
                                                                     size="small"
@@ -1213,7 +1150,7 @@ const MainContent = ({
                                                         maxWidth: '7.812vw',
                                                         px: 1,
                                                         py: 1,
-                                                        '&:hover': {   
+                                                        '&:hover': {
                                                         backgroundColor: '#FFCB42',
                                                         },
                                                         }}
@@ -1365,7 +1302,7 @@ const MainContent = ({
                                     <SpeedIcon sx={{ fontSize: '0.9375vw' }}/>
                                 </IconButton>
                             </Tooltip>
-                            
+
                             {/* Similarity Score Box */}
                             <Box sx={{
                                 minWidth: '160px',
@@ -1379,17 +1316,17 @@ const MainContent = ({
                                 gap: '0.4167vw',
                                 alignItems: 'center',
                             }}>
-                                <Box 
+                                <Box
                                 sx={{
-                                    display: 'flex', 
-                                    justifyContent: 'space-between', 
-                                    gap: 1, 
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    gap: 1,
                                     width: '100%',
                                     alignItems: 'center',
                                 }}
                                 >
                                     <Typography sx={{ fontSize: '0.7rem', fontWeight: 500 }} variant="caption">Similarity Score</Typography>
-                                    <TextField type="number" value={cutoff.toFixed(2)} 
+                                    <TextField type="number" value={cutoff.toFixed(2)}
                                         onChange={(e) => {
                                         let value = parseFloat(e.target.value)
                                         if (!isNaN(value)) {
@@ -1398,10 +1335,10 @@ const MainContent = ({
                                         }
                                     }}
                                     size="small"
-                                    inputProps={{ 
-                                        step: 0.01, min: 0, max: 1, 
+                                    inputProps={{
+                                        step: 0.01, min: 0, max: 1,
                                         style: { padding: '2px 2px', width: '42px', fontSize: '0.7rem', textAlign: 'center' } }}
-                                    InputProps={{ 
+                                    InputProps={{
                                         sx: { fontSize: '0.7rem', height: '20px' } }}
                                     sx={{
                                         width: '44px',
@@ -1421,8 +1358,8 @@ const MainContent = ({
                                     }}
                                     />
                                 </Box>
-                                <Slider value={cutoff} min={0} max={1} step={0.01} 
-                                        // valueLabelDisplay="auto" 
+                                <Slider value={cutoff} min={0} max={1} step={0.01}
+                                        // valueLabelDisplay="auto"
                                         onChange={(_, v) => setCutoff(v)}
                                     sx={{
                                         width: '100%',
@@ -1451,7 +1388,7 @@ const MainContent = ({
                     borderRadius: '15px',
                     }}
                 >
-                    
+
                     <Box
                         sx={{
                             display: 'flex',
@@ -1491,7 +1428,7 @@ const MainContent = ({
 
                                 setShowFilterOptions(false);
                             }}>
-                            <Paper 
+                            <Paper
                             sx={{
                                 p: 2,
                                 display: 'flex',
@@ -1516,15 +1453,15 @@ const MainContent = ({
                                         <Box sx={{display: 'flex', gap: 1}}>
                                             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
                                                 <Typography variant="caption" sx={{ fontSize: '0.4167vw', ml: 0.5 }}>From</Typography>
-                                                <Box sx={{ display: 'flex', gap: 0.5, backgroundColor: '#fff', 
+                                                <Box sx={{ display: 'flex', gap: 0.5, backgroundColor: '#fff',
                                                 borderRadius: 1, px: 0.5, height: '2.59vh', alignItems: 'center' }}>
                                                     {/* Day */}
-                                                    <Select value={fromDay} 
-                                                    onChange={(e) => setFromDay(e.target.value)} 
+                                                    <Select value={fromDay}
+                                                    onChange={(e) => setFromDay(e.target.value)}
                                                     size="small" IconComponent={() => null}
-                                                        MenuProps={{ 
-                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
-                                                            PaperProps: { 
+                                                        MenuProps={{
+                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
+                                                            PaperProps: {
                                                                 sx:{
                                                                     mt: -1.5,
                                                                     maxHeight: 100,
@@ -1546,12 +1483,12 @@ const MainContent = ({
                                                         ))}
                                                     </Select>
                                                     {/* Month */}
-                                                    <Select value={fromMonth} 
-                                                    onChange={(e) => setFromMonth(e.target.value)} 
+                                                    <Select value={fromMonth}
+                                                    onChange={(e) => setFromMonth(e.target.value)}
                                                     size="small" IconComponent={() => null}
-                                                        MenuProps={{ 
-                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
-                                                            PaperProps: { 
+                                                        MenuProps={{
+                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
+                                                            PaperProps: {
                                                                 sx:{
                                                                     mt: -1.5,
                                                                     maxHeight: 100,
@@ -1573,12 +1510,12 @@ const MainContent = ({
                                                         ))}
                                                     </Select>
                                                     {/* Year */}
-                                                    <Select value={fromYear} 
-                                                    onChange={(e) => setFromYear(e.target.value)} 
+                                                    <Select value={fromYear}
+                                                    onChange={(e) => setFromYear(e.target.value)}
                                                     size="small" IconComponent={() => null}
-                                                        MenuProps={{ 
-                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
-                                                            PaperProps: { 
+                                                        MenuProps={{
+                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
+                                                            PaperProps: {
                                                                 sx:{
                                                                     mt: -1.5,
                                                                     maxHeight: 100,
@@ -1606,15 +1543,15 @@ const MainContent = ({
 
                                             <Box sx={{display: 'flex', flexDirection:'column',gap: 0.5}}>
                                                 <Typography variant='caption' sx={{ fontSize: '0.4167vw', ml: 0.5 }}>To</Typography>
-                                                <Box sx={{ display: 'flex', gap: 0.5, backgroundColor: '#fff', 
+                                                <Box sx={{ display: 'flex', gap: 0.5, backgroundColor: '#fff',
                                                 borderRadius: 1, px: 0.5, height: '2.59vh', alignItems: 'center' }}>
                                                     {/* Day */}
-                                                    <Select value={toDay} 
-                                                    onChange={(e) => setToDay(e.target.value)} 
+                                                    <Select value={toDay}
+                                                    onChange={(e) => setToDay(e.target.value)}
                                                     size="small" IconComponent={() => null}
-                                                        MenuProps={{ 
-                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
-                                                            PaperProps: { 
+                                                        MenuProps={{
+                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
+                                                            PaperProps: {
                                                                 sx:{
                                                                     mt: -1.5,
                                                                     maxHeight: 100,
@@ -1636,12 +1573,12 @@ const MainContent = ({
                                                         ))}
                                                     </Select>
                                                     {/* Month */}
-                                                    <Select value={toMonth} 
-                                                    onChange={(e) => setToMonth(e.target.value)} 
+                                                    <Select value={toMonth}
+                                                    onChange={(e) => setToMonth(e.target.value)}
                                                     size="small" IconComponent={() => null}
-                                                        MenuProps={{ 
-                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
-                                                            PaperProps: { 
+                                                        MenuProps={{
+                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
+                                                            PaperProps: {
                                                                 sx:{
                                                                     mt: -1.5,
                                                                     maxHeight: 100,
@@ -1664,11 +1601,11 @@ const MainContent = ({
                                                     {/* Year */}
                                                     <Select
                                                     value={toYear}
-                                                    onChange={(e) => setToYear(e.target.value)} 
+                                                    onChange={(e) => setToYear(e.target.value)}
                                                     size="small" IconComponent={() => null}
-                                                        MenuProps={{ 
-                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'}, 
-                                                            PaperProps: { 
+                                                        MenuProps={{
+                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
+                                                            PaperProps: {
                                                                 sx:{
                                                                     mt: -1.5,
                                                                     maxHeight: 100,
@@ -1691,7 +1628,7 @@ const MainContent = ({
                                             </Box>
                                         </Box>
                                     {/* </Box> */}
-                                    
+
                                     {/* Calendar Icon */}
                                      {/* <Tooltip title="Date Filter" placement="right" arrow>
                                     <IconButton
@@ -1710,12 +1647,12 @@ const MainContent = ({
                                 {/* </Box> */}
 
                                 {/* Bottom Row: Similarity */}
-                                
+
 
                             </Paper>
                             </ClickAwayListener>
                     </Popper>
-                    
+
                     {/* Wrapper for Input + Below Buttons */}
                     <Box
                         sx={{
@@ -1740,7 +1677,7 @@ const MainContent = ({
                                             bgcolor: '#FFCB42',
                                         },
                                     }}
-                                    onClick={toggleMic} 
+                                    onClick={toggleMic}
                                 >
                                     {isRecording
                                 ? <StopCircleOutlined  sx={{ fontSize: '0.9375vw' }} />
@@ -1772,11 +1709,11 @@ const MainContent = ({
                                 sx={{
                                     '& .MuiOutlinedInput-root': {
                                             borderRadius: '8px',
-                                            
+
                                             color:'#878787',
                                             backgroundColor: '#FFD95C1A',
                                             padding: 0,
-                                        
+
                                         '& fieldset': {
                                             borderColor: '#51515133',
                                         },
@@ -1809,7 +1746,7 @@ const MainContent = ({
                                     },
                                 }}
                             />
-                            
+
                             <Tooltip title="Date Filter" placement="top" arrow>
                                 <IconButton
                                     ref={filterButtonRef}
@@ -1818,8 +1755,8 @@ const MainContent = ({
                                         width: '1.875vw',
                                         height: '1.875vw',
                                         borderRadius: '8px',
-                                        color: '#FFD95C',  
-                                        boxShadow: '2px 2px 8px #9A9A9A40',                                  
+                                        color: '#FFD95C',
+                                        boxShadow: '2px 2px 8px #9A9A9A40',
                                         bgcolor: '#fff',
                                         '&:hover': {
                                             bgcolor: '#ddd',
@@ -1879,7 +1816,7 @@ const MainContent = ({
                             }}
                         >
                             <Box sx={{ display: 'flex', gap: 1 }}>
-                                
+
                             <IconButton
                                 sx={{
                                 bgcolor: '#FFD95C',
