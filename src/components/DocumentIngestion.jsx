@@ -58,7 +58,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
     const [documentList, setDocumentList] = useState({})
     const categoryOptions = ['All', 'Lok Sabha', 'Rajya Sabha', 'COPU', 'Standing Committee']
     const [selectedCategory, setSelectedCategory] = useState('All')
-    const [uploadSource,   setUploadSource]   = useState('Lok Sabha')
+    const [uploadSource,   setUploadSource]   = useState('lok_sabha')
+    const [selectedFiles, setSelectedFiles] = useState([])
     const fileInputRef = useRef(null)
     const [openDeleteDialog, setOpenDeleteDialog]     = useState(false);
     const [dialogDocName,    setDialogDocName]        = useState(null);
@@ -121,16 +122,37 @@ const DocumentIngestion = ({ open, onToggle }) => {
         collectStats();
     }, [])
 
-    const handleUploadFiles = async (e) => {
-        const files = Array.from(e.target.files)
+    const handleSelectFiles = (e) => {
+        const files = Array.from(e.target.files || [])
         const tooBig = files.filter(f => f.size > 10 * 1024 * 1024)
         if (tooBig.length) {
-            alert(`These file(s) exceed 10 MB and won’t be uploaded:\n${tooBig.map(f=>f.name).join('\n')}`)
-            e.target.value = null
+            alert(`These file(s) exceed 10 MB and won't be added:\n${tooBig.map(f=>f.name).join('\n')}`)
+        }
+
+        const validFiles = files.filter(f => f.size <= 10 * 1024 * 1024)
+        if (validFiles.length) {
+            setSelectedFiles(prev => {
+                const existing = new Set(prev.map(file => `${file.name}-${file.size}-${file.lastModified}`))
+                const nextFiles = validFiles.filter(file => !existing.has(`${file.name}-${file.size}-${file.lastModified}`))
+                return [...prev, ...nextFiles]
+            })
+        }
+
+        e.target.value = null
+    }
+
+    const handleRemoveFile = (indexToRemove) => {
+        setSelectedFiles(prev => prev.filter((_, index) => index !== indexToRemove))
+    }
+
+    const handleUploadFiles = async (filesToUpload) => {
+        if (!filesToUpload.length) {
+            alert('Please select at least one file to upload.')
             return
         }
+
         const formData = new FormData()
-        files.forEach(f => formData.append('files', f))
+        filesToUpload.forEach(f => formData.append('files', f))
         formData.append('source', uploadSource)
 
         const startMs = Date.now();
@@ -141,22 +163,30 @@ const DocumentIngestion = ({ open, onToggle }) => {
 
             await axios.post(
                 `${import.meta.env.VITE_CHAT_API_URL}/upload-docs`,
-                formData,
-                { headers: { 'Content-Type': 'multipart/form-data' } }
+                formData
             )
 
             const elapsed = Math.max(1, (Date.now() - startMs) / 1000);
             setUploadDuration(elapsed);
 
             await fetchDocuments()
+            setSelectedFiles([])
             setUploadStatus('success')
             setTimeout(() => setUploadSnackOpen(false), 4000)
         } catch (err) {
-            console.error('Error uploading files', err)
+            console.error('Error uploading files', {
+                message: err.message,
+                status: err.response?.status,
+                data: err.response?.data,
+                files: filesToUpload.map(file => ({
+                    name: file.name,
+                    size: file.size,
+                    type: file.type,
+                })),
+                source: uploadSource,
+            })
             setUploadStatus('error')
             setTimeout(() => setUploadSnackOpen(false), 4000)
-        } finally {
-        e.target.value = null
         }
     }
 
@@ -252,7 +282,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 0.5 }}>
                         <Typography variant="subtitle2" sx={{ fontWeight: 600, fontSize: '0.7292vw' }}>
-                            Upload a file
+                            Upload files
                         </Typography>
                         <InsertDriveFileIcon sx={{ color: '#081A33', fontWeight: 600, fontSize: '0.833vw'  }} />
                     </Box>
@@ -260,7 +290,6 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     {uploadSnackOpen && (
                         <Backdrop
                         open
-                        container={() => uploadBoxRef.current}
                         sx={{
                             position: 'absolute',
                             top: 0, left: 0,
@@ -274,7 +303,6 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     {/* upload notification */}
                     <Snackbar
                     open={uploadSnackOpen}
-                    container={() => uploadBoxRef.current}
                     anchorOrigin={{ vertical: 'center', horizontal: 'center' }}
                     TransitionComponent={Fade}
                     key={uploadProgressKey}
@@ -473,14 +501,14 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         multiple
                         hidden
                         ref={fileInputRef}
-                        onChange={handleUploadFiles}
+                        onChange={handleSelectFiles}
                         />
 
                         <CloudUpload sx={{ fontSize: '2.0833vw', color: '#081A33' }} /> 
                         
                         <Typography variant="caption" display="block" color="#515151"
                         sx={{ fontWeight: 500, fontSize: '0.625vw', mt: -1}}>
-                            Choose a file
+                            Choose files
                         </Typography>
                         <Typography variant="caption" display="block" color="#515151"
                         sx={{ fontWeight: 500, fontSize: '0.625vw', mt: -1}}>
@@ -497,23 +525,99 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             </Typography>
                         )}
                         
-                        <Button
-                            variant="contained"
-                            onClick={() => fileInputRef.current.click()}
-                            sx={{
-                            borderRadius: 2,
-                            bgcolor: '#FFD95C',
-                            color: '#515151',
-                            textTransform: 'none',
-                            px: 3,
-                            py: 0.5,
-                            fontWeight: 500,
-                            fontSize: '0.7292vw',
-                            mb:1,
-                            }}
-                        >
-                            Browse File
-                        </Button>
+                        {selectedFiles.length === 0 ? (
+                            <Button
+                                variant="contained"
+                                onClick={() => fileInputRef.current.click()}
+                                sx={{
+                                borderRadius: 2,
+                                bgcolor: '#FFD95C',
+                                color: '#515151',
+                                textTransform: 'none',
+                                px: 3,
+                                py: 0.5,
+                                fontWeight: 500,
+                                fontSize: '0.7292vw',
+                                mb:1,
+                                }}
+                            >
+                                Browse File
+                            </Button>
+                        ) : (
+                            <Box sx={{display: 'flex', flexDirection: 'column', gap: '0.4167vw', width: '90%'}}>
+                                <Button
+                                    variant="contained"
+                                    onClick={() => fileInputRef.current.click()}
+                                    sx={{
+                                    borderRadius: 2,
+                                    bgcolor: '#FFD95C',
+                                    color: '#515151',
+                                    textTransform: 'none',
+                                    px: 3,
+                                    py: 0.5,
+                                    fontWeight: 500,
+                                    fontSize: '0.7292vw',
+                                    mb:1,
+                                    alignSelf: 'center',
+                                    }}
+                                >
+                                    Browse File
+                                </Button>
+                                {selectedFiles.map((file, index) => (
+                                    <Box
+                                        key={`${file.name}-${file.size}-${file.lastModified}`}
+                                        sx={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'space-between',
+                                        width: '100%',
+                                        mt: 0.5
+                                        }}
+                                    >
+                                        <Typography
+                                            variant="caption"
+                                            sx={{
+                                                fontSize: '0.7292vw',
+                                                fontWeight: 600,
+                                                minWidth: 0,
+                                                overflow: 'hidden',
+                                                textOverflow: 'ellipsis',
+                                                whiteSpace: 'nowrap',
+                                                textAlign: 'left',
+                                            }}
+                                        >
+                                            {file.name}
+                                        </Typography>
+                                        <IconButton
+                                            size="small"
+                                            onClick={() => handleRemoveFile(index)}
+                                            sx={{padding: '2px', color: '#081A33', flexShrink: 0}}
+                                        >
+                                            <CloseIcon sx={{fontSize: '0.7292vw'}} />
+                                        </IconButton>
+                                    </Box>
+                                ))}
+                                <Button
+                                    variant="contained"
+                                    disabled={uploadStatus === 'loading'}
+                                    onClick={() => handleUploadFiles(selectedFiles)}
+                                    sx={{
+                                    borderRadius: 2,
+                                    bgcolor: '#FFD95C',
+                                    color: '#515151',
+                                    textTransform: 'none',
+                                    fontWeight: 500,
+                                    fontSize: '0.7292vw',
+                                    '&.Mui-disabled': {
+                                        bgcolor: '#E0E0E0',
+                                        color: '#8A8A8A',
+                                    },
+                                    }}
+                                >
+                                    Upload
+                                </Button>
+                            </Box>
+                        )}
                     </Box>
                 </Box> 
                 {stats && (
