@@ -51,6 +51,50 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
         setMenuSessionId(null);
     };
 
+    const menuPaperSx = {
+        mt: '0.6vh',
+        py: '0.45vh',
+        minWidth: '10vw',
+        borderRadius: '0.8vw',
+        border: '0.05vw solid rgba(255, 255, 255, 0.14)',
+        background: 'linear-gradient(180deg, #06203C 0%, #0A3158 100%)',
+        boxShadow: '0 1vh 2.4vh rgba(18, 18, 18, 0.28)',
+        overflow: 'hidden',
+        '& .MuiList-root': {
+            py: '0.35vh',
+        },
+    }
+
+    const menuItemSx = {
+        minHeight: '3.8vh',
+        px: '0.9vw',
+        py: '0.7vh',
+        gap: '0.65vw',
+        color: '#FFFFFF',
+        fontSize: '0.73vw',
+        fontWeight: 500,
+        lineHeight: 1.2,
+        justifyContent: 'flex-start',
+        '& .MuiSvgIcon-root': {
+            fontSize: '0.95vw',
+            color: '#FFFFFF',
+            flexShrink: 0,
+        },
+        '&:hover': {
+            bgcolor: 'rgba(255, 217, 92, 0.18)',
+        },
+        '&.Mui-focusVisible': {
+            bgcolor: 'rgba(255, 217, 92, 0.18)',
+        },
+        '&.Mui-disabled': {
+            color: 'rgba(255, 255, 255, 0.42)',
+            opacity: 1,
+            '& .MuiSvgIcon-root': {
+                color: 'rgba(255, 255, 255, 0.42)',
+            },
+        },
+    }
+
     const content = (
         <Box
         sx={{
@@ -90,7 +134,8 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                         borderRadius: 1,
                         mb: 1,
                         px: embedded ? 1 : 2,
-                        py: embedded ? 0 : 1,
+                        py: embedded ? 0.35 : 1,
+                        minHeight: embedded ? '2rem' : '2.5rem',
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
@@ -105,30 +150,49 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                 >
                 <ListItemText
                     primary={session.name}
-                        primaryTypographyProps={{
-                    fontWeight: isActive ? 600 : 400,
-                    fontSize: '0.8333vw',
-                    color: isActive
-                        ? (session.name === 'Session 1' ? '#fff' : '#fff')
-                        : '#fff',
+                    sx={{
+                        minWidth: 0,
+                        mr: 0.5,
+                    }}
+                    primaryTypographyProps={{
+                        noWrap: true,
+                        fontWeight: isActive ? 600 : 400,
+                        fontSize: 'clamp(0.75rem, 0.8333vw, 0.9rem)',
+                        lineHeight: 1.3,
+                        color: '#fff',
                     }}
                 />
                 <IconButton size="small" onClick={e => handleMenuClick(e, session.id)} 
-                    sx={{ color: isActive ? '#fff' : '#fff' }}>
-                    <MoreVert sx={{fontSize: '0.8333vw'}}/>
+                    sx={{
+                        color: '#fff',
+                        width: '1.7vw',
+                        height: '1.7vw',
+                        flexShrink: 0,
+                        '&:hover': {
+                            bgcolor: '#FFD95C26',
+                        },
+                    }}>
+                    <MoreVert sx={{fontSize: '0.95vw'}}/>
                 </IconButton>
                 <Menu
                     anchorEl={anchorEl}
                     open={Boolean(anchorEl) && menuSessionId === session.id}
                     onClose={handleMenuClose}
-                    PaperProps={{ sx: { bgcolor: '#fff', borderRadius: 1, boxShadow: '0px 4px 8px rgba(18,18,18,0.25)' } }}
+                    anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+                    transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+                    PaperProps={{
+                        sx: menuPaperSx
+                    }}
                     >
-                    <MenuItem onClick={() => {
-                        setDialogSessionId(session.id);
-                        setOpenResetDialog(true);
-                        handleMenuClose();
-                    }}>
-                        <History sx={{ fontSize: 20, mr: 1 }} />
+                    <MenuItem 
+                        onClick={() => {
+                            setDialogSessionId(session.id);
+                            setOpenResetDialog(true);
+                            handleMenuClose();
+                        }}
+                        sx={menuItemSx}
+                    >
+                        <History />
                         Reset
                     </MenuItem>
                     <MenuItem
@@ -137,8 +201,9 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                         alert('Export clicked!');
                         handleMenuClose();
                         }}
+                        sx={menuItemSx}
                     >
-                        <IosShare sx={{ fontSize: 20, mr: 1 }} />
+                        <IosShare />
                         Export
                     </MenuItem>
                     <MenuItem onClick={() => {
@@ -146,18 +211,29 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                         setRenameValue(session.name);
                         setOpenRenameDialog(true);
                         handleMenuClose();
-                    }}>
-                        <Edit sx={{ fontSize: 20, mr: 1 }} />
+                    }}
+                        sx={menuItemSx}>
+                        <Edit />
                         Rename
                     </MenuItem>
                     <MenuItem 
-                        sx={{color: 'red'}}
+                        sx={{
+                            ...menuItemSx,
+                            color: '#FF9C9C',
+                            '& .MuiSvgIcon-root': {
+                                ...menuItemSx['& .MuiSvgIcon-root'],
+                                color: '#FF9C9C',
+                            },
+                            '&:hover': {
+                                bgcolor: 'rgba(217, 48, 37, 0.18)',
+                            },
+                        }}
                         onClick={() => {
                             setDialogSessionId(session.id);
                             setOpenDeleteDialog(true);
                             handleMenuClose();
                         }}>
-                        <Delete sx={{ fontSize: 20, mr: 1}} />
+                        <Delete />
                         Delete
                     </MenuItem>
                     </Menu>
@@ -192,7 +268,6 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                 display: 'flex',
                 flexDirection: 'row',
                 alignItems: 'center',
-                gap: 1,
                 textAlign: 'center',
                 justifyContent: 'center',
                 gap: 2,
@@ -218,13 +293,17 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                 flexDirection: 'row',
                 alignItems: 'center',
                 textAlign: 'center',
-                justifyContent: 'center',
+                justifyContent: 'center'
                 }}>
                 <Button 
                 sx={{
                     color: '#687382',
-                    width: 200,
+                    border: '1px solid #0088d7',
+                    width: 120,
                     borderRadius: 999,
+                    '&:hover': {
+                        backgroundColor: '#c8e4f45a',
+                    }
                 }}
                 onClick={() => setOpenResetDialog(false)}>Cancel</Button>
                 <Button
@@ -232,7 +311,7 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                 sx={{
                     backgroundColor: '#0088d7',
                     py: 1,
-                    width: 200,
+                    width: 120,
                     borderRadius: 999,
                     color: '#fff',
                     '&:hover': {
@@ -272,7 +351,6 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                 display: 'flex',
                 flexDirection: 'row',
                 alignItems: 'center',
-                gap: 1,
                 textAlign: 'center',
                 justifyContent: 'center',
                 gap: 2,
@@ -298,13 +376,17 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                 flexDirection: 'row',
                 alignItems: 'center',
                 textAlign: 'center',
-                justifyContent: 'center',
+                justifyContent: 'center'
                 }}>
                 <Button 
                     sx={{
                     color: '#687382',
-                    width: 200,
+                    border: '1px solid #0088d7',
+                    width: 120,
                     borderRadius: 999,
+                    '&:hover': {
+                        backgroundColor: '#c8e4f45a',
+                    }
                     }}
                     onClick={() => setOpenDeleteDialog(false)}>Cancel</Button>
                 <Button
@@ -312,11 +394,11 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                 sx={{
                     backgroundColor: '#0088d7',
                     py: 1,
-                    width: 200,
+                    width: 120,
                     borderRadius: 999,
                     color: '#fff',
                     '&:hover': {
-                    backgroundColor: '#0072b1',
+                        backgroundColor: '#0072b1',
                     }
                 }}
                 onClick={() => {
@@ -352,7 +434,6 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                 display: 'flex',
                 flexDirection: 'row',
                 alignItems: 'center',
-                gap: 1,
                 textAlign: 'center',
                 justifyContent: 'center',
                 gap: 2,
@@ -388,13 +469,17 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                 flexDirection: 'row',
                 alignItems: 'center',
                 textAlign: 'center',
-                justifyContent: 'center',
+                justifyContent: 'center'
                 }}>
                 <Button 
                 sx={{
                     color: '#687382',
-                    width: 200,
+                    border: '1px solid #0088d7',
+                    width: 120,
                     borderRadius: 999,
+                    '&:hover': {
+                        backgroundColor: '#c8e4f45a',
+                    }
                 }}
                 onClick={() => setOpenRenameDialog(false)}>Cancel</Button>
                 <Button
@@ -403,7 +488,7 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
                     backgroundColor: '#0088d7',
                     color: '#fff',
                     py: 1,
-                    width: 200,
+                    width: 120,
                     borderRadius: 999,
                     '&:hover': {
                     backgroundColor: '#0072b1',

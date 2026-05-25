@@ -580,7 +580,6 @@ const MainContent = ({
                             color: '#888',
                             },
                             textAlign: 'center',
-                            flex: 1,
                             display: 'none'
                         }}
                         InputProps={{

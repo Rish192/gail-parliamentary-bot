@@ -477,7 +477,6 @@ const SavedNotes = ({
                                 display: 'flex',
                                 flexDirection: 'row',
                                 alignItems: 'center',
-                                gap: 1,
                                 textAlign: 'center',
                                 justifyContent: 'center',
                                 gap: 2,

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 export const defaultTtsOptions = {
     lang: 'en-GB',
-    rate: 1,
+    rate: 0.7,
     pitch: 1.2,
     volume: 1,
     voiceName: 'Microsoft Zira - English (United States)',
