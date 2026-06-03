@@ -59,13 +59,14 @@ const DocumentIngestion = ({ open, onToggle }) => {
     //const categoryOptions = ['All', 'Lok Sabha', 'Rajya Sabha', 'COPU', 'Standing Committee']
     const [categoryOptions, setCategoryOptions] = useState(['All', 'Lok Sabha', 'Rajya Sabha', 'COPU', 'Standing Committee', 'Reference Documents'])
     const [selectedCategory, setSelectedCategory] = useState('All')
-    const [uploadSource,   setUploadSource]   = useState('lok sabha')
+    const [uploadSource,   setUploadSource]   = useState('lok_sabha')
     const [selectedFiles, setSelectedFiles] = useState([])
     const fileInputRef = useRef(null)
     const [openInputDialog, setOpenInputDialog] = useState(false);
     const [newCategoryName, setNewCategoryName] = useState('');
     const [openDeleteDialog, setOpenDeleteDialog]     = useState(false);
     const [dialogDocName,    setDialogDocName]        = useState(null);
+    const [rawDocuments, setRawDocuments] = useState([]);
 
     const [uploadSnackOpen,  setUploadSnackOpen]      = useState(false);
     const [uploadStatus, setUploadStatus] = useState('idle')
@@ -131,9 +132,17 @@ const DocumentIngestion = ({ open, onToggle }) => {
                 `${import.meta.env.VITE_CHAT_API_URL}/list-documents`
             )
             setDocumentList(data.document_list || {})
+            setRawDocuments(data.documents || [])
         } catch (err) {
             console.error('Error loading documents', err)
         }
+    }
+
+    const getDocDate = (docName) => {
+        const docMeta = rawDocuments.find(d => d.document_name === docName);
+        if (!docMeta || !docMeta.uploaded_at) return '';
+
+        return docMeta.uploaded_at.split(' ')[0];
     }
 
     const collectStats = async () => {
@@ -919,158 +928,175 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         scrollbarWidth: 'thin',
                         scrollbarColor: '#0088d7 transparent'
                     }}>
-                    
-                    {/* determine which docs to show */}
-                    {(() => {
-                        // flatten all docs if 'All', else pick selected category
-                        const key = selectedCategory === 'All'
-                        ? null
-                        : selectedCategory.toLowerCase()
-                        let docs = []
-                        if (key) {
-                        docs = documentList[key] || []
-                        } else {
-                        docs = Object.values(documentList).flat()
-                        }
-                        // filter by search
-                        return (
-                        <List sx={{ px: 0, mb: 1 }}>
-                            {docs
-                            .filter(name =>
-                                name.toLowerCase().includes(searchTerm.toLowerCase())
-                            )
-                            .map(name => (
-                                <ListItem
-                                key={name}
-                                disableGutters
-                                sx={{
-                                    bgcolor: '#A9C7FF0D',
-                                    borderRadius: 2,
-                                    mb: '0.2083vw',
-                                    px: 2,
-                                    py: 0.5,
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                    border: '0.5px solid #00000033',
-                                }}
-                                >
-                                    <Typography
+                        {/* determine which docs to show */}
+                        {(() => {
+                            // flatten all docs if 'All', else pick selected category
+                            const key = selectedCategory === 'All'
+                            ? null
+                            : selectedCategory.toLowerCase()
+                            let docs = []
+                            if (key) {
+                                docs = documentList[key] || []
+                            } else {
+                                docs = Object.values(documentList).flat()
+                            }
+                            // filter by search
+                            return (
+                                <List sx={{ px: 0, mb: 1 }}>
+                                    {docs
+                                    .filter(name =>
+                                        name.toLowerCase().includes(searchTerm.toLowerCase())
+                                    )
+                                    .map(name => (
+                                        <ListItem
+                                        key={name}
+                                        disableGutters
                                         sx={{
-                                        fontWeight: 600,
-                                        color: '#515151',
-                                        whiteSpace: 'nowrap',
-                                        overflow: 'hidden',
-                                        textOverflow: 'ellipsis',
-                                        fontSize: '0.8333vw'
+                                            bgcolor: '#A9C7FF0D',
+                                            borderRadius: 2,
+                                            mb: '0.2083vw',
+                                            px: 2,
+                                            py: 0.5,
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'space-between',
+                                            border: '0.5px solid #00000033',
                                         }}
-                                    >
-                                        {isWide
-                                        ? name
-                                        : (() => {
-                                            const dotIdx = name.lastIndexOf('.');
-                                            const ext    = dotIdx >= 0 ? name.slice(dotIdx) : '';
-                                            const base   = dotIdx >= 0 ? name.slice(0, dotIdx) : name;
-                                            return base.length > 20
-                                            ? `${base.slice(0,20)}...${ext}`
-                                            : name;
-                                        })()
-                                    }
-                                    </Typography>
-                                    {/* --- Delete Confirmation Dialog --- */}
-                                    <Dialog
-                                        open={openDeleteDialog}
-                                        onClose={() => setOpenDeleteDialog(false)}
-                                        container={() => panelRef.current}
-                                        disablePortal
-                                        BackdropProps={{ sx: { backgroundColor: 'rgba(255, 255, 255, 0)' , backdropFilter: 'blur(1px)',
-                                            position: 'absolute',
-                                            inset: 0,
-                                        } }}
-                                        PaperProps={{
-                                            sx: {
-                                                borderRadius: 2,
-                                                width: '80%',
-                                                maxWidth: 400,
-                                                px: 1,
-                                                bgcolor: '#F5F7FA',        // or whatever light grey
-                                                boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
-                                            }
-                                        }}  
                                         >
-                                        <DialogTitle
-                                        sx={{
-                                            display: 'flex',
-                                            flexDirection: 'row',
-                                            alignItems: 'center',
-                                            textAlign: 'center',
-                                            justifyContent: 'center',
-                                            pb: 0.5,
-                                            color: '#687382',
-                                        }}>
-                                            <Delete/> Delete Document?</DialogTitle>
-                                        <DialogContent
-                                        sx={{
-                                            display: 'flex',
-                                            flexDirection: 'row',
-                                            alignItems: 'center',
-                                            textAlign: 'center',
-                                            justifyContent: 'center',
-                                            color: '#687382',
-                                            }}>
-                                            <Typography>Are you sure you want to delete this document?</Typography>
-                                        </DialogContent>
-                                        <DialogActions
-                                        sx={{
-                                            display: 'flex',
-                                            flexDirection: 'row',
-                                            alignItems: 'center',
-                                            textAlign: 'center',
-                                            justifyContent: 'center',
-                                            mt:-2,
-                                            mb:1,
-                                            }}>
-                                            <Button 
-                                                sx={{
-                                                color: '#687382',
-                                                width: 200,
-                                                borderRadius: 999,
-                                                }}
-                                                onClick={() => setOpenDeleteDialog(false)}>Cancel</Button>
-                                            <Button
-                                            variant="contained"
-                                            sx={{
-                                                backgroundColor: '#0088d7',
-                                                py: 1,
-                                                width: 200,
-                                                borderRadius: 999,
-                                                color: '#fff',
-                                                '&:hover': {
-                                                backgroundColor: '#0072b1',
-                                                }
-                                            }}
-                                            onClick={confirmDeleteDoc}
+                                            <Box sx={{ display: 'flex', flexDirection: 'column', minWidth: 0, flexGrow: 1}}>
+                                                <Typography
+                                                    sx={{
+                                                    fontWeight: 600,
+                                                    color: '#515151',
+                                                    whiteSpace: 'nowrap',
+                                                    overflow: 'hidden',
+                                                    textOverflow: 'ellipsis',
+                                                    fontSize: '0.8333vw'
+                                                    }}
+                                                >
+                                                    {isWide
+                                                        ? name
+                                                        : (() => {
+                                                            const dotIdx = name.lastIndexOf('.');
+                                                            const ext    = dotIdx >= 0 ? name.slice(dotIdx) : '';
+                                                            const base   = dotIdx >= 0 ? name.slice(0, dotIdx) : name;
+                                                            return base.length > 20
+                                                            ? `${base.slice(0,20)}...${ext}`
+                                                            : name;
+                                                        })()
+                                                    }
+                                                </Typography>
+                                                {getDocDate(name) && (
+                                                    <Typography
+                                                        variant="caption"
+                                                        sx={{
+                                                            color: '#8A99AD',
+                                                            fontSize: '0.625vw',
+                                                            fontWeight: 500,
+                                                        }}
+                                                    >
+                                                        Uploaded on: {getDocDate(name)}
+                                                    </Typography>
+                                                )}
+                                            </Box>
+                                            {/* --- Delete Confirmation Dialog --- */}
+                                            <Dialog
+                                                open={openDeleteDialog}
+                                                onClose={() => setOpenDeleteDialog(false)}
+                                                container={() => panelRef.current}
+                                                disablePortal
+                                                BackdropProps={{ sx: { backgroundColor: 'rgba(255, 255, 255, 0)' , backdropFilter: 'blur(1px)',
+                                                    position: 'absolute',
+                                                    inset: 0,
+                                                } }}
+                                                PaperProps={{
+                                                    sx: {
+                                                        borderRadius: 2,
+                                                        width: '80%',
+                                                        maxWidth: 400,
+                                                        px: 1,
+                                                        bgcolor: '#F5F7FA',        // or whatever light grey
+                                                        boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
+                                                    }
+                                                }}  
                                             >
-                                            Delete
-                                            </Button>
-                                        </DialogActions>
-                                    </Dialog>
-                                    <IconButton 
-                                    size="small"
-                                    onClick={e => {
-                                            e.stopPropagation();
-                                            setDialogDocName(name);
-                                            setOpenDeleteDialog(true);
-                                    }}>
-                                        <Tooltip title='Delete' placement='bottom' arrow>
-                                            <Delete sx={{ fontSize: '0.8333vw', color: '#f08a8a' }} />
-                                        </Tooltip>
-                                    </IconButton>
-                                </ListItem>
-                            ))}
-                        </List>
-                    )
-                    })()}
+                                                    <DialogTitle
+                                                    sx={{
+                                                        display: 'flex',
+                                                        flexDirection: 'row',
+                                                        alignItems: 'center',
+                                                        textAlign: 'center',
+                                                        justifyContent: 'center',
+                                                        pb: 0.5,
+                                                        color: '#687382',
+                                                    }}>
+                                                        <Delete/> Delete Document?
+                                                    </DialogTitle>
+                                                    <DialogContent
+                                                    sx={{
+                                                        display: 'flex',
+                                                        flexDirection: 'row',
+                                                        alignItems: 'center',
+                                                        textAlign: 'center',
+                                                        justifyContent: 'center',
+                                                        color: '#687382',
+                                                        }}>
+                                                        <Typography>Are you sure you want to delete this document?</Typography>
+                                                    </DialogContent>
+                                                    <DialogActions
+                                                    sx={{
+                                                        display: 'flex',
+                                                        flexDirection: 'row',
+                                                        alignItems: 'center',
+                                                        textAlign: 'center',
+                                                        justifyContent: 'center',
+                                                        mt:-2,
+                                                        mb:1,
+                                                    }}>
+                                                        <Button 
+                                                            sx={{
+                                                            color: '#687382',
+                                                            width: 200,
+                                                            borderRadius: 999,
+                                                            }}
+                                                            onClick={() => setOpenDeleteDialog(false)}
+                                                        >
+                                                            Cancel
+                                                        </Button>
+                                                        <Button
+                                                            variant="contained"
+                                                            sx={{
+                                                                backgroundColor: '#0088d7',
+                                                                py: 1,
+                                                                width: 200,
+                                                                borderRadius: 999,
+                                                                color: '#fff',
+                                                                '&:hover': {
+                                                                backgroundColor: '#0072b1',
+                                                                }
+                                                            }}
+                                                            onClick={confirmDeleteDoc}
+                                                        >
+                                                        Delete
+                                                        </Button>
+                                                    </DialogActions>
+                                            </Dialog>
+                                            <IconButton 
+                                            size="small"
+                                            onClick={e => {
+                                                    e.stopPropagation();
+                                                    setDialogDocName(name);
+                                                    setOpenDeleteDialog(true);
+                                            }}>
+                                                <Tooltip title='Delete' placement='bottom' arrow>
+                                                    <Delete sx={{ fontSize: '0.8333vw', color: '#f08a8a' }} />
+                                                </Tooltip>
+                                            </IconButton>
+                                        </ListItem>
+                                    ))}
+                                </List>
+                            )
+                        })()}
                     </Box>
                 </Box>
             </Paper>
