@@ -17,6 +17,7 @@ import {
     Accordion,
     AccordionSummary,
     AccordionDetails,
+    Menu,
     MenuItem,
     Tooltip,
     Dialog, DialogTitle, DialogContent, DialogActions,
@@ -43,6 +44,8 @@ import CloseIcon from '@mui/icons-material/Close'
 import FolderCopyIcon from '@mui/icons-material/FolderCopy';
 import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
 import NotificationsIcon from '@mui/icons-material/Notifications'
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth'
+import ClearIcon from '@mui/icons-material/Clear';
 
 const globalStyles = {
     '@keyframes toastProgress': {
@@ -74,6 +77,27 @@ const DocumentIngestion = ({ open, onToggle }) => {
     const [stats, setStats] = useState(null);
     const [uploadDuration, setUploadDuration] = useState(5);
 
+    const [selectedDate, setSelectedDate] = useState('');
+    const [tempDate, setTempDate] = useState(''); // Holds selection before Apply is clicked
+    const [calendarAnchor, setCalendarAnchor] = useState(null);
+
+    const handleOpenCalendar = (event) => {
+        setTempDate(selectedDate); // Initialize temp selection with current filter
+        setCalendarAnchor(event.currentTarget);
+    };
+
+    const handleCloseCalendar = () => setCalendarAnchor(null);
+
+    const handleApplyDate = () => {
+        setSelectedDate(tempDate); // Commit selection to real filter state
+        handleCloseCalendar();
+    };
+
+    const handleClearDate = () => {
+        setSelectedDate('');
+        setTempDate('');
+        handleCloseCalendar();
+    };
 
     const sentenceCase = str =>
     str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
@@ -841,261 +865,278 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         ))}
                     </Stack>
                 </Box>
-                
                 <Box
-                ref={panelRef}
-                sx={{
-                    px: 1.5,
-                    py: 0.5,
-                    ml:3, mr:3,
-                    mb:2,
-                    borderRadius: 2,
-                    flexGrow: 1,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    minHeight: 0, 
-                    border: '1px solid #008cff',
-                    transform: 'translateZ(0)',
-                    bgcolor: '#e9f5fc',
-                }}>
-                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1, }}>
+                    ref={panelRef}
+                    sx={{
+                        px: 1.5,
+                        py: 0.5,
+                        ml: 3, mr: 3,
+                        mb: 2,
+                        borderRadius: 2,
+                        flexGrow: 1,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        minHeight: 0,
+                        border: '1px solid #008cff',
+                        transform: 'translateZ(0)',
+                        bgcolor: '#e9f5fc',
+                    }}
+                >
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
                         <Typography variant="subtitle2" sx={{ fontWeight: 600, fontSize: '0.7292vw' }}>
                             Document Repository
                         </Typography>
                         <FolderCopyIcon sx={{ color: '#081A33', fontWeight: 600, fontSize: '0.833vw' }} />
                     </Box>
-                    <TextField
-                        fullWidth
-                        variant="outlined"
-                        placeholder="Search here..."
-                        size="small"
-                        value={searchTerm}
-                        onChange={e => setSearchTerm(e.target.value)}
-                        sx={{
-                                mb: 0.5,
-                            '& .MuiOutlinedInput-root': {
-                                bgcolor: '#0088D614',
-                                boxShadow: '0px 2px 8px #76767640',
-                                borderRadius: 2,
-                                color: '#BABABA',
-                                fontSize: '0.8333vw',
-                                fontWeight: 300,
-                                '& fieldset': {
-                                    borderColor: 'rgba(255, 255, 255, 0.2)', // Default border
-                                    },
-                                '&:hover fieldset': {
-                                    borderColor: 'rgba(255, 255, 255, 0.2)', //no border color change on hover
-                                },
-                                '&.Mui-focused fieldset': {
-                                    borderColor: '#515151', // When focused or selecred border change
-                                },
-                                '& .MuiOutlinedInput-input': {
-                                    py: 0.5,   // reduce vertical padding
+
+                    {/* Search & Calendar Row Container */}
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>
+                        <TextField
+                            fullWidth
+                            variant="outlined"
+                            placeholder="Search here..."
+                            size="small"
+                            value={searchTerm}
+                            onChange={e => setSearchTerm(e.target.value)}
+                            sx={{
+                                '& .MuiOutlinedInput-root': {
+                                    bgcolor: '#0088D614',
+                                    boxShadow: '0px 2px 8px #76767640',
+                                    borderRadius: 2,
+                                    color: '#BABABA',
+                                    fontSize: '0.8333vw',
+                                    fontWeight: 300,
+                                    '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.2)' },
+                                    '&:hover fieldset': { borderColor: 'rgba(255, 255, 255, 0.2)' },
+                                    '&.Mui-focused fieldset': { borderColor: '#515151' },
+                                    '& .MuiOutlinedInput-input': { py: 0.5 }
                                 }
-                            }
-                        }}
-                        InputProps={{
-                            startAdornment: (
-                                <InputAdornment position="start">
-                                    <SearchIcon sx={{ color: '#67676799', fontSize: '0.833vw' }} />
-                                </InputAdornment>
-                            ),
-                            endAdornment: (
-                                <InputAdornment position="end" sx={{display: 'none'}}>
-                                    <IconButton size="small">
-                                        <FilterIcon sx={{ color: '#676767' }}/>
-                                    </IconButton>
-                                </InputAdornment>
-                            )
-                        }}
-                    />
+                            }}
+                            InputProps={{
+                                startAdornment: (
+                                    <InputAdornment position="start">
+                                        <SearchIcon sx={{ color: '#67676799', fontSize: '0.833vw' }} />
+                                    </InputAdornment>
+                                ),
+                            }}
+                        />
+
+                        {/* Selected Date Tag Display (Left side of Calendar Icon) */}
+                        {selectedDate && (
+                            <Box 
+                                sx={{ 
+                                    display: 'flex', 
+                                    alignItems: 'center', 
+                                    gap: 0.5, 
+                                    bgcolor: '#0088d7', 
+                                    color: '#fff', 
+                                    px: 1, 
+                                    py: 0.5, 
+                                    borderRadius: 2,
+                                    boxShadow: '0px 2px 6px rgba(0, 136, 214, 0.3)',
+                                }}
+                            >
+                                <Typography sx={{ fontSize: '0.75vw', fontWeight: 500, whiteSpace: 'nowrap' }}>
+                                    {selectedDate.split('-').reverse().join('-')}
+                                </Typography>
+                                <IconButton 
+                                    size="small" 
+                                    onClick={handleClearDate}
+                                    sx={{ p: 0, color: '#fff', '&:hover': { color: '#f08a8a' } }}
+                                >
+                                    <ClearIcon sx={{ fontSize: '0.9vw' }} />
+                                </IconButton>
+                            </Box>
+                        )}
+
+                        {/* Calendar Action Button */}
+                        <IconButton
+                            size="small"
+                            onClick={handleOpenCalendar}
+                            sx={{
+                                bgcolor: selectedDate ? '#0088d7' : '#0088D614',
+                                color: selectedDate ? '#fff' : '#676767',
+                                borderRadius: 2,
+                                p: '6px',
+                                boxShadow: '0px 2px 8px #76767640',
+                                border: selectedDate ? '1px solid #008cff' : '1px solid rgba(255, 255, 255, 0.2)',
+                                '&:hover': {
+                                    bgcolor: selectedDate ? '#0072b1' : 'rgba(0, 136, 214, 0.15)',
+                                }
+                            }}
+                        >
+                            <CalendarMonthIcon sx={{ fontSize: '1vw' }} />
+                        </IconButton>
+
+                        {/* Dedicated Popover Dropdown for Date Selection */}
+                        <Menu
+                            anchorEl={calendarAnchor}
+                            open={Boolean(calendarAnchor)}
+                            onClose={handleCloseCalendar}
+                            anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+                            transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+                            PaperProps={{
+                                sx: {
+                                    p: 1,
+                                    mt: 0.5,
+                                    boxShadow: '0px 4px 20px rgba(0,0,0,0.15)',
+                                    borderRadius: 2,
+                                    bgcolor: '#fff',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: 1
+                                }
+                            }}
+                        >
+                            <input
+                                type="date"
+                                value={tempDate}
+                                onChange={(e) => setTempDate(e.target.value)} // Updates transient staging selection safely
+                                style={{
+                                    padding: '6px 10px',
+                                    borderRadius: '6px',
+                                    border: '1px solid #008cff',
+                                    fontFamily: 'inherit',
+                                    fontSize: '14px',
+                                    outline: 'none',
+                                    color: '#515151'
+                                }}
+                            />
+                            <Button 
+                                variant="contained" 
+                                disabled={!tempDate}
+                                onClick={handleApplyDate}
+                                sx={{ 
+                                    borderRadius: 2,
+                                    textTransform: 'none',
+                                    px: 2,
+                                    py: 0.5,
+                                    ml: 1,
+                                    fontWeight: 500,
+                                    fontSize: '0.75rem', 
+                                    bgcolor: '#0088d7',
+                                    color: 'white',
+                                    textTransform: 'none',
+                                    '&:hover': { bgcolor: '#0072b1' }
+                                }}
+                            >
+                                Apply
+                            </Button>
+                        </Menu>
+                    </Box>
                     
                     <Box
-                    sx={{
-                        flexGrow: 1,
-                        overflowY: 'auto !important',
-                        overflowX: 'hidden',
-                        '&::-webkit-scrollbar': { 
-                            width: '0.2083vw' 
-                        },
-                        '&::-webkit-scrollbar-track': { 
-                            background: 'transparent'
-                        },
-                        '&::-webkit-scrollbar-thumb': {
-                            backgroundColor: '#0088d7',
-                            borderRadius: '3px',
-                        },
-                        scrollbarWidth: 'thin',
-                        scrollbarColor: '#0088d7 transparent'
-                    }}>
-                        {/* determine which docs to show */}
+                        sx={{
+                            flexGrow: 1,
+                            overflowY: 'auto !important',
+                            overflowX: 'hidden',
+                            '&::-webkit-scrollbar': { width: '0.2083vw' },
+                            '&::-webkit-scrollbar-track': { background: 'transparent' },
+                            '&::-webkit-scrollbar-thumb': {
+                                backgroundColor: '#0088d7',
+                                borderRadius: '3px',
+                            },
+                            scrollbarWidth: 'thin',
+                            scrollbarColor: '#0088d7 transparent'
+                        }}
+                    >
                         {(() => {
-                            // flatten all docs if 'All', else pick selected category
-                            const key = selectedCategory === 'All'
-                            ? null
-                            : selectedCategory.toLowerCase()
-                            let docs = []
+                            const key = selectedCategory === 'All' ? null : selectedCategory.toLowerCase();
+                            let docs = [];
                             if (key) {
-                                docs = documentList[key] || []
+                                docs = documentList[key] || [];
                             } else {
-                                docs = Object.values(documentList).flat()
+                                docs = Object.values(documentList).flat();
                             }
-                            // filter by search
+
                             return (
                                 <List sx={{ px: 0, mb: 1 }}>
                                     {docs
-                                    .filter(name =>
-                                        name.toLowerCase().includes(searchTerm.toLowerCase())
-                                    )
-                                    .map(name => (
-                                        <ListItem
-                                        key={name}
-                                        disableGutters
-                                        sx={{
-                                            bgcolor: '#A9C7FF0D',
-                                            borderRadius: 2,
-                                            mb: '0.2083vw',
-                                            px: 2,
-                                            py: 0.5,
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            justifyContent: 'space-between',
-                                            border: '0.5px solid #00000033',
-                                        }}
-                                        >
-                                            <Box sx={{ display: 'flex', flexDirection: 'column', minWidth: 0, flexGrow: 1}}>
-                                                <Typography
-                                                    sx={{
-                                                    fontWeight: 600,
-                                                    color: '#515151',
-                                                    whiteSpace: 'nowrap',
-                                                    overflow: 'hidden',
-                                                    textOverflow: 'ellipsis',
-                                                    fontSize: '0.8333vw'
-                                                    }}
-                                                >
-                                                    {isWide
-                                                        ? name
-                                                        : (() => {
-                                                            const dotIdx = name.lastIndexOf('.');
-                                                            const ext    = dotIdx >= 0 ? name.slice(dotIdx) : '';
-                                                            const base   = dotIdx >= 0 ? name.slice(0, dotIdx) : name;
-                                                            return base.length > 20
-                                                            ? `${base.slice(0,20)}...${ext}`
-                                                            : name;
-                                                        })()
-                                                    }
-                                                </Typography>
-                                                {getDocDate(name) && (
+                                        .filter(name => name.toLowerCase().includes(searchTerm.toLowerCase()))
+                                        .filter(name => {
+                                            if (!selectedDate) return true; 
+                                            
+                                            const docDateStr = getDocDate(name); 
+                                            if (!docDateStr) return false;
+
+                                            let docDate;
+                                            if (docDateStr.includes('-') && docDateStr.split('-')[0].length === 2) {
+                                                const [d, m, y] = docDateStr.split('-');
+                                                docDate = new Date(`${y}-${m}-${d}`).toDateString();
+                                            } else {
+                                                docDate = new Date(docDateStr).toDateString();
+                                            }
+
+                                            const filterDate = new Date(selectedDate).toDateString();
+                                            return docDate === filterDate;
+                                        })
+                                        .map(name => (
+                                            <ListItem
+                                                key={name}
+                                                disableGutters
+                                                sx={{
+                                                    bgcolor: '#A9C7FF0D',
+                                                    borderRadius: 2,
+                                                    mb: '0.2083vw',
+                                                    px: 2,
+                                                    py: 0.5,
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    justifyContent: 'space-between',
+                                                    border: '0.5px solid #00000033',
+                                                }}
+                                            >
+                                                <Box sx={{ display: 'flex', flexDirection: 'column', minWidth: 0, flexGrow: 1}}>
                                                     <Typography
-                                                        variant="caption"
                                                         sx={{
-                                                            color: '#8A99AD',
-                                                            fontSize: '0.625vw',
-                                                            fontWeight: 500,
+                                                            fontWeight: 600,
+                                                            color: '#515151',
+                                                            whiteSpace: 'nowrap',
+                                                            overflow: 'hidden',
+                                                            textOverflow: 'ellipsis',
+                                                            fontSize: '0.8333vw'
                                                         }}
                                                     >
-                                                        Uploaded on: {getDocDate(name)}
+                                                        {isWide
+                                                            ? name
+                                                            : (() => {
+                                                                const dotIdx = name.lastIndexOf('.');
+                                                                const ext    = dotIdx >= 0 ? name.slice(dotIdx) : '';
+                                                                const base   = dotIdx >= 0 ? name.slice(0, dotIdx) : name;
+                                                                return base.length > 20 ? `${base.slice(0,20)}...${ext}` : name;
+                                                            })()
+                                                        }
                                                     </Typography>
-                                                )}
-                                            </Box>
-                                            {/* --- Delete Confirmation Dialog --- */}
-                                            <Dialog
-                                                open={openDeleteDialog}
-                                                onClose={() => setOpenDeleteDialog(false)}
-                                                container={() => panelRef.current}
-                                                disablePortal
-                                                BackdropProps={{ sx: { backgroundColor: 'rgba(255, 255, 255, 0)' , backdropFilter: 'blur(1px)',
-                                                    position: 'absolute',
-                                                    inset: 0,
-                                                } }}
-                                                PaperProps={{
-                                                    sx: {
-                                                        borderRadius: 2,
-                                                        width: '80%',
-                                                        maxWidth: 400,
-                                                        px: 1,
-                                                        bgcolor: '#F5F7FA',        // or whatever light grey
-                                                        boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
-                                                    }
-                                                }}  
-                                            >
-                                                    <DialogTitle
-                                                    sx={{
-                                                        display: 'flex',
-                                                        flexDirection: 'row',
-                                                        alignItems: 'center',
-                                                        textAlign: 'center',
-                                                        justifyContent: 'center',
-                                                        pb: 0.5,
-                                                        color: '#687382',
-                                                    }}>
-                                                        <Delete/> Delete Document?
-                                                    </DialogTitle>
-                                                    <DialogContent
-                                                    sx={{
-                                                        display: 'flex',
-                                                        flexDirection: 'row',
-                                                        alignItems: 'center',
-                                                        textAlign: 'center',
-                                                        justifyContent: 'center',
-                                                        color: '#687382',
-                                                        }}>
-                                                        <Typography>Are you sure you want to delete this document?</Typography>
-                                                    </DialogContent>
-                                                    <DialogActions
-                                                    sx={{
-                                                        display: 'flex',
-                                                        flexDirection: 'row',
-                                                        alignItems: 'center',
-                                                        textAlign: 'center',
-                                                        justifyContent: 'center',
-                                                        mt:-2,
-                                                        mb:1,
-                                                    }}>
-                                                        <Button 
+                                                    {getDocDate(name) && (
+                                                        <Typography
+                                                            variant="caption"
                                                             sx={{
-                                                            color: '#687382',
-                                                            width: 200,
-                                                            borderRadius: 999,
+                                                                color: '#8A99AD',
+                                                                fontSize: '0.625vw',
+                                                                fontWeight: 500,
                                                             }}
-                                                            onClick={() => setOpenDeleteDialog(false)}
                                                         >
-                                                            Cancel
-                                                        </Button>
-                                                        <Button
-                                                            variant="contained"
-                                                            sx={{
-                                                                backgroundColor: '#0088d7',
-                                                                py: 1,
-                                                                width: 200,
-                                                                borderRadius: 999,
-                                                                color: '#fff',
-                                                                '&:hover': {
-                                                                backgroundColor: '#0072b1',
-                                                                }
-                                                            }}
-                                                            onClick={confirmDeleteDoc}
-                                                        >
-                                                        Delete
-                                                        </Button>
-                                                    </DialogActions>
-                                            </Dialog>
-                                            <IconButton 
-                                            size="small"
-                                            onClick={e => {
-                                                    e.stopPropagation();
-                                                    setDialogDocName(name);
-                                                    setOpenDeleteDialog(true);
-                                            }}>
-                                                <Tooltip title='Delete' placement='bottom' arrow>
-                                                    <Delete sx={{ fontSize: '0.8333vw', color: '#f08a8a' }} />
-                                                </Tooltip>
-                                            </IconButton>
-                                        </ListItem>
-                                    ))}
+                                                            Uploaded on: {getDocDate(name)}
+                                                        </Typography>
+                                                    )}
+                                                </Box>
+
+                                                <IconButton 
+                                                    size="small"
+                                                    onClick={e => {
+                                                        e.stopPropagation();
+                                                        setDialogDocName(name);
+                                                        setOpenDeleteDialog(true);
+                                                    }}
+                                                >
+                                                    <Tooltip title='Delete' placement='bottom' arrow>
+                                                        <Delete sx={{ fontSize: '0.8333vw', color: '#f08a8a' }} />
+                                                    </Tooltip>
+                                                </IconButton>
+                                            </ListItem>
+                                        ))}
                                 </List>
-                            )
+                            );
                         })()}
                     </Box>
                 </Box>
