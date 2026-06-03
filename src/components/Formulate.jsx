@@ -1172,7 +1172,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                     my: 'auto',
                     width: '100%',
                     px: { xs: 2, sm: 2, md: 2, lg: 2 },
-                    py: 1.5,
+                    py: 1.75,
                     bgcolor: '#1846870D',
                 border: '1px solid #081A33',
                 borderRadius: '15px',
@@ -1202,8 +1202,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                             <IconButton
                                 sx={{
                                     bgcolor: '#FFD95C',
-                                    width: '1.875vw',
-                                    height: '1.875vw',
+                                    width: '2.0833vw',
+                                    height: '2.0833vw',
                                     borderRadius: '8px',
                                     boxShadow: '2px 2px 8px #9A9A9A40',
                                     color: '#515151',
@@ -1214,8 +1214,8 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                 onClick={toggleMic}
                                 >
                                 {isRecording
-                                ? <StopCircleOutlined  sx={{ fontSize: '0.9375vw' }} />
-                                : <Mic   sx={{ fontSize: '0.9375vw' }}/>}
+                                ? <StopCircleOutlined  sx={{ fontSize: '1.0417vw' }} />
+                                : <Mic   sx={{ fontSize: '1.0417vw' }}/>}
                             </IconButton>
                         </Tooltip>
 
@@ -1243,11 +1243,12 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                 sx={{
                                     '& .MuiOutlinedInput-root': {
                                             borderRadius: '8px',
-
-                                            color:'#878787',
-                                            backgroundColor: '#FFD95C1A',
-                                            padding: 0,
-
+                                                color:'#484848',
+                                                backgroundColor: '#FFD95C1A',
+                                                padding: '0 0.7292vw',
+                                                minHeight: '40px',
+                                                display: 'grid',
+                                                alignItems: 'center',
                                         '& fieldset': {
                                             borderColor: '#51515133',
                                         },
@@ -1259,7 +1260,6 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                         },
                                         '& textarea': {
                                             overflowY: 'auto',
-
                                             '&::-webkit-scrollbar': {
                                                 width: '4px',
                                             },
@@ -1275,8 +1275,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                         }
                                     },
                                     '& .MuiOutlinedInput-input': {
-                                        padding: '0.4167vw 0.7292vw',
-                                        fontSize: '0.7292vw',
+                                        fontSize: '0.9375vw',
                                     },
                                 }}
                             />
@@ -1321,18 +1320,18 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                             <IconButton
                                 sx={{
                                     bgcolor: '#FFD95C',
-                                    width: '1.875vw',
-                                    height: '1.875vw',
+                                    width: '2.0833vw',
+                                    height: '2.0833vw',
                                     borderRadius: '8px',
-                                    color: '#515151',
                                     boxShadow: '2px 2px 8px #9A9A9A40',
+                                    color: '#515151',
                                     '&:hover': {
                                         bgcolor: '#FFCB42',
                                     },
                                 }}
                                 onClick={handleSend}
                                 >
-                                <Send sx={{ fontSize: '0.9375vw' }} />
+                                <Send sx={{ fontSize: '1.0417vw' }} />
                             </IconButton>
                         </Tooltip>
                     </Box>

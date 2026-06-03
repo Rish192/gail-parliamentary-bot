@@ -103,6 +103,7 @@ const SessionList = ({ embedded = false, open, onToggle, sessions, activeSession
             maxHeight: embedded ? 125 : 'auto',
             overflowY: embedded ? 'auto !important' : 'hidden',
             overflowX: 'hidden',
+            pr: '0.4167vw',
             ...(embedded && {
             // Chrome, Edge, Safari
             '&::-webkit-scrollbar': {

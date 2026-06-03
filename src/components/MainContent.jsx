@@ -1292,13 +1292,16 @@ const MainContent = ({
                                 sx={{
                                     color: '#FFD95C',
                                     backgroundColor: '#fff',
+                                    //border: '1px solid #51515133',
                                     width: '2.25vw',
                                     height: showSimilarityPanel ? '100%' : '2.25vw',
                                     borderRadius: '8px',
                                     ml: 2,
-                                    boxShadow: '2px 2px 8px #9A9A9A40',
-                                }}>
-                                    <SpeedIcon sx={{ fontSize: '0.9375vw' }}/>
+                                    //boxShadow: '0px 2px 5px rgba(0,0,0,0.35)'
+                                    boxShadow: '2px 2px 8px #33323240',
+                                }}
+                                >
+                                    <SpeedIcon sx={{ fontSize: '1.0417vw' }}/>
                                 </IconButton>
                             </Tooltip>
 
@@ -1381,7 +1384,7 @@ const MainContent = ({
                         my: 'auto',
                         width: '100%',
                         px: { xs: 2, sm: 2, md: 2, lg: 2 },
-                        py: 1.5,
+                        py: 1.75,
                         bgcolor: '#1846870D',
                     border: '1px solid #081A33',
                     borderRadius: '15px',
@@ -1397,418 +1400,417 @@ const MainContent = ({
                         }}
                     >
 
-                    {/* Filter Button PopUp */}
-                    <Popper
-                        open={showFilterOptions}
-                        anchorEl={filterButtonRef.current}
-                        placement='top'
-                        modifiers={[
-                            {name: 'offset',
-                                options: {
-                                    offset: [-180, 20]
+                        {/* Filter Button PopUp */}
+                        <Popper
+                            open={showFilterOptions}
+                            anchorEl={filterButtonRef.current}
+                            placement='top'
+                            modifiers={[
+                                {name: 'offset',
+                                    options: {
+                                        offset: [-180, 30]
+                                    },
                                 },
-                            },
-                        ]}
-                        sx={{zIndex: 1300}}
-                    >
-                        {/* <ClickAwayListener onClickAway={() => {
-                            if (!isInteractingWithSelect) {
-                                setShowFilterOptions(false);
-                                setShowCalendarPanel(false);
-                                setShowSimilarityPanel(false);
-                            }
-                        }}> */}
-                        <ClickAwayListener
-                            onClickAway={(event) => {
-                                if (
-                                    filterButtonRef.current &&
-                                    filterButtonRef.current.contains(event.target)
-                                ) return;
+                            ]}
+                            sx={{zIndex: 1300}}
+                        >
+                            {/* <ClickAwayListener onClickAway={() => {
+                                if (!isInteractingWithSelect) {
+                                    setShowFilterOptions(false);
+                                    setShowCalendarPanel(false);
+                                    setShowSimilarityPanel(false);
+                                }
+                            }}> */}
+                            <ClickAwayListener
+                                onClickAway={(event) => {
+                                    if (
+                                        filterButtonRef.current &&
+                                        filterButtonRef.current.contains(event.target)
+                                    ) return;
 
-                                setShowFilterOptions(false);
-                            }}>
-                            <Paper
-                            sx={{
-                                p: 2,
-                                display: 'flex',
-                                flexDirection: 'column',
-                                alignItems: 'center',
-                                gap: 1.5,
-                                borderRadius: 2,
-                                width: '400px',
-                                backgroundColor: 'rgba(250, 250, 250, 0.95',
-                                //backgroundColor: 'transparent',
-                                boxShadow: '2px 2px 8px #9A9A9A40',
-                                border: 'none'
-                            }}>
+                                    setShowFilterOptions(false);
+                                }}>
+                                <Paper
+                                sx={{
+                                    p: 2,
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'center',
+                                    gap: 1.5,
+                                    borderRadius: 2,
+                                    width: '400px',
+                                    backgroundColor: 'rgba(250, 250, 250, 0.95',
+                                    //backgroundColor: 'transparent',
+                                    boxShadow: '2px 2px 8px #9A9A9A40',
+                                    border: 'none'
+                                }}>
 
-                                {/* Top Row: Calendar */}
-                                {/* <Box sx={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}> */}
-                                    {/* Calendar Selector */}
-                                    {/* <Box sx={{
-                                        flex: 1,
-                                        overflow: 'hidden',
-                                    }}> */}
-                                        <Box sx={{display: 'flex', gap: 1}}>
-                                            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
-                                                <Typography variant="caption" sx={{ fontSize: '0.4167vw', ml: 0.5 }}>From</Typography>
-                                                <Box sx={{ display: 'flex', gap: 0.5, backgroundColor: '#fff',
-                                                borderRadius: 1, px: 0.5, height: '2.59vh', alignItems: 'center' }}>
-                                                    {/* Day */}
-                                                    <Select value={fromDay}
-                                                    onChange={(e) => setFromDay(e.target.value)}
-                                                    size="small" IconComponent={() => null}
-                                                        MenuProps={{
-                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
-                                                            PaperProps: {
-                                                                sx:{
-                                                                    mt: -1.5,
-                                                                    maxHeight: 100,
-                                                                    minWidth: 'unset',
-                                                                    fontSize: '0.5208vw',
-                                                                    '& .MuiMenuItem-root': {
+                                    {/* Top Row: Calendar */}
+                                    {/* <Box sx={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}> */}
+                                        {/* Calendar Selector */}
+                                        {/* <Box sx={{
+                                            flex: 1,
+                                            overflow: 'hidden',
+                                        }}> */}
+                                            <Box sx={{display: 'flex', gap: 1}}>
+                                                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+                                                    <Typography variant="caption" sx={{ fontSize: '0.4167vw', ml: 0.5 }}>From</Typography>
+                                                    <Box sx={{ display: 'flex', gap: 0.5, backgroundColor: '#fff',
+                                                    borderRadius: 1, px: 0.5, height: '2.59vh', alignItems: 'center' }}>
+                                                        {/* Day */}
+                                                        <Select value={fromDay}
+                                                        onChange={(e) => setFromDay(e.target.value)}
+                                                        size="small" IconComponent={() => null}
+                                                            MenuProps={{
+                                                                anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
+                                                                PaperProps: {
+                                                                    sx:{
+                                                                        mt: -1.5,
+                                                                        maxHeight: 100,
+                                                                        minWidth: 'unset',
                                                                         fontSize: '0.5208vw',
-                                                                        padding: '4px 8px'
-                                                                    }
-                                                                } } }}
-                                                        sx={{
-                                                            fontSize: '0.5208vw', width: 30, height: '1.25vw',
-                                                            backgroundColor:'#f5f5f5', borderRadius: '4px',
-                                                            display: 'flex', justifyContent: 'center',
-                                                            alignItems: 'center',textAlign: 'center',
-                                                        }}>
-                                                        {[...Array(31)].map((_, i) => (
-                                                            <MenuItem key={i + 1} value={i + 1}>{String(i + 1).padStart(2, '0')}</MenuItem>
-                                                        ))}
-                                                    </Select>
-                                                    {/* Month */}
-                                                    <Select value={fromMonth}
-                                                    onChange={(e) => setFromMonth(e.target.value)}
-                                                    size="small" IconComponent={() => null}
-                                                        MenuProps={{
-                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
-                                                            PaperProps: {
-                                                                sx:{
-                                                                    mt: -1.5,
-                                                                    maxHeight: 100,
-                                                                    minWidth: 'unset',
-                                                                    fontSize: '0.5208vw',
-                                                                    '& .MuiMenuItem-root': {
+                                                                        '& .MuiMenuItem-root': {
+                                                                            fontSize: '0.5208vw',
+                                                                            padding: '4px 8px'
+                                                                        }
+                                                                    } } }}
+                                                            sx={{
+                                                                fontSize: '0.5208vw', width: 30, height: '1.25vw',
+                                                                backgroundColor:'#f5f5f5', borderRadius: '4px',
+                                                                display: 'flex', justifyContent: 'center',
+                                                                alignItems: 'center',textAlign: 'center',
+                                                            }}>
+                                                            {[...Array(31)].map((_, i) => (
+                                                                <MenuItem key={i + 1} value={i + 1}>{String(i + 1).padStart(2, '0')}</MenuItem>
+                                                            ))}
+                                                        </Select>
+                                                        {/* Month */}
+                                                        <Select value={fromMonth}
+                                                        onChange={(e) => setFromMonth(e.target.value)}
+                                                        size="small" IconComponent={() => null}
+                                                            MenuProps={{
+                                                                anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
+                                                                PaperProps: {
+                                                                    sx:{
+                                                                        mt: -1.5,
+                                                                        maxHeight: 100,
+                                                                        minWidth: 'unset',
                                                                         fontSize: '0.5208vw',
-                                                                        padding: '4px 8px'
-                                                                    }
-                                                                } } }}
-                                                        sx={{
-                                                            fontSize: '0.5208vw', width: 30, height: '1.25vw',
-                                                            backgroundColor:'#f5f5f5', borderRadius: '4px',
-                                                            display: 'flex', justifyContent: 'center',
-                                                            alignItems: 'center',textAlign: 'center',
-                                                        }}>
-                                                        {[...Array(12)].map((_, i) => (
-                                                            <MenuItem key={i + 1} value={i + 1}>{String(i + 1).padStart(2, '0')}</MenuItem>
-                                                        ))}
-                                                    </Select>
-                                                    {/* Year */}
-                                                    <Select value={fromYear}
-                                                    onChange={(e) => setFromYear(e.target.value)}
-                                                    size="small" IconComponent={() => null}
-                                                        MenuProps={{
-                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
-                                                            PaperProps: {
-                                                                sx:{
-                                                                    mt: -1.5,
-                                                                    maxHeight: 100,
-                                                                    minWidth: 'unset',
-                                                                    fontSize: '0.5208vw',
-                                                                    '& .MuiMenuItem-root': {
+                                                                        '& .MuiMenuItem-root': {
+                                                                            fontSize: '0.5208vw',
+                                                                            padding: '4px 8px'
+                                                                        }
+                                                                    } } }}
+                                                            sx={{
+                                                                fontSize: '0.5208vw', width: 30, height: '1.25vw',
+                                                                backgroundColor:'#f5f5f5', borderRadius: '4px',
+                                                                display: 'flex', justifyContent: 'center',
+                                                                alignItems: 'center',textAlign: 'center',
+                                                            }}>
+                                                            {[...Array(12)].map((_, i) => (
+                                                                <MenuItem key={i + 1} value={i + 1}>{String(i + 1).padStart(2, '0')}</MenuItem>
+                                                            ))}
+                                                        </Select>
+                                                        {/* Year */}
+                                                        <Select value={fromYear}
+                                                        onChange={(e) => setFromYear(e.target.value)}
+                                                        size="small" IconComponent={() => null}
+                                                            MenuProps={{
+                                                                anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
+                                                                PaperProps: {
+                                                                    sx:{
+                                                                        mt: -1.5,
+                                                                        maxHeight: 100,
+                                                                        minWidth: 'unset',
                                                                         fontSize: '0.5208vw',
-                                                                        padding: '4px 8px'
-                                                                    }
-                                                                } } }}
-                                                        sx={{
-                                                            fontSize: '0.5208vw', height: '1.25vw',
-                                                            backgroundColor:'#f5f5f5', borderRadius: '4px',
-                                                            display: 'flex', justifyContent: 'center',
-                                                            alignItems: 'center',textAlign: 'center',
-                                                        }}>
-                                                        {Array.from({ length: 101 }, (_, i) => 1950 + i).map((year) => (
-                                                            <MenuItem key={year} value={year}>{year}</MenuItem>
-                                                        ))}
-                                                    </Select>
+                                                                        '& .MuiMenuItem-root': {
+                                                                            fontSize: '0.5208vw',
+                                                                            padding: '4px 8px'
+                                                                        }
+                                                                    } } }}
+                                                            sx={{
+                                                                fontSize: '0.5208vw', height: '1.25vw',
+                                                                backgroundColor:'#f5f5f5', borderRadius: '4px',
+                                                                display: 'flex', justifyContent: 'center',
+                                                                alignItems: 'center',textAlign: 'center',
+                                                            }}>
+                                                            {Array.from({ length: 101 }, (_, i) => 1950 + i).map((year) => (
+                                                                <MenuItem key={year} value={year}>{year}</MenuItem>
+                                                            ))}
+                                                        </Select>
+                                                    </Box>
+                                                </Box>
+
+                                                <Typography sx={{ fontSize: '0.5208vw', mt: '2vh' }}>:</Typography>
+
+                                                <Box sx={{display: 'flex', flexDirection:'column',gap: 0.5}}>
+                                                    <Typography variant='caption' sx={{ fontSize: '0.4167vw', ml: 0.5 }}>To</Typography>
+                                                    <Box sx={{ display: 'flex', gap: 0.5, backgroundColor: '#fff',
+                                                    borderRadius: 1, px: 0.5, height: '2.59vh', alignItems: 'center' }}>
+                                                        {/* Day */}
+                                                        <Select value={toDay}
+                                                        onChange={(e) => setToDay(e.target.value)}
+                                                        size="small" IconComponent={() => null}
+                                                            MenuProps={{
+                                                                anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
+                                                                PaperProps: {
+                                                                    sx:{
+                                                                        mt: -1.5,
+                                                                        maxHeight: 100,
+                                                                        minWidth: 'unset',
+                                                                        fontSize: '0.5208vw',
+                                                                        '& .MuiMenuItem-root': {
+                                                                            fontSize: '0.5208vw',
+                                                                            padding: '4px 8px'
+                                                                        }
+                                                                    } } }}
+                                                            sx={{
+                                                                fontSize: '0.5208vw', width: 30, height: '1.25vw',
+                                                                backgroundColor:'#f5f5f5', borderRadius: '4px',
+                                                                display: 'flex', justifyContent: 'center',
+                                                                alignItems: 'center',textAlign: 'center',
+                                                            }}>
+                                                            {[...Array(31)].map((_, i) => (
+                                                                <MenuItem key={i + 1} value={i + 1}>{String(i + 1).padStart(2, '0')}</MenuItem>
+                                                            ))}
+                                                        </Select>
+                                                        {/* Month */}
+                                                        <Select value={toMonth}
+                                                        onChange={(e) => setToMonth(e.target.value)}
+                                                        size="small" IconComponent={() => null}
+                                                            MenuProps={{
+                                                                anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
+                                                                PaperProps: {
+                                                                    sx:{
+                                                                        mt: -1.5,
+                                                                        maxHeight: 100,
+                                                                        minWidth: 'unset',
+                                                                        fontSize: '0.5208vw',
+                                                                        '& .MuiMenuItem-root': {
+                                                                            fontSize: '0.5208vw',
+                                                                            padding: '4px 8px'
+                                                                        }
+                                                                    } } }}
+                                                            sx={{fontSize: '0.5208vw', width: 30, height: '1.25vw',
+                                                                backgroundColor:'#f5f5f5', borderRadius: '4px',
+                                                                display: 'flex', justifyContent: 'center',
+                                                                alignItems: 'center',textAlign: 'center',
+                                                            }}>
+                                                            {[...Array(12)].map((_, i) => (
+                                                                <MenuItem key={i + 1} value={i + 1}>{String(i + 1).padStart(2, '0')}</MenuItem>
+                                                            ))}
+                                                        </Select>
+                                                        {/* Year */}
+                                                        <Select
+                                                        value={toYear}
+                                                        onChange={(e) => setToYear(e.target.value)}
+                                                        size="small" IconComponent={() => null}
+                                                            MenuProps={{
+                                                                anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
+                                                                PaperProps: {
+                                                                    sx:{
+                                                                        mt: -1.5,
+                                                                        maxHeight: 100,
+                                                                        fontSize: '0.5208vw',
+                                                                        '& .MuiMenuItem-root': {
+                                                                            fontSize: '0.5208vw',
+                                                                            padding: '4px 8px',
+                                                                        }
+                                                                    } } }}
+                                                            sx={{fontSize: '0.5208vw', height: '1.25vw',
+                                                                backgroundColor:'#f5f5f5', borderRadius: '4px',
+                                                                display: 'flex', justifyContent: 'left',
+                                                                alignItems: 'center', textAlign: 'left',
+                                                            }}>
+                                                            {Array.from({ length: 101 }, (_, i) => 1950 + i).map((year) => (
+                                                                <MenuItem key={year} value={year}>{year}</MenuItem>
+                                                            ))}
+                                                        </Select>
+                                                    </Box>
                                                 </Box>
                                             </Box>
+                                        {/* </Box> */}
 
-                                            <Typography sx={{ fontSize: '0.5208vw', mt: '2vh' }}>:</Typography>
-
-                                            <Box sx={{display: 'flex', flexDirection:'column',gap: 0.5}}>
-                                                <Typography variant='caption' sx={{ fontSize: '0.4167vw', ml: 0.5 }}>To</Typography>
-                                                <Box sx={{ display: 'flex', gap: 0.5, backgroundColor: '#fff',
-                                                borderRadius: 1, px: 0.5, height: '2.59vh', alignItems: 'center' }}>
-                                                    {/* Day */}
-                                                    <Select value={toDay}
-                                                    onChange={(e) => setToDay(e.target.value)}
-                                                    size="small" IconComponent={() => null}
-                                                        MenuProps={{
-                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
-                                                            PaperProps: {
-                                                                sx:{
-                                                                    mt: -1.5,
-                                                                    maxHeight: 100,
-                                                                    minWidth: 'unset',
-                                                                    fontSize: '0.5208vw',
-                                                                    '& .MuiMenuItem-root': {
-                                                                        fontSize: '0.5208vw',
-                                                                        padding: '4px 8px'
-                                                                    }
-                                                                } } }}
-                                                        sx={{
-                                                            fontSize: '0.5208vw', width: 30, height: '1.25vw',
-                                                            backgroundColor:'#f5f5f5', borderRadius: '4px',
-                                                            display: 'flex', justifyContent: 'center',
-                                                            alignItems: 'center',textAlign: 'center',
-                                                        }}>
-                                                        {[...Array(31)].map((_, i) => (
-                                                            <MenuItem key={i + 1} value={i + 1}>{String(i + 1).padStart(2, '0')}</MenuItem>
-                                                        ))}
-                                                    </Select>
-                                                    {/* Month */}
-                                                    <Select value={toMonth}
-                                                    onChange={(e) => setToMonth(e.target.value)}
-                                                    size="small" IconComponent={() => null}
-                                                        MenuProps={{
-                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
-                                                            PaperProps: {
-                                                                sx:{
-                                                                    mt: -1.5,
-                                                                    maxHeight: 100,
-                                                                    minWidth: 'unset',
-                                                                    fontSize: '0.5208vw',
-                                                                    '& .MuiMenuItem-root': {
-                                                                        fontSize: '0.5208vw',
-                                                                        padding: '4px 8px'
-                                                                    }
-                                                                } } }}
-                                                        sx={{fontSize: '0.5208vw', width: 30, height: '1.25vw',
-                                                            backgroundColor:'#f5f5f5', borderRadius: '4px',
-                                                            display: 'flex', justifyContent: 'center',
-                                                            alignItems: 'center',textAlign: 'center',
-                                                        }}>
-                                                        {[...Array(12)].map((_, i) => (
-                                                            <MenuItem key={i + 1} value={i + 1}>{String(i + 1).padStart(2, '0')}</MenuItem>
-                                                        ))}
-                                                    </Select>
-                                                    {/* Year */}
-                                                    <Select
-                                                    value={toYear}
-                                                    onChange={(e) => setToYear(e.target.value)}
-                                                    size="small" IconComponent={() => null}
-                                                        MenuProps={{
-                                                            anchorOrigin: {vertical: 'top'}, transformOrigin: {vertical:'bottom'},
-                                                            PaperProps: {
-                                                                sx:{
-                                                                    mt: -1.5,
-                                                                    maxHeight: 100,
-                                                                    fontSize: '0.5208vw',
-                                                                    '& .MuiMenuItem-root': {
-                                                                        fontSize: '0.5208vw',
-                                                                        padding: '4px 8px',
-                                                                    }
-                                                                } } }}
-                                                        sx={{fontSize: '0.5208vw', height: '1.25vw',
-                                                            backgroundColor:'#f5f5f5', borderRadius: '4px',
-                                                            display: 'flex', justifyContent: 'left',
-                                                            alignItems: 'center', textAlign: 'left',
-                                                        }}>
-                                                        {Array.from({ length: 101 }, (_, i) => 1950 + i).map((year) => (
-                                                            <MenuItem key={year} value={year}>{year}</MenuItem>
-                                                        ))}
-                                                    </Select>
-                                                </Box>
-                                            </Box>
-                                        </Box>
+                                        {/* Calendar Icon */}
+                                        {/* <Tooltip title="Date Filter" placement="right" arrow>
+                                        <IconButton
+                                        onClick={() => setShowCalendarPanel(prev => !prev)}
+                                        sx={{
+                                            color: '#FFD95C',
+                                            backgroundColor: '#fff',
+                                            width: '45px',
+                                            height:'45px',
+                                            borderRadius: '8px',
+                                            ml: 1
+                                        }}>
+                                            <CalendarMonthIcon />
+                                        </IconButton>
+                                        </Tooltip>  */}
                                     {/* </Box> */}
 
-                                    {/* Calendar Icon */}
-                                     {/* <Tooltip title="Date Filter" placement="right" arrow>
-                                    <IconButton
-                                    onClick={() => setShowCalendarPanel(prev => !prev)}
-                                    sx={{
-                                        color: '#FFD95C',
-                                        backgroundColor: '#fff',
-                                        width: '45px',
-                                        height:'45px',
-                                        borderRadius: '8px',
-                                        ml: 1
-                                    }}>
-                                        <CalendarMonthIcon />
-                                    </IconButton>
-                                    </Tooltip>  */}
-                                {/* </Box> */}
-
-                                {/* Bottom Row: Similarity */}
+                                    {/* Bottom Row: Similarity */}
 
 
-                            </Paper>
+                                </Paper>
                             </ClickAwayListener>
-                    </Popper>
+                        </Popper>
 
-                    {/* Wrapper for Input + Below Buttons */}
-                    <Box
-                        sx={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: 1,
-                        }}
-                    >
-                        {/* Top Row: Mic + Input + Send */}
+                        {/* Wrapper for Input + Below Buttons */}
+                        <Box
+                            sx={{
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: 1,
+                            }}
+                        >
+                            {/* Top Row: Mic + Input + Send */}
 
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                            <Tooltip title={isRecording ? "Stop Recording" : "Start Recording"} placement="top" arrow>
-                                <IconButton
-                                    sx={{
-                                        bgcolor: '#FFD95C',
-                                        width: '1.875vw',
-                                        height: '1.875vw',
-                                        borderRadius: '8px',
-                                        boxShadow: '2px 2px 8px #9A9A9A40',
-                                        color: '#515151',
-                                        '&:hover': {
-                                            bgcolor: '#FFCB42',
-                                        },
-                                    }}
-                                    onClick={toggleMic}
-                                >
-                                    {isRecording
-                                ? <StopCircleOutlined  sx={{ fontSize: '0.9375vw' }} />
-                                : <Mic   sx={{ fontSize: '0.9375vw' }}/>}
-                                </IconButton>
-                            </Tooltip>
-
-                            <TextField
-                                fullWidth
-                                multiline
-                                minRows={1}
-                                maxRows={3}
-                                inputProps={{
-                                    style: {
-                                        height: '24px',
-                                        overflowY: 'auto',
-                                    }
-                                }}
-                                variant="outlined"
-                                placeholder="Ask or search anything..."
-                                value={message}
-                                onChange={(e) => setMessage(e.target.value)}
-                                onKeyDown={(e) => {
-                                    if (e.key === 'Enter' && !e.shiftKey) {
-                                        e.preventDefault();
-                                        handleSend();
-                                    }
-                                }}
-                                sx={{
-                                    '& .MuiOutlinedInput-root': {
-                                            borderRadius: '8px',
-
-                                            color:'#878787',
-                                            backgroundColor: '#FFD95C1A',
-                                            padding: 0,
-
-                                        '& fieldset': {
-                                            borderColor: '#51515133',
-                                        },
-                                        '&:hover fieldset': {
-                                            borderColor: '#51515133',
-                                        },
-                                        '&.Mui-focused fieldset': {
-                                            borderColor: '#515151',
-                                        },
-                                        '& textarea': {
-                                            overflowY: 'auto',
-
-                                            '&::-webkit-scrollbar': {
-                                                width: '4px',
-                                            },
-                                            '&::-webkit-scrollbar-track': {
-                                                background: 'transparent',
-                                            },
-                                            '&::-webkit-scrollbar-thumb': {
-                                                backgroundColor: '#0088d7',
-                                                borderRadius: '3px',
-                                            },
-                                            scrollbarWidth: '0.3125vw',
-                                            scrollbarColor: '#0088d7 transparent',
-                                        }
-                                    },
-                                    '& .MuiOutlinedInput-input': {
-                                        padding: '0.4167vw 0.7292vw',
-                                        fontSize: '0.7292vw',
-                                    },
-                                }}
-                            />
-
-                            <Tooltip title="Date Filter" placement="top" arrow>
-                                <IconButton
-                                    ref={filterButtonRef}
-                                    onClick={handleFilterIconClick}
-                                    sx={{
-                                        width: '1.875vw',
-                                        height: '1.875vw',
-                                        borderRadius: '8px',
-                                        color: '#FFD95C',
-                                        boxShadow: '2px 2px 8px #9A9A9A40',
-                                        bgcolor: '#fff',
-                                        '&:hover': {
-                                            bgcolor: '#ddd',
-                                        },
-                                    }}
-                                    >
-                                    <CalendarMonthIcon sx={{ fontSize: '0.9375vw' }} />
-                                </IconButton>
-                            </Tooltip>
-                            <Box sx={{ position: 'relative', display: 'inline-block' }}>
-
-                                <IconButton
-                                    onClick={onNotepadToggle}
-                                    sx={{
-                                        position: 'absolute',
-                                        top: -68,
-                                        left: '50%',
-                                        transform: 'translateX(-50%)',
-                                        p: 1,
-                                        color: '#515151',
-                                        bgcolor: '#ffd24e',
-                                        '&:hover': { bgcolor: '#ffd24e' },
-                                        display: 'none'
-                                    }}
-                                    >
-                                    <EditNoteIcon sx={{ fontSize: 18 }}  />
-                                </IconButton>
-
-                                {/* your existing Send button */}
-                                <Tooltip title="Send" placement="top" arrow>
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                                <Tooltip title={isRecording ? "Stop Recording" : "Start Recording"} placement="top" arrow>
                                     <IconButton
                                         sx={{
                                             bgcolor: '#FFD95C',
-                                            width: '1.875vw',
-                                            height: '1.875vw',
+                                            width: '2.0833vw',
+                                            height: '2.0833vw',
                                             borderRadius: '8px',
                                             boxShadow: '2px 2px 8px #9A9A9A40',
                                             color: '#515151',
-                                            '&:hover': { bgcolor: '#FFCB42' },
+                                            '&:hover': {
+                                                bgcolor: '#FFCB42',
+                                            },
                                         }}
-                                        onClick={handleSend}
-                                        >
-                                        <Send sx={{ fontSize: '0.9375vw' }} />
+                                        onClick={toggleMic}
+                                    >
+                                        {isRecording
+                                    ? <StopCircleOutlined  sx={{ fontSize: '1.0417vw' }} />
+                                    : <Mic   sx={{ fontSize: '1.0417vw' }}/>}
                                     </IconButton>
                                 </Tooltip>
+
+                                <TextField
+                                    fullWidth
+                                    multiline
+                                    minRows={1}
+                                    maxRows={3}
+                                    inputProps={{
+                                        style: {
+                                            //height: '32px',
+                                            overflowY: 'auto',
+                                        }
+                                    }}
+                                    variant="outlined"
+                                    placeholder="Ask or search anything..."
+                                    value={message}
+                                    onChange={(e) => setMessage(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter' && !e.shiftKey) {
+                                            e.preventDefault();
+                                            handleSend();
+                                        }
+                                    }}
+                                    sx={{
+                                        '& .MuiOutlinedInput-root': {
+                                                borderRadius: '8px',
+                                                color:'#484848',
+                                                backgroundColor: '#FFD95C1A',
+                                                padding: '0 0.7292vw',
+                                                minHeight: '40px',
+                                                display: 'grid',
+                                                alignItems: 'center',
+                                            '& fieldset': {
+                                                borderColor: '#51515133',
+                                            },
+                                            '&:hover fieldset': {
+                                                borderColor: '#51515133',
+                                            },
+                                            '&.Mui-focused fieldset': {
+                                                borderColor: '#515151',
+                                            },
+                                            '& textarea': {
+                                                overflowY: 'auto',
+                                                '&::-webkit-scrollbar': {
+                                                    width: '4px',
+                                                },
+                                                '&::-webkit-scrollbar-track': {
+                                                    background: 'transparent',
+                                                },
+                                                '&::-webkit-scrollbar-thumb': {
+                                                    backgroundColor: '#0088d7',
+                                                    borderRadius: '3px',
+                                                },
+                                                scrollbarWidth: '0.3125vw',
+                                                scrollbarColor: '#0088d7 transparent',
+                                            }
+                                        },
+                                        '& .MuiOutlinedInput-input': {
+                                            fontSize: '0.9375vw',
+                                        },
+                                    }}
+                                />
+
+                                <Tooltip title="Date Filter" placement="top" arrow>
+                                    <IconButton
+                                        ref={filterButtonRef}
+                                        onClick={handleFilterIconClick}
+                                        sx={{
+                                            width: '2.0833vw',
+                                            height: '2.0833vw',
+                                            borderRadius: '8px',
+                                            color: '#FFD95C',
+                                            boxShadow: '2px 2px 8px #9A9A9A40',
+                                            bgcolor: '#fff',
+                                            '&:hover': {
+                                                bgcolor: '#ddd',
+                                            },
+                                        }}
+                                        >
+                                        <CalendarMonthIcon sx={{ fontSize: '1.0417vw' }} />
+                                    </IconButton>
+                                </Tooltip>
+                                <Box sx={{ position: 'relative', display: 'inline-block' }}>
+
+                                    <IconButton
+                                        onClick={onNotepadToggle}
+                                        sx={{
+                                            position: 'absolute',
+                                            top: -68,
+                                            left: '50%',
+                                            transform: 'translateX(-50%)',
+                                            p: 1,
+                                            color: '#515151',
+                                            bgcolor: '#ffd24e',
+                                            '&:hover': { bgcolor: '#ffd24e' },
+                                            display: 'none'
+                                        }}
+                                        >
+                                        <EditNoteIcon sx={{ fontSize: 18 }}  />
+                                    </IconButton>
+
+                                    {/* your existing Send button */}
+                                    <Tooltip title="Send" placement="top" arrow>
+                                        <IconButton
+                                            sx={{
+                                                bgcolor: '#FFD95C',
+                                                width: '2.0833vw',
+                                                height: '2.0833vw',
+                                                borderRadius: '8px',
+                                                boxShadow: '2px 2px 8px #9A9A9A40',
+                                                color: '#515151',
+                                                '&:hover': { bgcolor: '#FFCB42' },
+                                            }}
+                                            onClick={handleSend}
+                                            >
+                                            <Send sx={{ fontSize: '1.0417vw' }} />
+                                        </IconButton>
+                                    </Tooltip>
+                                </Box>
                             </Box>
                         </Box>
-                    </Box>
 
                         {/* Bottom Row: 2 Left buttons + 1 Right button */}
                         {/* */}
                         <Box
-                            sx={{
+                            sx={{ border: '1px solid red',
                                 display: 'none',// switch to flex
                                 justifyContent: 'space-between',
                                 alignItems: 'center',
