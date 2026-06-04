@@ -398,18 +398,18 @@ const Sidebar = ({
                   }}
                 >
                     <MenuItem
-                      onClick={handleLogoutClick}
-                      sx={menuItemSx}
-                    >
-                        <LogoutIcon />
-                        Logout
-                    </MenuItem>
-                    <MenuItem
                       onClick={() => setOpenProfileDialog(true)}
                       sx={menuItemSx}
                     >
                         <PersonIcon />
                         Go To Profile
+                    </MenuItem>
+                    <MenuItem
+                      onClick={handleLogoutClick}
+                      sx={menuItemSx}
+                    >
+                        <LogoutIcon />
+                        Logout
                     </MenuItem>
                 </Menu>
             </Box>
@@ -418,135 +418,135 @@ const Sidebar = ({
 
     const dialogs = (
         <>
-<Dialog
-    open={openProfileDialog}
-    onClose={() => setOpenProfileDialog(false)}
-    container={() => document.body}
-    BackdropProps={{ sx: { backdropFilter: 'grayscale(0.5) brightness(0.5)' } }}
-    PaperProps={{
-        sx: {
-            borderRadius: 2,
-            width: 500,
-            px: 3,
-            pt: 4, 
-            pb: 4,
-            bgcolor: '#F5F7FA',
-            boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
-            position: 'relative' 
-        }
-    }}  
->
-    {/* Absolute Positioned Close Button */}
-    <IconButton
-        aria-label="close"
-        onClick={() => setOpenProfileDialog(false)}
-        sx={{
-            position: 'absolute',
-            right: 12,
-            top: 12,
-            color: '#687382',
-            '&:hover': {
-                backgroundColor: '#c8e4f45a',
-            }
-        }}
-    >
-        <CloseIcon />
-    </IconButton>
-
-    <DialogContent 
-        sx={{ 
-            display: 'flex', 
-            flexDirection: 'column', 
-            alignItems: 'center',
-            gap: 2.5,
-            p: 0 
-        }}
-    >
-        {/* Top Center Profile Circle */}
-        <Avatar 
-            sx={{ 
-                width: 80, 
-                height: 80, 
-                bgcolor: '#0088d7',
-                mb: 1
-            }}
-        />
-
-        {/* 3 Static Display Fields */}
-        <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 2 }}>
-            
-            {/* Field: Name */}
-            <Box>
-                <Typography 
-                    sx={{ 
-                        color: '#0088d7', 
-                        fontWeight: 500, 
-                        fontSize: '0.95rem',
-                        mb: 0.5 
+            <Dialog
+                open={openProfileDialog}
+                onClose={() => setOpenProfileDialog(false)}
+                container={() => document.body}
+                BackdropProps={{ sx: { backdropFilter: 'grayscale(0.5) brightness(0.5)' } }}
+                PaperProps={{
+                    sx: {
+                        borderRadius: 2,
+                        width: 500,
+                        px: 3,
+                        pt: 4, 
+                        pb: 4,
+                        bgcolor: '#F5F7FA',
+                        boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
+                        position: 'relative' 
+                    }
+                }}  
+            >
+                {/* Absolute Positioned Close Button */}
+                <IconButton
+                    aria-label="close"
+                    onClick={() => setOpenProfileDialog(false)}
+                    sx={{
+                        position: 'absolute',
+                        right: 12,
+                        top: 12,
+                        color: '#687382',
+                        '&:hover': {
+                            backgroundColor: '#c8e4f45a',
+                        }
                     }}
                 >
-                    Name
-                </Typography>
-                <Box 
-                    sx={{ 
-                        width: '100%', 
-                        height: '40px', // Matches standard MUI text field sizing
-                        border: '1px solid #687382', 
-                        borderRadius: '4px',
-                        bgcolor: 'transparent'
-                    }} 
-                />
-            </Box>
+                    <CloseIcon />
+                </IconButton>
 
-            {/* Field: Email */}
-            <Box>
-                <Typography 
+                <DialogContent 
                     sx={{ 
-                        color: '#0088d7', 
-                        fontWeight: 500, 
-                        fontSize: '0.95rem',
-                        mb: 0.5 
+                        display: 'flex', 
+                        flexDirection: 'column', 
+                        alignItems: 'center',
+                        gap: 2.5,
+                        p: 0 
                     }}
                 >
-                    Email
-                </Typography>
-                <Box 
-                    sx={{ 
-                        width: '100%', 
-                        height: '40px', 
-                        border: '1px solid #687382', 
-                        borderRadius: '4px',
-                        bgcolor: 'transparent'
-                    }} 
-                />
-            </Box>
+                    {/* Top Center Profile Circle */}
+                    <Avatar 
+                        sx={{ 
+                            width: 80, 
+                            height: 80, 
+                            bgcolor: '#0088d7',
+                            mb: 1
+                        }}
+                    />
 
-            {/* Field: Title */}
-            <Box>
-                <Typography 
-                    sx={{ 
-                        color: '#0088d7', 
-                        fontWeight: 500, 
-                        fontSize: '0.95rem',
-                        mb: 0.5 
-                    }}
-                >
-                    Title
-                </Typography>
-                <Box 
-                    sx={{ 
-                        width: '100%', 
-                        height: '40px', 
-                        border: '1px solid #687382', 
-                        borderRadius: '4px',
-                        bgcolor: 'transparent'
-                    }} 
-                />
-            </Box>
+                    {/* 3 Static Display Fields */}
+                    <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 2 }}>
+                        
+                        {/* Field: Name */}
+                        <Box>
+                            <Typography 
+                                sx={{ 
+                                    color: '#0088d7', 
+                                    fontWeight: 500, 
+                                    fontSize: '0.95rem',
+                                    mb: 0.5 
+                                }}
+                            >
+                                Name
+                            </Typography>
+                            <Box 
+                                sx={{ 
+                                    width: '100%', 
+                                    height: '40px', // Matches standard MUI text field sizing
+                                    border: '1px solid #687382', 
+                                    borderRadius: '4px',
+                                    bgcolor: 'transparent'
+                                }} 
+                            />
+                        </Box>
 
-        </Box>
-    </DialogContent>
-</Dialog>
+                        {/* Field: Email */}
+                        <Box>
+                            <Typography 
+                                sx={{ 
+                                    color: '#0088d7', 
+                                    fontWeight: 500, 
+                                    fontSize: '0.95rem',
+                                    mb: 0.5 
+                                }}
+                            >
+                                Email
+                            </Typography>
+                            <Box 
+                                sx={{ 
+                                    width: '100%', 
+                                    height: '40px', 
+                                    border: '1px solid #687382', 
+                                    borderRadius: '4px',
+                                    bgcolor: 'transparent'
+                                }} 
+                            />
+                        </Box>
+
+                        {/* Field: Title */}
+                        <Box>
+                            <Typography 
+                                sx={{ 
+                                    color: '#0088d7', 
+                                    fontWeight: 500, 
+                                    fontSize: '0.95rem',
+                                    mb: 0.5 
+                                }}
+                            >
+                                Title
+                            </Typography>
+                            <Box 
+                                sx={{ 
+                                    width: '100%', 
+                                    height: '40px', 
+                                    border: '1px solid #687382', 
+                                    borderRadius: '4px',
+                                    bgcolor: 'transparent'
+                                }} 
+                            />
+                        </Box>
+
+                    </Box>
+                </DialogContent>
+            </Dialog>
         </>
     )
 
