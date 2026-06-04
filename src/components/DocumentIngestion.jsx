@@ -22,7 +22,8 @@ import {
     Tooltip,
     Dialog, DialogTitle, DialogContent, DialogActions,
     Backdrop, Snackbar, Fade, SnackbarContent, LinearProgress,
-    GlobalStyles
+    GlobalStyles,
+    CircularProgress
 } from '@mui/material'
 import {
     CloudUpload,
@@ -70,6 +71,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
     const [openDeleteDialog, setOpenDeleteDialog]     = useState(false);
     const [dialogDocName,    setDialogDocName]        = useState(null);
     const [rawDocuments, setRawDocuments] = useState([]);
+    const [isDocsLoading, setIsDocsLoading] = useState(false);
+    const docsLoadingTimeoutRef = useRef(null);
 
     const [uploadSnackOpen,  setUploadSnackOpen]      = useState(false);
     const [uploadStatus, setUploadStatus] = useState('idle')
@@ -152,6 +155,16 @@ const DocumentIngestion = ({ open, onToggle }) => {
 
     const fetchDocuments = async () => {
         try {
+            setIsDocsLoading(true);
+            if (docsLoadingTimeoutRef.current) {
+                clearTimeout(docsLoadingTimeoutRef.current);
+                docsLoadingTimeoutRef.current = null;
+            }
+            docsLoadingTimeoutRef.current = setTimeout(() => {
+                setIsDocsLoading(false);
+                docsLoadingTimeoutRef.current = null;
+            }, 30000);
+
             const { data } = await axios.get(
                 `${import.meta.env.VITE_CHAT_API_URL}/list-documents`
             )
@@ -159,8 +172,14 @@ const DocumentIngestion = ({ open, onToggle }) => {
             setRawDocuments(data.documents || [])
         } catch (err) {
             console.error('Error loading documents', err)
+        } finally {
+            if (docsLoadingTimeoutRef.current) {
+                clearTimeout(docsLoadingTimeoutRef.current);
+                docsLoadingTimeoutRef.current = null;
+            }
+            setIsDocsLoading(false);
         }
-    }
+    };
 
     const getDocDate = (docName) => {
         const docMeta = rawDocuments.find(d => d.document_name === docName);
@@ -184,6 +203,12 @@ const DocumentIngestion = ({ open, onToggle }) => {
         fetchDocuments();
         collectStats();
     }, [])
+
+    useEffect(() => {
+        return () => {
+            if (docsLoadingTimeoutRef.current) clearTimeout(docsLoadingTimeoutRef.current);
+        };
+    }, []);
 
     const handleSelectFiles = (e) => {
         const files = Array.from(e.target.files || [])
@@ -893,6 +918,27 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         bgcolor: '#e9f5fc',
                     }}
                 >
+                    <Backdrop
+                        open={isDocsLoading}
+                        container={() => panelRef.current}
+                        sx={{
+                            position: 'absolute',
+                            inset: 0,
+                            bgcolor: 'rgba(245,250,255,0.85)',
+                            zIndex: (theme) => theme.zIndex.snackbar - 1,
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: 1.5
+                        }}
+                    >
+                        <Typography
+                            variant="subtitle2"
+                            sx={{ fontWeight: 600, fontSize: '0.8854vw', color: '#081A33' }}
+                        >
+                            Loading...
+                        </Typography>
+                        <CircularProgress size="1.667vw" />
+                    </Backdrop>
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
                         <Typography variant="subtitle2" sx={{ fontWeight: 600, fontSize: '0.7292vw' }}>
                             Document Repository
