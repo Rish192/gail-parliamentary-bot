@@ -904,7 +904,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                     <ContentCopy sx={{ fontSize: '0.833vw' }} />
                                                 </IconButton>
                                                 </Tooltip>
-                                                <Tooltip title="Download" arrow>
+                                                <Tooltip title="Save" arrow>
                                                 <IconButton
                                                     size="small"
                                                     sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}
