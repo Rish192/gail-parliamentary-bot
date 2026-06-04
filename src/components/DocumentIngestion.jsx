@@ -214,10 +214,20 @@ const DocumentIngestion = ({ open, onToggle }) => {
             return
         }
 
+        const isReferenceDoc = uploadSource === 'reference_documents';
+
         const formData = new FormData()
         filesToUpload.forEach(f => formData.append('files', f))
-        const formattedSource = uploadSource.toLowerCase().replace(/_/g, ' ');
-        formData.append('source', formattedSource)
+        let uploadUrl = `${import.meta.env.VITE_CHAT_API_URL}/upload-docs`;
+
+        if (isReferenceDoc) {
+            uploadUrl = `${import.meta.env.VITE_CHAT_API_URL}/upload_docs_draft_response`;
+            formData.append('document_link', null);
+            formData.append('report_date', null);
+        } else {
+            const formattedSource = uploadSource.toLowerCase().replace(/_/g, ' ');
+            formData.append('source', formattedSource)
+        }
 
         const startMs = Date.now();
         try {
@@ -225,10 +235,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
             setUploadSnackOpen(true)
             setUploadProgressKey(prev => prev + 1) // reset progress bar animation
 
-            await axios.post(
-                `${import.meta.env.VITE_CHAT_API_URL}/upload-docs`,
-                formData
-            )
+            await axios.post(uploadUrl, formData);
 
             const elapsed = Math.max(1, (Date.now() - startMs) / 1000);
             setUploadDuration(elapsed);
@@ -580,6 +587,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         hidden
                         ref={fileInputRef}
                         onChange={handleSelectFiles}
+                        accept={uploadSource === 'reference_documents' ? '.pdf' : '.docx'}
                         />
 
                         <CloudUpload sx={{ fontSize: '2.0833vw', color: '#081A33' }} /> 
@@ -590,7 +598,10 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         </Typography>
                         <Typography variant="caption" display="block" color="#515151"
                         sx={{ fontWeight: 500, fontSize: '0.625vw', mt: -1}}>
-                            DOCX format, up to 10MB
+                            {uploadSource === 'reference_documents'
+                                ? 'PDF format, up to 10MB'
+                                : 'DOCX format, up to 10MB'
+                            }
                         </Typography>
                         {stats?.last_upload_date && (
                             <Typography
