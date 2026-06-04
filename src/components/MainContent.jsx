@@ -1290,15 +1290,17 @@ const MainContent = ({
                                 <IconButton
                                 onClick={() => setShowSimilarityPanel(prev => !prev)}
                                 sx={{
-                                    color: '#FFD95C',
-                                    backgroundColor: '#fff',
-                                    //border: '1px solid #51515133',
+                                    bgcolor: '#FFD95C',
+                                    color: '#515151',
                                     width: '2.25vw',
                                     height: showSimilarityPanel ? '100%' : '2.25vw',
                                     borderRadius: '8px',
                                     ml: 2,
-                                    //boxShadow: '0px 2px 5px rgba(0,0,0,0.35)'
-                                    boxShadow: '2px 2px 8px #33323240',
+                                    boxShadow: '0px 2px 5px rgba(0,0,0,0.35)',
+                                    //boxShadow: '2px 2px 8px #33323240',
+                                    '&:hover': {
+                                        bgcolor: '#FFCB42',
+                                    },
                                 }}
                                 >
                                     <SpeedIcon sx={{ fontSize: '1.0417vw' }}/>
@@ -1311,6 +1313,7 @@ const MainContent = ({
                                 p: '0.5rem',
                                 boxSizing: 'border-box',
                                 backgroundColor: '#fff',
+                                border: '1px solid #5151517f',
                                 borderRadius: '8px',
                                 boxShadow: '2px 2px 8px #9A9A9A40',
                                 display: showSimilarityPanel ? 'flex' : 'none',
