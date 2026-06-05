@@ -442,7 +442,9 @@ const Sidebar = ({
                 PaperProps={{
                     sx: {
                         borderRadius: 2,
-                        width: 500,
+                        width: '100%',
+                        maxWidth: 500,
+                        mx: 2,
                         px: 3,
                         py: 4,
                         bgcolor: '#F5F7FA',
@@ -465,7 +467,7 @@ const Sidebar = ({
                         }
                     }}
                 >
-                    <CloseIcon />
+                    <CloseIcon sx={{ fontSize: '1.25rem' }} />
                 </IconButton>
 
                 <DialogContent 
@@ -473,22 +475,22 @@ const Sidebar = ({
                         display: 'flex', 
                         flexDirection: 'column', 
                         alignItems: 'center',
-                        gap: 2.5,
+                        gap: 1.5,
                         p: 0 
                     }}
                 >
                     {/* Top Center Profile Circle */}
                     <Avatar 
                         sx={{ 
-                            width: 80, 
-                            height: 80, 
+                            width: '4.167rem', 
+                            height: '4.167rem', 
                             bgcolor: '#0088d7',
                             mb: 1
                         }}
                     />
 
                     {/* 3 Static Display Fields */}
-                    <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 2 }}>
+                    <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 1.5 }}>
                         
                         {/* Field: Name */}
                         <Box>
@@ -496,7 +498,7 @@ const Sidebar = ({
                                 sx={{ 
                                     color: '#0088d7', 
                                     fontWeight: 500, 
-                                    fontSize: '0.95rem',
+                                    fontSize: '0.85rem',
                                     mb: 0.5 
                                 }}
                             >
@@ -519,7 +521,7 @@ const Sidebar = ({
                                 sx={{ 
                                     color: '#0088d7', 
                                     fontWeight: 500, 
-                                    fontSize: '0.95rem',
+                                    fontSize: '0.85rem',
                                     mb: 0.5 
                                 }}
                             >
@@ -542,7 +544,7 @@ const Sidebar = ({
                                 sx={{ 
                                     color: '#0088d7', 
                                     fontWeight: 500, 
-                                    fontSize: '0.95rem',
+                                    fontSize: '0.85rem',
                                     mb: 0.5 
                                 }}
                             >
@@ -572,7 +574,9 @@ const Sidebar = ({
                 PaperProps={{
                     sx: {
                         borderRadius: 2,
-                        width: 500,
+                        width: '100%',
+                        maxWidth: 500,
+                        mx: 2,
                         px: 3,
                         pt: 5, // Extra top padding to ensure typography avoids the close button
                         pb: 4,
@@ -596,14 +600,14 @@ const Sidebar = ({
                         }
                     }}
                 >
-                    <CloseIcon />
+                    <CloseIcon sx={{ fontSize: '1.25rem' }} />
                 </IconButton>
 
                 <DialogContent sx={{ p: 0 }}>
                     <Typography 
                         sx={{ 
                             color: '#687382', // Matching your secondary text color accent
-                            fontSize: '1rem', 
+                            fontSize: '0.95rem', 
                             lineHeight: 1.6,
                             textAlign: 'center'
                         }}
