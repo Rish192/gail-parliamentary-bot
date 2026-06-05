@@ -1760,7 +1760,7 @@ const MainContent = ({
                                     }}
                                 />
 
-                                <Tooltip title="Date Filter" placement="top" arrow>
+                                {/* <Tooltip title="Date Filter" placement="top" arrow>
                                     <IconButton
                                         ref={filterButtonRef}
                                         onClick={handleFilterIconClick}
@@ -1778,7 +1778,7 @@ const MainContent = ({
                                         >
                                         <CalendarMonthIcon sx={{ fontSize: '1.0417vw' }} />
                                     </IconButton>
-                                </Tooltip>
+                                </Tooltip> */}
                                 <Box sx={{ position: 'relative', display: 'inline-block' }}>
 
                                     <IconButton

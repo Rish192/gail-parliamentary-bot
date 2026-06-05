@@ -81,24 +81,36 @@ const DocumentIngestion = ({ open, onToggle }) => {
     const [uploadDuration, setUploadDuration] = useState(5);
 
     const [selectedDate, setSelectedDate] = useState('');
-    const [tempDate, setTempDate] = useState(''); // Holds selection before Apply is clicked
+    const [tempDate, setTempDate] = useState('');
+    const [startDate, setStartDate] = useState('');
+    const [endDate, setEndDate] = useState('');
+    const [tempStartDate, setTempStartDate] = useState('');
+    const [tempEndDate, setTempEndDate] = useState('');
     const [calendarAnchor, setCalendarAnchor] = useState(null);
 
     const handleOpenCalendar = (event) => {
-        setTempDate(selectedDate); // Initialize temp selection with current filter
+        //setTempDate(selectedDate); // Initialize temp selection with current filter
+        setTempStartDate(startDate);
+        setTempEndDate(endDate);
         setCalendarAnchor(event.currentTarget);
     };
 
     const handleCloseCalendar = () => setCalendarAnchor(null);
 
     const handleApplyDate = () => {
-        setSelectedDate(tempDate); // Commit selection to real filter state
+        //setSelectedDate(tempDate); // Commit selection to real filter state
+        setStartDate(tempStartDate);
+        setEndDate(tempEndDate);
         handleCloseCalendar();
     };
 
     const handleClearDate = () => {
-        setSelectedDate('');
-        setTempDate('');
+        // setSelectedDate('');
+        // setTempDate('');
+        setStartDate('');
+        setEndDate('');
+        setTempStartDate('');
+        setTempEndDate('');
         handleCloseCalendar();
     };
 
@@ -979,7 +991,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         />
 
                         {/* Selected Date Tag Display (Left side of Calendar Icon) */}
-                        {selectedDate && (
+                        {/* {selectedDate && (
                             <Box 
                                 sx={{ 
                                     display: 'flex', 
@@ -1004,21 +1016,21 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                     <ClearIcon sx={{ fontSize: '0.9vw' }} />
                                 </IconButton>
                             </Box>
-                        )}
+                        )} */}
 
                         {/* Calendar Action Button */}
                         <IconButton
                             size="small"
                             onClick={handleOpenCalendar}
                             sx={{
-                                bgcolor: selectedDate ? '#0088d7' : '#0088D614',
-                                color: selectedDate ? '#fff' : '#676767',
+                                bgcolor: (startDate || endDate) ? '#0088d7' : '#0088D614',
+                                color: (startDate || endDate) ? '#fff' : '#676767',
                                 borderRadius: 2,
                                 p: '6px',
                                 boxShadow: '0px 2px 8px #76767640',
-                                border: selectedDate ? '1px solid #008cff' : '1px solid rgba(255, 255, 255, 0.2)',
+                                border: (startDate || endDate) ? '1px solid #008cff' : '1px solid rgba(255, 255, 255, 0.2)',
                                 '&:hover': {
-                                    bgcolor: selectedDate ? '#0072b1' : 'rgba(0, 136, 214, 0.15)',
+                                    bgcolor: (startDate || endDate) ? '#0072b1' : 'rgba(0, 136, 214, 0.15)',
                                 }
                             }}
                         >
@@ -1040,12 +1052,45 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                     borderRadius: 2,
                                     bgcolor: '#fff',
                                     display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: 1
+                                    gap: 1.5
                                 }
                             }}
                         >
-                            <input
+                            <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                                <Typography variant="caption" sx={{ color: '#515151', fontWeight: 600 }}>Start Date</Typography>
+                                <input
+                                    type="date"
+                                    value={tempStartDate}
+                                    onChange={(e) => setTempStartDate(e.target.value)}
+                                    style={{
+                                        padding: '6px 10px',
+                                        borderRadius: '6px',
+                                        border: '1px solid #008cff',
+                                        fontFamily: 'inherit',
+                                        fontSize: '14px',
+                                        outline: 'none',
+                                        color: '#515151'
+                                    }}
+                                />
+                            </Box>
+                            <Box sx={{ display: 'flex', flexDirection: 'column', mt: 0.5 }}>
+                                <Typography variant="caption" sx={{ color: '#515151', fontWeight: 600 }}>End Date</Typography>
+                                <input
+                                    type="date"
+                                    value={tempEndDate}
+                                    onChange={(e) => setTempEndDate(e.target.value)}
+                                    style={{
+                                        padding: '6px 10px',
+                                        borderRadius: '6px',
+                                        border: '1px solid #008cff',
+                                        fontFamily: 'inherit',
+                                        fontSize: '14px',
+                                        outline: 'none',
+                                        color: '#515151'
+                                    }}
+                                />
+                            </Box>
+                            {/* <input
                                 type="date"
                                 value={tempDate}
                                 onChange={(e) => setTempDate(e.target.value)} // Updates transient staging selection safely
@@ -1058,17 +1103,18 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                     outline: 'none',
                                     color: '#515151'
                                 }}
-                            />
+                            /> */}
                             <Button 
                                 variant="contained" 
-                                disabled={!tempDate}
+                                disabled={!tempStartDate || !tempEndDate}
                                 onClick={handleApplyDate}
                                 sx={{ 
                                     borderRadius: 2,
                                     textTransform: 'none',
                                     px: 2,
                                     py: 0.5,
-                                    ml: 1,
+                                    mt: 0.5,
+                                    
                                     fontWeight: 500,
                                     fontSize: '0.75rem', 
                                     bgcolor: '#0088d7',
@@ -1081,6 +1127,34 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             </Button>
                         </Menu>
                     </Box>
+                    {(startDate || endDate) && (
+                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 1, width: '100%' }}>
+                            <Box 
+                                sx={{ 
+                                    display: 'flex', 
+                                    alignItems: 'center', 
+                                    gap: 0.5, 
+                                    bgcolor: '#0088d7', 
+                                    color: '#fff', 
+                                    px: 1, 
+                                    py: 0.5, 
+                                    borderRadius: 2,
+                                    boxShadow: '0px 2px 6px rgba(0, 136, 214, 0.3)',
+                                }}
+                            >
+                                <Typography sx={{ fontSize: '0.75vw', fontWeight: 500, whiteSpace: 'nowrap' }}>
+                                    Range: {startDate ? startDate.split('-').reverse().join('-') : '...'} to {endDate ? endDate.split('-').reverse().join('-') : '...'}
+                                </Typography>
+                                <IconButton 
+                                    size="small" 
+                                    onClick={() => { setStartDate(''); setEndDate(''); }}
+                                    sx={{ p: 0, color: '#fff', '&:hover': { color: '#f08a8a' } }}
+                                >
+                                    <ClearIcon sx={{ fontSize: '0.9vw' }} />
+                                </IconButton>
+                            </Box>
+                        </Box>
+                    )}
                     
                     <Box
                         sx={{
@@ -1106,26 +1180,39 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 docs = Object.values(documentList).flat();
                             }
 
+                            const parseDocDate = (name) => {
+                                const docDateStr = getDocDate(name);
+                                if (!docDateStr) return new Date(0);
+
+                                if (docDateStr.includes('-') && docDateStr.split('-')[0].length === 2) {
+                                    const [d, m, y] = docDateStr.split('-');
+                                    return new Date(`${y}-${m}-${d}`);
+                                }
+                                return new Date(docDateStr);
+                            };
+
                             return (
                                 <List sx={{ px: 0, mb: 1 }}>
                                     {docs
+                                        .sort((a, b) => parseDocDate(b) - parseDocDate(a)) // Sort by descending date
                                         .filter(name => name.toLowerCase().includes(searchTerm.toLowerCase()))
                                         .filter(name => {
-                                            if (!selectedDate) return true; 
-                                            
-                                            const docDateStr = getDocDate(name); 
-                                            if (!docDateStr) return false;
+                                            if (!startDate && !endDate) return true;
 
-                                            let docDate;
-                                            if (docDateStr.includes('-') && docDateStr.split('-')[0].length === 2) {
-                                                const [d, m, y] = docDateStr.split('-');
-                                                docDate = new Date(`${y}-${m}-${d}`).toDateString();
-                                            } else {
-                                                docDate = new Date(docDateStr).toDateString();
+                                            const targetDocDate = parseDocDate(name);
+                                            targetDocDate.setHours(0,0,0,0);
+
+                                            if (startDate) {
+                                                const startCompare = new Date(startDate);
+                                                startCompare.setHours(0,0,0,0);
+                                                if (targetDocDate < startCompare) return false;
                                             }
 
-                                            const filterDate = new Date(selectedDate).toDateString();
-                                            return docDate === filterDate;
+                                            if (endDate) {
+                                                const endCompare = new Date(endDate);
+                                                endCompare.setHours(0,0,0,0);
+                                                if (targetDocDate > endCompare) return false;
+                                            } return true;
                                         })
                                         .map(name => (
                                             <ListItem
