@@ -94,29 +94,35 @@ const Sidebar = ({
         }
     };
 
-    const handleMenuItemClick = (item, event) => {
-        if (item.text === 'Profile') {
+    const handleMenuItemClick = (itemOrType, event) => {
+        const isObject = typeof itemOrType === 'object' && itemOrType !== null;
+        const itemText = isObject ? itemOrType.text : '';
+        const menuType = isObject ? itemOrType.type : itemOrType;
+
+        if (itemText === 'Profile') {
             setAnchorEl(event.currentTarget);
+            return;
         }
-        if (item.text === 'Support') {
+        
+        if (itemText === 'Support') {
             setOpenSupportDialog(true);
             return;
         }
 
-        const menuType = item.type;
-        
         if (menuType === 'TOGGLE_NOTEPAD') {
-            if (typeof onNotepadToggle === 'function') onNotepadToggle()
-            return
+            if (typeof onNotepadToggle === 'function') onNotepadToggle();
+            return;
         }
+        
         if (menuType === 'NEW_SESSION') {
-            if (typeof onMenuClick === 'function') onMenuClick('NEW_SESSION')
-            return
+            if (typeof onMenuClick === 'function') onMenuClick('NEW_SESSION');
+            return;
         }
+        
         if (menuType !== MenuType.NONE && typeof onMenuClick === 'function') {
-            onMenuClick(menuType)
+            onMenuClick(menuType);
         }
-    }
+    };
 
     const menuPaperSx = {
         mt: '0vh',
