@@ -357,7 +357,6 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     zIndex: 1100,
                 }}
             >
-
                 <Box sx={{
                     p: 1,
                     position: 'relative',
@@ -1274,88 +1273,88 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                             </ListItem>
                                         ))}
                                 </List>
-                                <Dialog
-                                    open={openDeleteDialog}
-                                    onClose={() => setOpenDeleteDialog(false)}
-                                    container={() => panelRef.current}
-                                    disablePortal
-                                    BackdropProps={{ sx: { backgroundColor: 'rgba(255, 255, 255, 0)' , backdropFilter: 'blur(1px)',
-                                        position: 'absolute',
-                                        inset: 0,
-                                    } }}
-                                    PaperProps={{
-                                        sx: {
-                                            borderRadius: 2,
-                                            width: '80%',
-                                            maxWidth: 400,
-                                            px: 1,
-                                            bgcolor: '#F5F7FA',        // or whatever light grey
-                                            boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
-                                        }
-                                    }}  
-                                >
-                                    <DialogTitle
-                                    sx={{
-                                        display: 'flex',
-                                        flexDirection: 'row',
-                                        alignItems: 'center',
-                                        textAlign: 'center',
-                                        justifyContent: 'center',
-                                        pb: 0.5,
-                                        color: '#687382',
-                                    }}>
-                                        <Delete/> Delete Document?</DialogTitle>
-                                    <DialogContent
-                                    sx={{
-                                        display: 'flex',
-                                        flexDirection: 'row',
-                                        alignItems: 'center',
-                                        textAlign: 'center',
-                                        justifyContent: 'center',
-                                        color: '#687382',
-                                        }}>
-                                        <Typography>Are you sure you want to delete this document?</Typography>
-                                    </DialogContent>
-                                    <DialogActions
-                                    sx={{
-                                        display: 'flex',
-                                        flexDirection: 'row',
-                                        alignItems: 'center',
-                                        textAlign: 'center',
-                                        justifyContent: 'center',
-                                        mt:-2,
-                                        mb:1,
-                                        }}>
-                                        <Button 
-                                            sx={{
-                                            color: '#687382',
-                                            width: 200,
-                                            borderRadius: 999,
-                                            }}
-                                            onClick={() => setOpenDeleteDialog(false)}>Cancel</Button>
-                                        <Button
-                                        variant="contained"
-                                        sx={{
-                                            backgroundColor: '#0088d7',
-                                            py: 1,
-                                            width: 200,
-                                            borderRadius: 999,
-                                            color: '#fff',
-                                            '&:hover': {
-                                            backgroundColor: '#0072b1',
-                                            }
-                                        }}
-                                        onClick={confirmDeleteDoc}
-                                        >
-                                        Delete
-                                        </Button>
-                                    </DialogActions>
-                                </Dialog>
                                 </>
                             );
                         })()}
                     </Box>
                 </Box>
+                <Dialog
+                    open={openDeleteDialog}
+                    onClose={() => setOpenDeleteDialog(false)}
+                    container={() => panelRef.current}
+                    disablePortal
+                    BackdropProps={{ sx: { backgroundColor: 'rgba(255, 255, 255, 0)' , backdropFilter: 'blur(1px)',
+                        position: 'absolute',
+                        inset: 0,
+                    } }}
+                    PaperProps={{
+                        sx: {
+                            borderRadius: 2,
+                            width: '80%',
+                            maxWidth: 400,
+                            px: 1,
+                            bgcolor: '#F5F7FA',        // or whatever light grey
+                            boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
+                        }
+                    }}  
+                >
+                    <DialogTitle
+                    sx={{
+                        display: 'flex',
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        textAlign: 'center',
+                        justifyContent: 'center',
+                        pb: 0.5,
+                        color: '#687382',
+                    }}>
+                        <Delete/> Delete Document?</DialogTitle>
+                    <DialogContent
+                    sx={{
+                        display: 'flex',
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        textAlign: 'center',
+                        justifyContent: 'center',
+                        color: '#687382',
+                        }}>
+                        <Typography>Are you sure you want to delete this document?</Typography>
+                    </DialogContent>
+                    <DialogActions
+                    sx={{
+                        display: 'flex',
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        textAlign: 'center',
+                        justifyContent: 'center',
+                        mt:-2,
+                        mb:1,
+                        }}>
+                        <Button 
+                            sx={{
+                            color: '#687382',
+                            width: 200,
+                            borderRadius: 999,
+                            }}
+                            onClick={() => setOpenDeleteDialog(false)}>Cancel</Button>
+                        <Button
+                        variant="contained"
+                        sx={{
+                            backgroundColor: '#0088d7',
+                            py: 1,
+                            width: 200,
+                            borderRadius: 999,
+                            color: '#fff',
+                            '&:hover': {
+                            backgroundColor: '#0072b1',
+                            }
+                        }}
+                        onClick={confirmDeleteDoc}
+                        >
+                        Delete
+                        </Button>
+                    </DialogActions>
+                </Dialog>
             </Paper>
         </>
     )
