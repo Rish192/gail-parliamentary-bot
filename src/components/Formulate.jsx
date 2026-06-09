@@ -917,6 +917,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                     const note = {
                                                     title,
                                                     content: formatResponse(content),
+                                                    sources: content?.sources,
                                                     date: new Date().toLocaleDateString('en-GB'),
                                                     };
                                                     const key = `savedQuery_${Date.now()}`;
@@ -940,6 +941,26 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                     <ContentCopy sx={{ fontSize: '0.833vw' }} />
                                                 </IconButton>
                                                 </Tooltip>
+                                                <Tooltip title="Download PDF" arrow>
+                                                <IconButton size="small"
+                                                onClick={() => {
+                                                    const title = lastLocalQuery
+                                                        || originalQuery
+                                                        || messages[index - 1]?.content
+                                                        || 'GAIL Response'
+                                                    downloadAnswerAsPdf({
+                                                        response: content,
+                                                        formatResponse,
+                                                        sources: content?.sources,
+                                                        title,
+                                                        filename: `${title || 'gail-answer'}.pdf`,
+                                                    })
+                                                }}
+                                                sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}
+                                                >
+                                                    <BookmarkBorderIcon sx={{ fontSize: '0.833vw' }} />
+                                                </IconButton>
+                                                </Tooltip>
                                                 <Tooltip title="Save" arrow>
                                                 <IconButton
                                                     size="small"
@@ -953,6 +974,7 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                     const note = {
                                                     title,
                                                     content: formatResponse(content),
+                                                    sources: content?.sources,
                                                     date: new Date().toLocaleDateString('en-GB'),
                                                     };
                                                     const key = `savedQuery_${Date.now()}`;
@@ -962,25 +984,6 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                 }}
                                                 >
                                                     <Download sx={{ fontSize: '0.833vw' }} />
-                                                </IconButton>
-                                                </Tooltip>
-                                                <Tooltip title="Download PDF" arrow>
-                                                <IconButton size="small"
-                                                onClick={() => {
-                                                    const title = lastLocalQuery
-                                                        || originalQuery
-                                                        || messages[index - 1]?.content
-                                                        || 'GAIL Response'
-                                                    downloadAnswerAsPdf({
-                                                        response: content,
-                                                        formatResponse,
-                                                        title,
-                                                        filename: `${title || 'gail-answer'}.pdf`,
-                                                    })
-                                                }}
-                                                sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}
-                                                >
-                                                    <BookmarkBorderIcon sx={{ fontSize: '0.833vw' }} />
                                                 </IconButton>
                                                 </Tooltip>
                                                 <Tooltip title={isSpeakingThisMessage ? 'Stop speaker' : 'Speaker'} arrow>

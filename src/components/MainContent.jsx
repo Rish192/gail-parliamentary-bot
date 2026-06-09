@@ -1090,6 +1090,7 @@ const MainContent = ({
                                                                         downloadAnswerAsPdf({
                                                                             response: content,
                                                                             formatResponse,
+                                                                            sources: content?.sources,
                                                                             title,
                                                                             filename: `${title || 'gail-answer'}.pdf`,
                                                                         })
@@ -1110,6 +1111,7 @@ const MainContent = ({
                                                                         const note = {
                                                                             title,
                                                                             content: formatResponse(content),
+                                                                            sources: content?.sources || content?.document_name || content?.document,
                                                                             date: new Date().toLocaleDateString("en-GB"),
                                                                         };
                                                                         const key = `savedQuery_${Date.now()}`;

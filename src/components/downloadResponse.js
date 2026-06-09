@@ -14,6 +14,75 @@ const cleanInlineText = (text) => String(text || '')
     .replace(/[ \t]+/g, ' ')
     .trim()
 
+const getFilenameFromValue = (value) => {
+    const clean = cleanInlineText(value)
+        .replace(/^filename\s*:\s*/i, '')
+        .replace(/^file\s*name\s*:\s*/i, '')
+        .replace(/^document\s*name\s*:\s*/i, '')
+        .replace(/^view\s+document\s*\d*\s*/i, '')
+        .trim()
+
+    if (!clean) return ''
+
+    try {
+        const parsedUrl = new URL(clean)
+        const pathName = decodeURIComponent(parsedUrl.pathname || '')
+        return pathName.split('/').filter(Boolean).pop() || clean
+    } catch {
+        return clean.split(/[\\/]/).filter(Boolean).pop() || clean
+    }
+}
+
+const normalizeSources = (sources = []) => {
+    const list = Array.isArray(sources) ? sources : [sources]
+    return [...new Set(list
+        .map(source => {
+            if (!source) return ''
+            if (typeof source === 'string') return getFilenameFromValue(source)
+
+            return getFilenameFromValue(
+                source.document_name
+                || source.filename
+                || source.file_name
+                || source.name
+                || source.title
+                || source.document
+                || source.document_link
+                || source.url
+            )
+        })
+        .map(source => cleanInlineText(source))
+        .filter(source => source && !/^view\s+document/i.test(source)))]
+}
+
+const extractSourcesFromText = (text) => {
+    const value = String(text || '')
+    const sources = []
+
+    const documentNameMatches = value.matchAll(/document\s+name\s*:\s*([^\n<]+)/gi)
+    for (const match of documentNameMatches) {
+        sources.push(match[1])
+    }
+
+    const filenameMatches = value.matchAll(/file\s*name\s*:\s*([^\n<]+)/gi)
+    for (const match of filenameMatches) {
+        sources.push(match[1])
+    }
+
+    const sourcesBlock = value.match(/(?:references|sources)\s*:\s*([\s\S]*)/i)?.[1] || ''
+    sourcesBlock
+        .split('\n')
+        .map(line => line.replace(/\[[^\]]*view document[^\]]*\]\([^)]+\)/ig, ''))
+        .forEach(line => {
+            const fileMatch = line.match(/(?:filename|file\s*name|document\s*name)\s*:\s*(.+)/i)
+            if (fileMatch) {
+                sources.push(fileMatch[1])
+            }
+        })
+
+    return normalizeSources(sources)
+}
+
 const cleanMarkdownText = (text) => String(text || '')
     .replace(/\r\n/g, '\n')
     .replace(/<br\s*\/?>/gi, '\n')
@@ -46,6 +115,31 @@ const getDownloadText = (response, formatResponse) => {
     return cleanMarkdownText(extractAnswerOrFullText(formatted))
 }
 
+const getDownloadSources = (response, formatResponse, sources) => {
+    const explicitSources = normalizeSources(sources)
+    if (explicitSources.length) return explicitSources
+
+    const responseSources = []
+    if (response && typeof response === 'object') {
+        responseSources.push(...normalizeSources(response.sources))
+        responseSources.push(...normalizeSources(response.document_name))
+        responseSources.push(...normalizeSources(response.filename))
+        responseSources.push(...normalizeSources(response.file_name))
+        responseSources.push(...normalizeSources(response.document))
+    }
+
+    const formatted = formatResponse
+        ? String(formatResponse(response) || '')
+        : typeof response === 'string'
+            ? response
+            : ''
+
+    return normalizeSources([
+        ...responseSources,
+        ...extractSourcesFromText(formatted),
+    ])
+}
+
 const sanitizeFilename = (value) => String(value || 'gail-answer')
     .replace(/[<>:"/\\|?*\x00-\x1F]/g, '')
     .replace(/\s+/g, '-')
@@ -56,10 +150,12 @@ const sanitizeFilename = (value) => String(value || 'gail-answer')
 export const downloadAnswerAsPdf = ({
     response,
     formatResponse,
+    sources,
     title = 'GAIL Response',
     filename = 'gail-answer.pdf',
 }) => {
     const answerText = getDownloadText(response, formatResponse)
+    const sourceNames = getDownloadSources(response, formatResponse, sources)
 
     if (!answerText) {
         alert('No answer text found to download.')
@@ -100,7 +196,7 @@ export const downloadAnswerAsPdf = ({
         const lines = pdf.splitTextToSize(clean, width)
         lines.forEach(line => {
             ensureSpace(lineHeight)
-            pdf.text(line, x, y)
+            pdf.text(line, x, y, { align: 'left' })
             y += lineHeight
         })
         y += after
@@ -111,7 +207,7 @@ export const downloadAnswerAsPdf = ({
     const titleLines = pdf.splitTextToSize(cleanInlineText(title), maxLineWidth)
     titleLines.forEach(line => {
         ensureSpace(7)
-        pdf.text(line, margin, y)
+        pdf.text(line, margin, y, { align: 'left' })
         y += 7
     })
 
@@ -183,6 +279,23 @@ export const downloadAnswerAsPdf = ({
             after: 3,
         })
     })
+
+    if (sourceNames.length) {
+        y += 4
+        addWrappedText({
+            text: 'Sources:',
+            fontStyle: 'bold',
+            after: 1,
+        })
+        sourceNames.forEach(source => {
+            addWrappedText({
+                text: source,
+                x: margin + 4,
+                width: maxLineWidth - 4,
+                after: 1,
+            })
+        })
+    }
 
     const safeFilename = filename.endsWith('.pdf')
         ? `${sanitizeFilename(filename.slice(0, -4))}.pdf`
