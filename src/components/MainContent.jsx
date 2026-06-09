@@ -392,6 +392,14 @@ const MainContent = ({
             });
     };
 
+    const getQuestionTitleForMessage = (messageIndex, fallback = 'GAIL Response') => {
+        for (let i = messageIndex - 1; i >= 0; i -= 1) {
+            if (messages[i]?.type === 'user' && messages[i]?.content) {
+                return messages[i].content;
+            }
+        }
+        return fallback;
+    };
 
     useEffect(() => {
         let widest = 0
@@ -1078,8 +1086,7 @@ const MainContent = ({
                                                                 <IconButton
                                                                     size="small"
                                                                     onClick={() => {
-                                                                        const prev = messages[index - 2] || messages[index - 1]
-                                                                        const title = prev?.content || 'GAIL Response'
+                                                                        const title = getQuestionTitleForMessage(index)
                                                                         downloadAnswerAsPdf({
                                                                             response: content,
                                                                             formatResponse,
@@ -1097,8 +1104,9 @@ const MainContent = ({
                                                                     size="small"
                                                                     onClick={() => {
                                                                         // Grab the immediately preceding user message as the title
-                                                                        const prev = messages[index - 2];
-                                                                        const title = `${prev?.content || 'Saved Query'} Response ${msg.currentPage + 1}/${msg.pages.length}`;
+                                                                        //const prev = messages[index - 2];
+                                                                        //const title = `${prev?.content || 'Saved Query'} Response ${msg.currentPage + 1}/${msg.pages.length}`;
+                                                                        const title = getQuestionTitleForMessage(index, 'Saved Query');
                                                                         const note = {
                                                                             title,
                                                                             content: formatResponse(content),
