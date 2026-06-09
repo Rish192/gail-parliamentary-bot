@@ -61,7 +61,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
     const [searchTerm, setSearchTerm] = useState('')
     const [documentList, setDocumentList] = useState({})
     //const categoryOptions = ['All', 'Lok Sabha', 'Rajya Sabha', 'COPU', 'Standing Committee']
-    const [categoryOptions, setCategoryOptions] = useState(['All', 'Lok Sabha', 'Rajya Sabha', 'COPU', 'Standing Committee', 'Reference Documents'])
+    const [categoryOptions, setCategoryOptions] = useState(['All', 'Lok Sabha', 'Rajya Sabha', 'COPU', 'Standing Committee', 'Reference Document'])
     const [selectedCategory, setSelectedCategory] = useState('All')
     const [uploadSource,   setUploadSource]   = useState('lok_sabha')
     const [selectedFiles, setSelectedFiles] = useState([])
@@ -145,19 +145,46 @@ const DocumentIngestion = ({ open, onToggle }) => {
     };
 
     const handleDeleteDoc = async (docName) => {
-    try {
+        try {
+            const normalize = (str) => str ? str.replace(/\.pdf$/i, '').trim().toLowerCase() : '';
+            const normalizedDocName = normalize(docName);
+
+            const isReferenceDoc = Object.keys(documentList).some(key => {
+                const normalizedKey = key.replace(/_/g, ' ').trim().toLowerCase();
+                if (normalizedKey === 'reference document' || normalizedKey === 'reference documents') {
+                    const arr = documentList[key] || [];
+                    return arr.some(name => normalize(name) === normalizedDocName);
+                }
+                return false;
+            }) || rawDocuments.some(d => {
+                const normalizedType = d.document_type ? d.document_type.replace(/_/g, ' ').trim().toLowerCase() : '';
+                return normalize(d.document_name) === normalizedDocName && 
+                    (normalizedType === 'reference document' || normalizedType === 'reference documents');
+            });
+            
+            const endpoint = isReferenceDoc
+                ? 'deactivate-reference-documents' 
+                : 'deactivate-documents';
+            
+            let payloadDocName = docName;
+            if (isReferenceDoc && !payloadDocName.toLowerCase().endsWith('.pdf')) {
+                payloadDocName = `${payloadDocName}.pdf`;
+            }
+            console.log(endpoint);
+            console.log(payloadDocName);
+
             await axios.post(
-                `${import.meta.env.VITE_CHAT_API_URL}/deactivate-documents`,
-                { document_names: [docName] }
+                `${import.meta.env.VITE_CHAT_API_URL}/${endpoint}`,
+                { document_names: [payloadDocName] }
             );
-        } catch (error) {
+        } catch(error) {
             console.error('Error deactivating document', error);
         } finally {
             setOpenDeleteDialog(false);
             setDialogDocName(null);
             await fetchDocuments();
-    }
-};
+        }
+    };
 
     const confirmDeleteDoc = () => {
     if (dialogDocName) {
@@ -251,22 +278,24 @@ const DocumentIngestion = ({ open, onToggle }) => {
             return
         }
 
-        const isReferenceDoc = uploadSource === 'reference_documents';
+        const isReferenceDoc = uploadSource === 'reference_document';
 
+        const startMs = Date.now();
         const formData = new FormData()
         filesToUpload.forEach(f => formData.append('files', f))
         let uploadUrl = `${import.meta.env.VITE_CHAT_API_URL}/upload-docs`;
 
         if (isReferenceDoc) {
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
             uploadUrl = `${import.meta.env.VITE_CHAT_API_URL}/upload_docs_draft_response`;
             formData.append('document_link', null);
-            formData.append('report_date', null);
+            formData.append('report_date', formattedDate);
         } else {
             const formattedSource = uploadSource.toLowerCase().replace(/_/g, ' ');
             formData.append('source', formattedSource)
         }
 
-        const startMs = Date.now();
         try {
             setUploadStatus('loading')
             setUploadSnackOpen(true)
@@ -624,7 +653,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         hidden
                         ref={fileInputRef}
                         onChange={handleSelectFiles}
-                        accept={uploadSource === 'reference_documents' ? '.pdf' : '.docx'}
+                        accept={uploadSource === 'reference_document' ? '.pdf' : '.docx'}
                         />
 
                         <CloudUpload sx={{ fontSize: '2.0833vw', color: '#081A33' }} /> 
@@ -635,7 +664,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         </Typography>
                         <Typography variant="caption" display="block" color="#515151"
                         sx={{ fontWeight: 500, fontSize: '0.625vw', mt: -1}}>
-                            {uploadSource === 'reference_documents'
+                            {uploadSource === 'reference_document'
                                 ? 'PDF format, up to 10MB'
                                 : 'DOCX format, up to 10MB'
                             }
@@ -1192,6 +1221,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             };
 
                             return (
+                                <>
                                 <List sx={{ px: 0, mb: 1 }}>
                                     {docs
                                         .sort((a, b) => parseDocDate(b) - parseDocDate(a)) // Sort by descending date
@@ -1264,7 +1294,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                                         </Typography>
                                                     )}
                                                 </Box>
-
+                                                
                                                 <IconButton 
                                                     size="small"
                                                     onClick={e => {
@@ -1280,6 +1310,84 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                             </ListItem>
                                         ))}
                                 </List>
+                                <Dialog
+                                    open={openDeleteDialog}
+                                    onClose={() => setOpenDeleteDialog(false)}
+                                    container={() => panelRef.current}
+                                    disablePortal
+                                    BackdropProps={{ sx: { backgroundColor: 'rgba(255, 255, 255, 0)' , backdropFilter: 'blur(1px)',
+                                        position: 'absolute',
+                                        inset: 0,
+                                    } }}
+                                    PaperProps={{
+                                        sx: {
+                                            borderRadius: 2,
+                                            width: '80%',
+                                            maxWidth: 400,
+                                            px: 1,
+                                            bgcolor: '#F5F7FA',        // or whatever light grey
+                                            boxShadow: '0px 4px 8px rgba(18,18,18,0.25)',
+                                        }
+                                    }}  
+                                >
+                                    <DialogTitle
+                                    sx={{
+                                        display: 'flex',
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        textAlign: 'center',
+                                        justifyContent: 'center',
+                                        pb: 0.5,
+                                        color: '#687382',
+                                    }}>
+                                        <Delete/> Delete Document?</DialogTitle>
+                                    <DialogContent
+                                    sx={{
+                                        display: 'flex',
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        textAlign: 'center',
+                                        justifyContent: 'center',
+                                        color: '#687382',
+                                        }}>
+                                        <Typography>Are you sure you want to delete this document?</Typography>
+                                    </DialogContent>
+                                    <DialogActions
+                                    sx={{
+                                        display: 'flex',
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        textAlign: 'center',
+                                        justifyContent: 'center',
+                                        mt:-2,
+                                        mb:1,
+                                        }}>
+                                        <Button 
+                                            sx={{
+                                            color: '#687382',
+                                            width: 200,
+                                            borderRadius: 999,
+                                            }}
+                                            onClick={() => setOpenDeleteDialog(false)}>Cancel</Button>
+                                        <Button
+                                        variant="contained"
+                                        sx={{
+                                            backgroundColor: '#0088d7',
+                                            py: 1,
+                                            width: 200,
+                                            borderRadius: 999,
+                                            color: '#fff',
+                                            '&:hover': {
+                                            backgroundColor: '#0072b1',
+                                            }
+                                        }}
+                                        onClick={confirmDeleteDoc}
+                                        >
+                                        Delete
+                                        </Button>
+                                    </DialogActions>
+                                </Dialog>
+                                </>
                             );
                         })()}
                     </Box>
