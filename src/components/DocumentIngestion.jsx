@@ -80,8 +80,6 @@ const DocumentIngestion = ({ open, onToggle }) => {
     const [stats, setStats] = useState(null);
     const [uploadDuration, setUploadDuration] = useState(5);
 
-    const [selectedDate, setSelectedDate] = useState('');
-    const [tempDate, setTempDate] = useState('');
     const [startDate, setStartDate] = useState('');
     const [endDate, setEndDate] = useState('');
     const [tempStartDate, setTempStartDate] = useState('');
@@ -89,7 +87,6 @@ const DocumentIngestion = ({ open, onToggle }) => {
     const [calendarAnchor, setCalendarAnchor] = useState(null);
 
     const handleOpenCalendar = (event) => {
-        //setTempDate(selectedDate); // Initialize temp selection with current filter
         setTempStartDate(startDate);
         setTempEndDate(endDate);
         setCalendarAnchor(event.currentTarget);
@@ -98,15 +95,12 @@ const DocumentIngestion = ({ open, onToggle }) => {
     const handleCloseCalendar = () => setCalendarAnchor(null);
 
     const handleApplyDate = () => {
-        //setSelectedDate(tempDate); // Commit selection to real filter state
         setStartDate(tempStartDate);
         setEndDate(tempEndDate);
         handleCloseCalendar();
     };
 
     const handleClearDate = () => {
-        // setSelectedDate('');
-        // setTempDate('');
         setStartDate('');
         setEndDate('');
         setTempStartDate('');
@@ -287,7 +281,19 @@ const DocumentIngestion = ({ open, onToggle }) => {
 
         if (isReferenceDoc) {
             const today = new Date();
-            const formattedDate = today.toISOString().split('T')[0];
+            
+            // Extracting and padding date components
+            const day = String(today.getDate()).padStart(2, '0');
+            const month = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+            const year = today.getFullYear();
+            
+            const hours = String(today.getHours()).padStart(2, '0');
+            const minutes = String(today.getMinutes()).padStart(2, '0');
+            const seconds = String(today.getSeconds()).padStart(2, '0');
+            
+            // Constructing the "DD-MM-YYYY HH:mm:ss" string
+            const formattedDate = `${day}-${month}-${year} ${hours}:${minutes}:${seconds}`;
+
             uploadUrl = `${import.meta.env.VITE_CHAT_API_URL}/upload_docs_draft_response`;
             formData.append('document_link', null);
             formData.append('report_date', formattedDate);
@@ -1019,34 +1025,6 @@ const DocumentIngestion = ({ open, onToggle }) => {
                             }}
                         />
 
-                        {/* Selected Date Tag Display (Left side of Calendar Icon) */}
-                        {/* {selectedDate && (
-                            <Box 
-                                sx={{ 
-                                    display: 'flex', 
-                                    alignItems: 'center', 
-                                    gap: 0.5, 
-                                    bgcolor: '#0088d7', 
-                                    color: '#fff', 
-                                    px: 1, 
-                                    py: 0.5, 
-                                    borderRadius: 2,
-                                    boxShadow: '0px 2px 6px rgba(0, 136, 214, 0.3)',
-                                }}
-                            >
-                                <Typography sx={{ fontSize: '0.75vw', fontWeight: 500, whiteSpace: 'nowrap' }}>
-                                    {selectedDate.split('-').reverse().join('-')}
-                                </Typography>
-                                <IconButton 
-                                    size="small" 
-                                    onClick={handleClearDate}
-                                    sx={{ p: 0, color: '#fff', '&:hover': { color: '#f08a8a' } }}
-                                >
-                                    <ClearIcon sx={{ fontSize: '0.9vw' }} />
-                                </IconButton>
-                            </Box>
-                        )} */}
-
                         {/* Calendar Action Button */}
                         <IconButton
                             size="small"
@@ -1119,20 +1097,6 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                     }}
                                 />
                             </Box>
-                            {/* <input
-                                type="date"
-                                value={tempDate}
-                                onChange={(e) => setTempDate(e.target.value)} // Updates transient staging selection safely
-                                style={{
-                                    padding: '6px 10px',
-                                    borderRadius: '6px',
-                                    border: '1px solid #008cff',
-                                    fontFamily: 'inherit',
-                                    fontSize: '14px',
-                                    outline: 'none',
-                                    color: '#515151'
-                                }}
-                            /> */}
                             <Button 
                                 variant="contained" 
                                 disabled={!tempStartDate || !tempEndDate}
