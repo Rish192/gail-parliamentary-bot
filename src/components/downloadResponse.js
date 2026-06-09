@@ -10,6 +10,7 @@ const cleanInlineText = (text) => String(text || '')
     .replace(/&gt;/g, '>')
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/[\u201c\u201d]/g, '"')
+    .replace(/[¹₹]/g, 'Rs. ')
     .replace(/[*_`>#~]/g, '')
     .replace(/[ \t]+/g, ' ')
     .trim()
@@ -23,6 +24,10 @@ const getFilenameFromValue = (value) => {
         .trim()
 
     if (!clean) return ''
+
+    if (/^[A-Za-z0-9_-]{30,}$/.test(clean) || /^view\s+document/i.test(clean)) {
+        return '';
+    }
 
     try {
         const parsedUrl = new URL(clean)
@@ -52,7 +57,7 @@ const normalizeSources = (sources = []) => {
             )
         })
         .map(source => cleanInlineText(source))
-        .filter(source => source && !/^view\s+document/i.test(source)))]
+        .filter(source => source && !/^view\s+document/i.test(source) && !/^[A-Za-z0-9_-]{30,}$/.test(source)))]
 }
 
 const extractSourcesFromText = (text) => {
@@ -77,6 +82,8 @@ const extractSourcesFromText = (text) => {
             const fileMatch = line.match(/(?:filename|file\s*name|document\s*name)\s*:\s*(.+)/i)
             if (fileMatch) {
                 sources.push(fileMatch[1])
+            } else if (line.trim().toLowerCase().endsWith('.pdf')) {
+                sources.push(line.trim());
             }
         })
 
@@ -196,7 +203,7 @@ export const downloadAnswerAsPdf = ({
         const lines = pdf.splitTextToSize(clean, width)
         lines.forEach(line => {
             ensureSpace(lineHeight)
-            pdf.text(line, x, y, { align: 'left' })
+            pdf.text(line, x, y, { charSpace: 0 })
             y += lineHeight
         })
         y += after
@@ -255,7 +262,7 @@ export const downloadAnswerAsPdf = ({
         const bulletMatch = line.match(/^[-*]\s+(.+)$/)
         if (bulletMatch) {
             addWrappedText({
-                text: `- ${bulletMatch[1]}`,
+                text: `• ${bulletMatch[1]}`,
                 x: margin + 4,
                 width: maxLineWidth - 4,
                 after: 1,
