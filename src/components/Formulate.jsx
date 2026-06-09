@@ -895,6 +895,42 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                             <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                                             {/* Left: Flag & Volume */}
                                             <Box sx={{ display: 'flex', gap: 1 }}>
+                                                {/* <Tooltip title="Copy" arrow>
+                                                <IconButton
+                                                    size="small"
+                                                    onClick={() => handleCopy(answerText, referencePage)}
+                                                    sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}
+                                                >
+                                                    <ContentCopy sx={{ fontSize: '0.833vw' }} />
+                                                </IconButton>
+                                                </Tooltip>
+                                                <Tooltip title="Save" arrow>
+                                                <IconButton
+                                                    size="small"
+                                                    sx={{ p: '2px', color: 'rgba(0, 51, 102, 1)' }}
+                                                    onClick={() => {
+                                                    // grab the immediately preceding user message as the title
+                                                    const title = lastLocalQuery
+                                                        || originalQuery
+                                                        || messages[index - 1]?.content
+                                                        || 'Saved Query'
+                                                    const note = {
+                                                    title,
+                                                    content: formatResponse(content),
+                                                    date: new Date().toLocaleDateString('en-GB'),
+                                                    };
+                                                    const key = `savedQuery_${Date.now()}`;
+                                                    localStorage.setItem(key, JSON.stringify(note));
+                                                    // let the SavedQueries pane know to reload
+                                                    window.dispatchEvent(new Event('saved-query'));
+                                                }}
+                                                >
+                                                    <Download sx={{ fontSize: '0.833vw' }} />
+                                                </IconButton>
+                                                </Tooltip> */}
+                                            </Box>
+                                            {/* Right Icons*/}
+                                            <Box sx={{ display: 'flex', gap: 1 }}>
                                                 <Tooltip title="Copy" arrow>
                                                 <IconButton
                                                     size="small"
@@ -928,9 +964,6 @@ const Formulate = ({ leftOpen ,open, onToggle, content, sources = [], layoutMode
                                                     <Download sx={{ fontSize: '0.833vw' }} />
                                                 </IconButton>
                                                 </Tooltip>
-                                            </Box>
-                                            {/* Right Icons*/}
-                                            <Box sx={{ display: 'flex', gap: 1 }}>
                                                 <Tooltip title="Download PDF" arrow>
                                                 <IconButton size="small"
                                                 onClick={() => {
