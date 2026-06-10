@@ -214,6 +214,36 @@ const DocumentIngestion = ({ open, onToggle }) => {
         }
     };
 
+    // Helper to parse "dd-mm-yyyy HH:MM:SS" securely into a real Date instance
+    const parseCustomDate = (dateStr) => {
+        if (!dateStr) return null;
+        try {
+            // Splitting "dd-mm-yyyy HH:MM:SS"
+            const [datePart, timePart] = dateStr.split(' ');
+            const [day, month, year] = datePart.split('-');
+            // Reassembling into standard ISO: "YYYY-MM-DDTHH:mm:ss"
+            return new Date(`${year}-${month}-${day}T${timePart}`);
+        } catch (e) {
+            return null;
+        }
+    };
+
+    const latestDocument = React.useMemo(() => {
+        if (!rawDocuments || rawDocuments.length === 0) return null;
+
+        // Filter out entries without a valid uploaded_at string, then find the newest one
+        return rawDocuments
+            .filter(doc => doc.uploaded_at)
+            .reduce((latest, current) => {
+                if (!latest) return current;
+                
+                const latestDate = parseCustomDate(latest.uploaded_at);
+                const currentDate = parseCustomDate(current.uploaded_at);
+                
+                return currentDate > latestDate ? current : latest;
+            }, null);
+    }, [rawDocuments]);
+
     const getDocDate = (docName) => {
         const docMeta = rawDocuments.find(d => d.document_name === docName);
         if (!docMeta || !docMeta.uploaded_at) return '';
@@ -233,8 +263,15 @@ const DocumentIngestion = ({ open, onToggle }) => {
     };
 
     useEffect(() => {
+        // collectStats();
         fetchDocuments();
-        collectStats();
+
+        // const POLLING_INTERVAL = 5000; 
+        // const intervalId = setInterval(() => {
+        //     fetchDocuments();
+        // }, POLLING_INTERVAL);
+        // // Clean up on component unmount to prevent memory leaks
+        // return () => clearInterval(intervalId);
     }, [])
 
     useEffect(() => {
@@ -245,12 +282,13 @@ const DocumentIngestion = ({ open, onToggle }) => {
 
     const handleSelectFiles = (e) => {
         const files = Array.from(e.target.files || [])
-        const tooBig = files.filter(f => f.size > 10 * 1024 * 1024)
+        const MAX_SIZE = 512 * 1024 * 1024;
+        const tooBig = files.filter(f => f.size > MAX_SIZE)
         if (tooBig.length) {
-            alert(`These file(s) exceed 10 MB and won't be added:\n${tooBig.map(f=>f.name).join('\n')}`)
+            alert(`These file(s) exceed 512 MB and won't be added:\n${tooBig.map(f=>f.name).join('\n')}`)
         }
 
-        const validFiles = files.filter(f => f.size <= 10 * 1024 * 1024)
+        const validFiles = files.filter(f => f.size <= MAX_SIZE)
         if (validFiles.length) {
             setSelectedFiles(prev => {
                 const existing = new Set(prev.map(file => `${file.name}-${file.size}-${file.lastModified}`))
@@ -301,6 +339,21 @@ const DocumentIngestion = ({ open, onToggle }) => {
             const formattedSource = uploadSource.toLowerCase().replace(/_/g, ' ');
             formData.append('source', formattedSource)
         }
+
+        console.group('Upload Parameters Debugger', 'font-weight: bold;');
+        console.log('Target URL:', uploadUrl);
+        console.log('Upload Source:', uploadSource);
+        console.log('Is Reference Doc:', isReferenceDoc);
+        
+        console.log('FormData Payload Entries:');
+        for (let [key, value] of formData.entries()) {
+            if (value instanceof File) {
+                console.log(` ${key}: File -> Name: ${value.name}, Size: ${value.size} bytes`);
+            } else {
+                console.log(` ${key}:`, value);
+            }
+        }
+        console.groupEnd();
 
         try {
             setUploadStatus('loading')
@@ -670,18 +723,18 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         <Typography variant="caption" display="block" color="#515151"
                         sx={{ fontWeight: 500, fontSize: '0.625vw', mt: -1}}>
                             {uploadSource === 'reference_document'
-                                ? 'PDF format, up to 10MB'
-                                : 'DOCX format, up to 10MB'
+                                ? 'PDF format, up to 512MB'
+                                : 'DOCX format, up to 512MB'
                             }
                         </Typography>
-                        {stats?.last_upload_date && (
+                        {latestDocument?.uploaded_at && (
                             <Typography
                                 variant="caption"
                                 display="block"
                                 color="#515151"
                                 sx={{ fontWeight: 500, fontSize: '0.625vw', mt: -1}}
                             >
-                                Last updated on {stats.last_upload_date}
+                                Last updated on {latestDocument.uploaded_at}
                             </Typography>
                         )}
                         
@@ -871,7 +924,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         </DialogActions>
                     </Dialog>
                 </Box> 
-                {stats && (
+                {latestDocument && (
                 <Box
                     sx={{
                     px: 1.5,
@@ -900,14 +953,14 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     >
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                         <Typography sx={{ fontSize: '0.625vw',fontWeight: 500 }}>
-                        {stats.latest_document.document_name} 
+                        {latestDocument.document_name} 
                         </Typography>
                         <Typography variant="caption" sx={{ fontSize: '0.52vw', fontWeight: 500 }}>
-                        • {sentenceCase(stats.latest_document.document_type)}
+                        • {sentenceCase(latestDocument.document_type || '')}
                         </Typography>
                     </Box>
                     <Typography variant="caption" sx={{ color: '#515151', fontSize: '0.52vw' }}>
-                        {stats.latest_document.date}
+                        {latestDocument.uploaded_at}
                     </Typography>
                     </Box>
                 </Box>
