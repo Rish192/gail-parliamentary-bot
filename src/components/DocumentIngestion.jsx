@@ -79,6 +79,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
     const [uploadProgressKey, setUploadProgressKey] = useState(0)
     const [stats, setStats] = useState(null);
     const [uploadDuration, setUploadDuration] = useState(5);
+    const [documentLink, setDocumentLink] = useState('');
+    const [documentLinkError, setDocumentLinkError] = useState(false);
 
     const [startDate, setStartDate] = useState('');
     const [endDate, setEndDate] = useState('');
@@ -318,6 +320,11 @@ const DocumentIngestion = ({ open, onToggle }) => {
         let uploadUrl = `${import.meta.env.VITE_CHAT_API_URL}/upload-docs`;
 
         if (isReferenceDoc) {
+            if (!documentLink.trim()) {
+                setDocumentLinkError(true);
+                return;
+            }
+
             const today = new Date();
             
             // Extracting and padding date components
@@ -333,7 +340,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
             const formattedDate = `${day}-${month}-${year} ${hours}:${minutes}:${seconds}`;
 
             uploadUrl = `${import.meta.env.VITE_CHAT_API_URL}/upload_docs_draft_response`;
-            formData.append('document_link', null);
+            formData.append('document_link', documentLink.trim());
             formData.append('report_date', formattedDate);
         } else {
             const formattedSource = uploadSource.toLowerCase().replace(/_/g, ' ');
@@ -343,6 +350,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
         console.group('Upload Parameters Debugger', 'font-weight: bold;');
         console.log('Target URL:', uploadUrl);
         console.log('Upload Source:', uploadSource);
+        console.log('Document Link:', documentLink.trim());
         console.log('Is Reference Doc:', isReferenceDoc);
         
         console.log('FormData Payload Entries:');
@@ -367,6 +375,8 @@ const DocumentIngestion = ({ open, onToggle }) => {
 
             await fetchDocuments()
             setSelectedFiles([])
+            setDocumentLink('')
+            setDocumentLinkError(false)
             setUploadStatus('success')
             setTimeout(() => setUploadSnackOpen(false), 4000)
         } catch (err) {
@@ -380,6 +390,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                     type: file.type,
                 })),
                 source: uploadSource,
+                document_link: documentLink,
             })
             setUploadStatus('error')
             setTimeout(() => setUploadSnackOpen(false), 4000)
@@ -609,6 +620,7 @@ const DocumentIngestion = ({ open, onToggle }) => {
                         
                         {/* --- CATEGORY DROPDOWN FOR UPLOAD --- */}
                         <TextField
+                        required
                         select
                         label="Select the Category"
                         value={uploadSource}
@@ -703,6 +715,56 @@ const DocumentIngestion = ({ open, onToggle }) => {
                                 </Typography>
                             </MenuItem>
                         </TextField>
+
+                        {uploadSource === 'reference_document' && (
+                            <TextField
+                                required
+                                error={documentLinkError}
+                                label="Document Link"
+                                placeholder="https://abc.sharepoint.com/..."
+                                value={documentLink}
+                                onChange={(e) => {
+                                    const nextValue = e.target.value;
+                                    setDocumentLink(nextValue);
+                                    if (nextValue.trim()) {
+                                        setDocumentLinkError(false);
+                                    }
+                                }}
+                                InputLabelProps={{ shrink: true }}
+                                sx={{
+                                    width: '90%',
+                                    mt: 1,
+                                    '& label': {
+                                        color: documentLinkError ? '#d93025' : '#081A33',
+                                        fontWeight: 500,
+                                        fontSize: '0.875rem',
+                                    },
+                                    '& label.Mui-focused': {
+                                        color: documentLinkError ? '#d93025' : '#081A33',
+                                    },
+                                    '& .MuiFormLabel-asterisk': {
+                                        color: documentLinkError ? '#d93025' : 'inherit',
+                                    },
+                                    '& .MuiOutlinedInput-root': {
+                                        bgcolor: '#fff',
+                                        borderRadius: 2,
+                                        '& input': {
+                                            fontSize: '0.75rem',
+                                            paddingTop: '12px',
+                                            paddingBottom: '12px',
+                                            textAlign: 'left',
+                                            '@media (max-width: 1366px)': {
+                                                paddingTop: '8px',
+                                                paddingBottom: '8px',
+                                            },
+                                        },
+                                        '& fieldset': { borderColor: documentLinkError ? '#d93025' : '#FFD95C' },
+                                        '&:hover fieldset': { borderColor: documentLinkError ? '#d93025' : '#FEC636' },
+                                        '&.Mui-focused fieldset': { borderColor: documentLinkError ? '#d93025' : '#EDCC09' },
+                                    },
+                                }}
+                            />
+                        )}
 
                         {/* hidden file input + upload handler */}
                         <input
